@@ -1,0 +1,7 @@
+{
+  "searchEndpoint": "https://entai-iq-<suffix>.search.windows.net",
+  "knowledgeBase": "enterprise-kb",
+  "apiVersion": "2026-10-01",
+  "mcpEndpoint": "https://entai-iq-<suffix>.search.windows.net/knowledgebases/enterprise-kb/mcp?api-version=2026-10-01",
+  "restrictedIndex": "restricted-memos (not attached to any knowledge base)"
+}

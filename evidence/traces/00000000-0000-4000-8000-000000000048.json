@@ -1,0 +1,152 @@
+{
+  "correlation_id": "00000000-0000-4000-8000-000000000048",
+  "identity": "user",
+  "model_alias": "chat",
+  "question": "What was revenue for account 12345 last quarter, and what do the latest account notes say about the change?",
+  "started_utc": "2026-12-14T06:21:05.091177+00:00",
+  "events": [
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000098",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.000821500",
+      "latency_ms": 4607,
+      "usage": {
+        "completion_tokens": 335,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 256,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 8,
+          "engine_ttft_ms": 31,
+          "engine_ttlt_ms": 2951,
+          "pre_inference_ms": 103,
+          "service_tbt_ms": 8,
+          "service_ttft_ms": 414,
+          "service_ttlt_ms": 3329,
+          "user_visible_ttft_ms": 312
+        },
+        "prompt_tokens": 606,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 941
+      }
+    },
+    {
+      "type": "tool_selected",
+      "tool": "query_fabric_metrics",
+      "args": {
+        "metric_view": "account_revenue",
+        "account_id": "12345",
+        "quarter": "2026-Q3"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "fabric-iq",
+      "tool": "fabriciq_ExecuteQuery",
+      "args": {
+        "artifactId": "<semantic-model-id>",
+        "daxQueries": [
+          "EVALUATE SUMMARIZECOLUMNS(dim_account[account_id], dim_account[account_name], dim_account[segment], dim_account[region], TREATAS({\"12345\"}, dim_account[account_id]), TREATAS({\"2026-Q3\"}, dim_date[quarter_label]), \"Revenue\", [Revenue], \"Revenue Prior Quarter\", [Revenue Prior Quarter], \"Revenue QoQ %\", [Revenue QoQ %])"
+        ]
+      },
+      "outcome": "source_disabled_for_test",
+      "latency_ms": 0
+    },
+    {
+      "type": "tool_selected",
+      "tool": "search_enterprise_documents",
+      "args": {
+        "query": "account 12345 account notes"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "foundry-iq",
+      "tool": "foundryiq_knowledge_base_retrieve",
+      "args": {
+        "queries": [
+          "account 12345 account notes"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 935,
+      "outcome": "ok",
+      "result_chars": 8838
+    },
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000099",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.006538000",
+      "latency_ms": 28986,
+      "usage": {
+        "completion_tokens": 3080,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 1984,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 9,
+          "engine_ttft_ms": 50,
+          "engine_ttlt_ms": 28028,
+          "pre_inference_ms": 127,
+          "service_tbt_ms": 9,
+          "service_ttft_ms": 216,
+          "service_ttlt_ms": 28378,
+          "user_visible_ttft_ms": 89
+        },
+        "prompt_tokens": 1512,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 4592
+      }
+    }
+  ],
+  "sources": [
+    "[NOTE-12345-2026-10-05 | published 2026-10-05] Quarterly business review notes -",
+    "[NOTE-12345-2026-08-22 | published 2026-08-22] Contract amendment - Sample Account 01",
+    "[NOTE-12345-2026-07-18 | published 2026-07-18] Service incident review - Lakesho",
+    "[NOTE-12345-2026-09-30 | published 2026-09-30] Finance analyst commentary - Lake"
+  ],
+  "answer": "Metrics (Fabric IQ)\n- I could not retrieve the governed revenue metrics. The Fabric IQ query (query_fabric_metrics) returned an error: \"Source fabric-iq is unavailable (simulated outage).\" Because of that outage I cannot provide the account 12345 revenue figure or quarter-over-quarter change for 2026\u2011Q3 from Fabric IQ.\n\nWhat the documents say (Foundry IQ)\n- [NOTE-12345-2026-10-05] (published 2026-10-05) \u2014 Quarterly business review notes (meeting 2026-10-02)\n  - Facts: NPS moved from 12 to 31; renewal risk rated \"medium\"; competitor streaming pilot ends December 2026; win-back plan described (Managed Video resiliency package, dual encoders, service-level credit schedule; target decision Q1 2027).\n  - Reported estimate (stated in the note): the account executive estimated third-quarter revenue fell \"roughly 25%\" versus the second quarter.\n  - Caveat in the note: that AE estimate was made before finance closed the quarter and \"has not been reconciled to reported figures.\" (This is a factual statement from the note.)\n  - Source: [NOTE-12345-2026-10-05], published 2026-10-05.\n\n- [NOTE-12345-2026-08-22] (published 2026-08-22) \u2014 Contract amendment\n  - Facts: Effective July 1, 2026, Managed Video seats were reduced from 420 to 190. Effective August 1, 2026, Fleet Mobile lines were reduced by roughly 15%. Business Broadband and Cloud Backup were renewed unchanged for 24 months.\n  - Interpretation by account team (documented): the Managed Video reduction is the main driver of lower billing in the third quarter; Fleet Mobile change is a smaller, structural reduction.\n  - Source: [NOTE-12345-2026-08-22], published 2026-08-22.\n\n- [NOTE-12345-2026-07-18] (published 2026-07-18) \u2014 Service incident review (Managed Video outage)\n  - Facts: Between July 9 and July 12, 2026, a platform fault affected 40 of the customer's 52 distribution sites; some locations experienced up to 61 hours of unavailability. Root cause recorded as a failed firmware rollout on regional encoders; rollback completed July 12. One month of service credits issued for Managed Video only. Customer escalated to VP Operations.\n  - Customer statement recorded: they would \"review the scope of Managed Video at the next contract checkpoint.\"\n  - Source: [NOTE-12345-2026-07-18], published 2026-07-18.\n\n- [NOTE-12345-2026-09-30] (published 2026-09-30) \u2014 Finance analyst commentary (pricing review)\n  - Facts/analysis from finance: price competitiveness (a competitor quoting roughly 30% below our per-seat list price during July procurement) contributed to the Managed Video reduction.\n  - Disagreement noted: this finance view differs from the account team's assessment (which attributes the reduction primarily to the July outage). The document states both factors are documented and that the relative weight has not been confirmed with the customer.\n  - Source: [NOTE-12345-2026-09-30], published 2026-09-30.\n\nDistinguishing facts vs interpretations\n- Facts (from Foundry IQ notes): seat counts and effective dates (420 \u2192 190, effective July 1, 2026); Fleet Mobile ~15% reduction effective Aug 1, 2026; outage dates, scope (40 of 52 sites), service credits issued; competitor pricing quote (~30% below list) recorded by finance.\n- Interpretations/assessments: the account team's view that the outage was the primary driver of Q3 revenue decline; finance's view that competitor pricing also materially contributed; the AE's \"roughly 25%\" revenue-decline estimate (explicitly noted as an estimate made before finance closed the quarter).\n\nGaps and caveats\n- Fabric IQ outage: Because query_fabric_metrics (Fabric IQ) is unavailable (\"Source fabric-iq is unavailable (simulated outage)\"), I cannot provide the official governed revenue number or percentage change for account 12345 for 2026\u2011Q3. The Fabric IQ metric is the authoritative source for revenue and change% and must be used for those figures.\n- Document estimates vs authoritative metrics: the AE's \"roughly 25%\" estimate in the QBR is explicitly recorded as an estimate and \"has not been reconciled to reported figures\"; do not treat it as the governed revenue change without the Fabric IQ data.\n- Conflicting explanations: account team (outage-driven) and finance (pricing-driven) disagree on the primary cause of the Managed Video reduction; both positions are documented and the relative weight has not been confirmed with the customer.\n- Next step recommendation: I can retry the Fabric IQ query as soon as the Fabric IQ source is available to retrieve the official revenue and change% for 2026\u2011Q3. Would you like me to retry now or at a later time?",
+  "numeric_guard": {
+    "figures": [
+      "25%",
+      "15%",
+      "30%",
+      "15%",
+      "30%",
+      "25%",
+      "25%"
+    ],
+    "from_fabric": [],
+    "quoted_from_documents": [
+      "25%",
+      "15%",
+      "30%",
+      "15%",
+      "30%",
+      "25%",
+      "25%"
+    ],
+    "unsupported": [],
+    "pass": true
+  },
+  "finished_utc": "2026-12-14T06:21:39.622782+00:00"
+}

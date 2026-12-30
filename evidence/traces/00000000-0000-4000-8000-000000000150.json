@@ -1,0 +1,156 @@
+{
+  "correlation_id": "00000000-0000-4000-8000-000000000150",
+  "identity": "user",
+  "model_alias": "chat",
+  "question": "What was revenue for account 12345 last quarter, and what do the latest account notes say about the change?",
+  "started_utc": "2026-12-14T05:50:40.107422+00:00",
+  "events": [
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000151",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.000567500",
+      "latency_ms": 2467,
+      "usage": {
+        "completion_tokens": 208,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 128,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 27,
+          "engine_ttlt_ms": 1498,
+          "pre_inference_ms": 105,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 173,
+          "service_ttlt_ms": 1638,
+          "user_visible_ttft_ms": 68
+        },
+        "prompt_tokens": 606,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 814
+      }
+    },
+    {
+      "type": "tool_selected",
+      "tool": "query_fabric_metrics",
+      "args": {
+        "metric_view": "account_revenue",
+        "account_id": "12345"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "fabric-iq",
+      "tool": "fabriciq_ExecuteQuery",
+      "args": {
+        "artifactId": "<semantic-model-id>",
+        "daxQueries": [
+          "EVALUATE SUMMARIZECOLUMNS(dim_account[account_id], dim_account[account_name], dim_account[segment], dim_account[region], TREATAS({\"12345\"}, dim_account[account_id]), TREATAS({\"2026-Q3\"}, dim_date[quarter_label]), \"Revenue\", [Revenue], \"Revenue Prior Quarter\", [Revenue Prior Quarter], \"Revenue QoQ %\", [Revenue QoQ %])"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 3958,
+      "outcome": "ok",
+      "result_chars": 869
+    },
+    {
+      "type": "tool_selected",
+      "tool": "search_enterprise_documents",
+      "args": {
+        "query": "account 12345 account notes change last quarter 2026-Q3"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "foundry-iq",
+      "tool": "foundryiq_knowledge_base_retrieve",
+      "args": {
+        "queries": [
+          "account 12345 account notes change last quarter 2026-Q3"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 1192,
+      "outcome": "ok",
+      "result_chars": 10517
+    },
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000152",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.004742750",
+      "latency_ms": 14806,
+      "usage": {
+        "completion_tokens": 2150,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 1152,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 7,
+          "engine_ttft_ms": 48,
+          "engine_ttlt_ms": 14106,
+          "pre_inference_ms": 104,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 190,
+          "service_ttlt_ms": 14243,
+          "user_visible_ttft_ms": 86
+        },
+        "prompt_tokens": 1771,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 3921
+      }
+    }
+  ],
+  "sources": [],
+  "answer": "Metrics (Fabric IQ)\n\n- Source: Fabric IQ (Enterprise Revenue Model), quarter = 2026-Q3 (last closed quarter)\n- dim_account account_id: 12345\n- dim_account account_name: Sample Account 01\n- dim_account segment: Enterprise\n- dim_account region: East\n- Revenue: \"$837,357.38\"\n- Revenue Prior Quarter: \"$977,571.68\"\n- Revenue QoQ %: \"-14.34%\"\n\nWhat the documents say (Foundry IQ)\n\nDocumented facts (from account notes and incident report)\n- Contract amendment effective July 1, 2026: Managed Video seats reduced from 420 to 190. Business Broadband and Cloud Backup were renewed unchanged for 24 months. [NOTE-12345-2026-08-22] (published 2026-08-22).\n- Fleet Mobile lines reduction effective August 1, 2026: roughly 15% reduction tied to the sale of two regional depots and fleet downsizing. [NOTE-12345-2026-08-22] (published 2026-08-22).\n- Managed Video service incident between July 9\u201312, 2026 impacted 40 of 52 distribution sites; rollback completed July 12; one month of service credits issued for Managed Video. [NOTE-12345-2026-07-18] (published 2026-07-18).\n- Enterprise segment review identifies the decline as concentrated in Sample Account 01 (12345) following the July Managed Video outage and contract amendment. [REPORT-SEGMENT-ENTERPRISE-2026-Q3] (published 2026-10-14).\n\nAccount and finance interpretations (attributed, not authoritative)\n- Account team assessment: the Managed Video reduction is the main driver of lower billing in Q3; Fleet Mobile change is a smaller structural reduction. [NOTE-12345-2026-08-22] (published 2026-08-22).\n- Finance team's view: price competitiveness also contributed to the Managed Video reduction; a competitor quoted roughly 30% below our per-seat list price during the customer's July procurement review. This view differs from the account team\u2019s attribution; both are documented and the relative weight has not been confirmed with the customer. [NOTE-12345-2026-09-30] (published 2026-09-30).\n- Quarterly business review (meeting Oct 2, 2026): the account executive estimated third-quarter revenue fell \"roughly 25%\" versus Q2; this estimate was made before finance closed the quarter and has not been reconciled to reported figures. Other QBR notes: NPS improved from 12 to 31; renewal risk = medium; competitor streaming pilot ends Dec 2026; win-back plan proposed. [NOTE-12345-2026-10-05] (published 2026-10-05).\n\nDiscrepancies to note\n- The QBR estimate (\"roughly 25%\" drop vs prior quarter) in [NOTE-12345-2026-10-05] (published 2026-10-05) differs from the Fabric IQ reported Revenue QoQ % of \"-14.34%\". Per the answer contract, the Fabric IQ figure is authoritative; flagging the discrepancy between the documents and Fabric IQ.\n\nGaps and caveats\n\n- The Fabric IQ revenue figures above are the authoritative numbers for 2026-Q3; the account notes include qualitative and pre-close estimates but do not provide a reconciled, line-item mapping that ties the exact seat/line changes to the Fabric IQ revenue delta. [NOTE-12345-2026-08-22] (2026-08-22), [NOTE-12345-2026-10-05] (2026-10-05).\n- The relative contribution of outage-driven churn versus competitor pricing is documented as differing views between account and finance teams and has not been confirmed with the customer. [NOTE-12345-2026-08-22] (2026-08-22), [NOTE-12345-2026-09-30] (2026-09-30).\n- The QBR's \"roughly 25%\" estimate was made before finance closed the quarter and remains unreconciled to Fabric IQ reported revenue. Treat the Fabric IQ QoQ % (\"-14.34%\") as the authoritative change. [NOTE-12345-2026-10-05] (2026-10-05).\n- If you want a line-item reconciliation (e.g., translate the Managed Video seat reduction and Fleet Mobile line changes into billed-dollar impact), finance/FP&A will need to produce a reconciliation that maps contract amendments and credits to the Fabric IQ revenue close. The available documents do not include such a reconciliation.",
+  "numeric_guard": {
+    "figures": [
+      "$837,357.38",
+      "$977,571.68",
+      "-14.34%",
+      "15%",
+      "30%",
+      "25%",
+      "25%",
+      "-14.34%",
+      "25%",
+      "-14.34%"
+    ],
+    "from_fabric": [
+      "$837,357.38",
+      "$977,571.68",
+      "-14.34%",
+      "-14.34%",
+      "-14.34%"
+    ],
+    "quoted_from_documents": [],
+    "unsupported": [
+      "15%",
+      "30%",
+      "25%",
+      "25%",
+      "25%"
+    ],
+    "pass": false
+  },
+  "finished_utc": "2026-12-14T05:51:02.539396+00:00"
+}

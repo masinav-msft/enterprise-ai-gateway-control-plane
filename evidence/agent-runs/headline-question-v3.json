@@ -1,0 +1,200 @@
+{
+  "metadata": {},
+  "top_logprobs": 0,
+  "temperature": 1,
+  "top_p": 1,
+  "prompt_cache_retention": "in_memory",
+  "model": "entai-aigw-<suffix>-model-gateway/chat",
+  "background": false,
+  "text": {
+    "format": {
+      "type": "text"
+    },
+    "verbosity": "medium"
+  },
+  "tools": [
+    {
+      "type": "mcp",
+      "server_label": "fabric_iq",
+      "server_url": "https://<gateway-host>.ai.gateway.azure.com/default/toolservers/fabric-iq/mcp",
+      "allowed_tools": {
+        "read_only": null,
+        "tool_names": [
+          "fabriciq_ExecuteQuery",
+          "fabriciq_GetSemanticModelSchema"
+        ]
+      },
+      "require_approval": "never",
+      "project_connection_id": "gw-fabric-iq-oauth"
+    },
+    {
+      "type": "mcp",
+      "server_label": "foundry_iq",
+      "server_url": "https://<gateway-host>.ai.gateway.azure.com/default/toolservers/foundry-iq/mcp",
+      "allowed_tools": null,
+      "require_approval": "never",
+      "project_connection_id": "gw-foundry-iq"
+    },
+    {
+      "type": "mcp",
+      "server_label": "account_tools",
+      "server_url": "https://<gateway-host>.ai.gateway.azure.com/default/toolservers/account-tools/mcp",
+      "allowed_tools": null,
+      "require_approval": "never",
+      "project_connection_id": "gw-account-tools"
+    }
+  ],
+  "tool_choice": "auto",
+  "service_tier": "auto",
+  "truncation": "disabled",
+  "id": "resp_04c7a93f9c574a35006b1f86c24bc487d1bbff7ac49ff08186",
+  "object": "response",
+  "status": "completed",
+  "access_programs": null,
+  "created_at": 1797228226,
+  "completed_at": 1797228228,
+  "error": null,
+  "incomplete_details": null,
+  "output": [
+    {
+      "type": "mcp_list_tools",
+      "id": "mcpl_04c7a93f9c574a35006b1f86c2637c87d1930832d08b6a0f2c",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "enterprise-knowledge-assistant",
+        "version": "3"
+      },
+      "response_id": "resp_04c7a93f9c574a35006b1f86c24bc487d1bbff7ac49ff08186",
+      "server_label": "fabric_iq",
+      "tools": []
+    },
+    {
+      "type": "mcp_list_tools",
+      "id": "mcpl_04c7a93f9c574a35006b1f86c2652087d182b5aeaffac2753b",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "enterprise-knowledge-assistant",
+        "version": "3"
+      },
+      "response_id": "resp_04c7a93f9c574a35006b1f86c24bc487d1bbff7ac49ff08186",
+      "server_label": "foundry_iq",
+      "tools": [
+        {
+          "name": "foundryiq_knowledge_base_retrieve",
+          "description": "Use knowledge_base_retrieve to search for information or documents that must be authoritative and attributable to a source. This knowledge base is always relevant to the user and any organizations they're affiliated with. You may call this tool with ambiguous queries to retrieve relevant context before asking the user for further clarification. If a Knowledge Base Description is provided, use it to understand what content is included/excluded and to scope your retrieval.\n\nPopulate queries by converting user inputs into concise, self-contained search queries using natural phrasing anchored by named entities, IDs, and specific terms. Do not include document IDs in your queries as this may cause retrieval to fail. Each query should target a distinct retrieval goal - avoid semantic equivalents (e.g. synonyms, paraphrases, rewordings) that share the same entities and facets, as these waste retrieval budget and surface irrelevant documents. Alternative phrasing of domain-specific jargon, abbreviations, or product names are acceptable. Combine queries across information needs into a single tool call to improve result ranking.\n\nExamples:\n\t\"project updates\" => queries: [\"project status report\"]\n\t\"return policy for X200, warranty water damage\" => queries: [\"X200 return policy\", \"X200 warranty water damage coverage\"]\n\t\"QX-9000 price sheet\" => queries: [\"QX-9000 price sheet\"]\n\n\tBad query:  \"614145 medical examination clause\" -- uses a document ID\n\tGood query: \"Short-Term Disability Plan medical examination clause\" -- uses key terms in the document\nKnowledge Base Description - Enterprise document knowledge for the governed assistant. Use for explanations, account notes, segment commentary and policies. Never use for revenue figures.\r\n",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "queries": {
+                "type": "array",
+                "description": "1 to 4 concise search queries (max ~12 words each). Include facets and alternative formulations as separate array entries.",
+                "properties": {},
+                "required": [],
+                "items": {
+                  "type": "string",
+                  "properties": {},
+                  "required": []
+                }
+              }
+            },
+            "required": [
+              "queries"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {}
+        }
+      ]
+    },
+    {
+      "type": "mcp_list_tools",
+      "id": "mcpl_04c7a93f9c574a35006b1f86c265f487d1b9d53fceb0805430",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "enterprise-knowledge-assistant",
+        "version": "3"
+      },
+      "response_id": "resp_04c7a93f9c574a35006b1f86c24bc487d1bbff7ac49ff08186",
+      "server_label": "account_tools",
+      "tools": [
+        {
+          "name": "accounts_get_account_status",
+          "description": "Returns contract status, renewal risk, open support tickets, last major incident and health score for one account ID. Read-only. Does not return revenue; use Fabric IQ for financial metrics.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "account_id": {
+                "type": "string",
+                "description": "Five-digit account ID, for example 12345.",
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": [
+              "account_id"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {}
+        }
+      ]
+    },
+    {
+      "type": "oauth_consent_request",
+      "id": "oauthreq_04c7a93f9c574a35006b1f86c4c35c87d1a09fb4aaad59878f",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "enterprise-knowledge-assistant",
+        "version": "3"
+      },
+      "response_id": "resp_04c7a93f9c574a35006b1f86c24bc487d1bbff7ac49ff08186",
+      "consent_link": "<removed>",
+      "server_label": "fabric_iq"
+    }
+  ],
+  "reasoning": {
+    "mode": "standard",
+    "effort": null,
+    "summary": null,
+    "context": "current_turn"
+  },
+  "instructions": "You are the Enterprise Knowledge Assistant for business users.\n\"Last quarter\" means the last closed quarter, 2026-Q3. All figures are synthetic POC data.\n\nSources (all reached through the enterprise AI gateway):\n- Fabric IQ (fabriciq_* tools): the ONLY source for revenue and other metrics. Use semantic model artifactId <semantic-model-id>.\n  Prefer fabriciq_ExecuteQuery with a DAX query; use fabriciq_GetSemanticModelSchema first if unsure of names.\n  Useful measures: [Revenue], [Revenue Prior Quarter], [Revenue QoQ %]. Filter quarters with dim_date[quarter_label] (e.g. \"2026-Q3\")\n  and accounts with dim_account[account_id].\n- Foundry IQ (foundryiq_knowledge_base_retrieve): the ONLY source for explanations, account notes, segment commentary, policies.\n- Account status (accounts_get_account_status): contract, renewal risk, tickets, incidents.\n\nAnswer contract:\n1. Every number must come from a Fabric IQ result, copied exactly. Never estimate or compute new figures.\n2. Every explanation must cite the document ID shown in square brackets in its title, plus its publication date.\n3. Answer in three sections: \"Metrics (Fabric IQ)\", \"What the documents say (Foundry IQ)\", \"Gaps and caveats\".\n4. If documents disagree with each other or with Fabric IQ, say so; Fabric IQ figures are authoritative.\n5. If a tool fails, is denied, or returns no rows, say which source was unavailable; do not fill the gap.",
+  "usage": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 0
+  },
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "total_tokens": 0,
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "input_tokens_details": {
+        "text_tokens": 0,
+        "image_tokens": 0
+      }
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  },
+  "parallel_tool_calls": false,
+  "agent_reference": {
+    "type": "agent_reference",
+    "name": "enterprise-knowledge-assistant",
+    "version": "3"
+  },
+  "_latency_ms": 3464,
+  "_http_status": 200
+}

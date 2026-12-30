@@ -1,0 +1,21 @@
+[
+  {
+    "count": 300,
+    "counterKey": [
+      "identity"
+    ],
+    "period": "minute",
+    "scope": "workspace",
+    "type": "requestRateLimit"
+  },
+  {
+    "amount": 25.0,
+    "counterKey": [
+      "identity"
+    ],
+    "id": "workspace-daily-budget",
+    "period": "day",
+    "scope": "workspace",
+    "type": "costLimit"
+  }
+]

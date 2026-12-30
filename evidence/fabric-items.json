@@ -1,0 +1,8 @@
+{
+  "workspaceId": "<fabric-workspace-id>",
+  "lakehouseId": "00000000-0000-4000-8000-000000000014",
+  "sqlEndpointId": "00000000-0000-4000-8000-000000000015",
+  "sqlConnectionString": "twe2nl2gvkjeti7llsablks5d4-p5txfc4c7arude55nwtikztxxy.datawarehouse.fabric.microsoft.com",
+  "semanticModelId": "<semantic-model-id>",
+  "semanticModelName": "Enterprise Revenue Model"
+}

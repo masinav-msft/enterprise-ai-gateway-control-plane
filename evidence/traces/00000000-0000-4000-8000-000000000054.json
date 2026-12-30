@@ -1,0 +1,363 @@
+{
+  "correlation_id": "00000000-0000-4000-8000-000000000054",
+  "identity": "user",
+  "model_alias": "chat",
+  "question": "Which customer segments declined last quarter, and what do the segment reports say about why?",
+  "started_utc": "2026-12-14T05:51:02.558223+00:00",
+  "events": [
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000067",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.000604000",
+      "latency_ms": 2259,
+      "usage": {
+        "completion_tokens": 227,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 192,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 29,
+          "engine_ttlt_ms": 1353,
+          "pre_inference_ms": 82,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 153,
+          "service_ttlt_ms": 1470,
+          "user_visible_ttft_ms": 71
+        },
+        "prompt_tokens": 600,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 827
+      }
+    },
+    {
+      "type": "tool_selected",
+      "tool": "query_fabric_metrics",
+      "args": {
+        "metric_view": "segment_revenue",
+        "quarter": "2026-Q3"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "fabric-iq",
+      "tool": "fabriciq_ExecuteQuery",
+      "args": {
+        "artifactId": "<semantic-model-id>",
+        "daxQueries": [
+          "EVALUATE SUMMARIZECOLUMNS(dim_account[segment], TREATAS({\"2026-Q3\"}, dim_date[quarter_label]), \"Revenue\", [Revenue], \"Revenue Prior Quarter\", [Revenue Prior Quarter], \"Revenue QoQ %\", [Revenue QoQ %])"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 1676,
+      "outcome": "ok",
+      "result_chars": 837
+    },
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000068",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.000660000",
+      "latency_ms": 2605,
+      "usage": {
+        "completion_tokens": 231,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 192,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 49,
+          "engine_ttlt_ms": 1615,
+          "pre_inference_ms": 91,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 430,
+          "service_ttlt_ms": 1989,
+          "user_visible_ttft_ms": 339
+        },
+        "prompt_tokens": 792,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 1023
+      }
+    },
+    {
+      "type": "tool_selected",
+      "tool": "search_enterprise_documents",
+      "args": {
+        "query": "SMB segment report 2026-Q3 SMB segment commentary decline last quarter"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "foundry-iq",
+      "tool": "foundryiq_knowledge_base_retrieve",
+      "args": {
+        "queries": [
+          "SMB segment report 2026-Q3 SMB segment commentary decline last quarter"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 986,
+      "outcome": "ok",
+      "result_chars": 5304
+    },
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000069",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.000553500",
+      "latency_ms": 1009,
+      "usage": {
+        "completion_tokens": 37,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 60,
+          "engine_ttlt_ms": 297,
+          "pre_inference_ms": 102,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 204,
+          "service_ttlt_ms": 436,
+          "user_visible_ttft_ms": 102
+        },
+        "prompt_tokens": 1918,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 1955
+      }
+    },
+    {
+      "type": "tool_selected",
+      "tool": "search_enterprise_documents",
+      "args": {
+        "query": "Public Sector segment report 2026-Q3 decline reasons Public Sector commentary 2026-Q3"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "foundry-iq",
+      "tool": "foundryiq_knowledge_base_retrieve",
+      "args": {
+        "queries": [
+          "Public Sector segment report 2026-Q3 decline reasons Public Sector commentary 2026-Q3"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 911,
+      "outcome": "ok",
+      "result_chars": 5304
+    },
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000070",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.000836800",
+      "latency_ms": 2525,
+      "usage": {
+        "completion_tokens": 239,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 192,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 46,
+          "engine_ttlt_ms": 1620,
+          "pre_inference_ms": 260,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 364,
+          "service_ttlt_ms": 1927,
+          "user_visible_ttft_ms": 104
+        },
+        "prompt_tokens": 3048,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 1792
+        },
+        "total_tokens": 3287
+      }
+    },
+    {
+      "type": "tool_selected",
+      "tool": "search_enterprise_documents",
+      "args": {
+        "query": "Public Sector segment review third quarter 2026 Public Sector report published 2026-Q3 \"Public Sector segment\""
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "foundry-iq",
+      "tool": "foundryiq_knowledge_base_retrieve",
+      "args": {
+        "queries": [
+          "Public Sector segment review third quarter 2026 Public Sector report published 2026-Q3 \"Public Sector segment\""
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 1068,
+      "outcome": "ok",
+      "result_chars": 3625
+    },
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000071",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.000980100",
+      "latency_ms": 3123,
+      "usage": {
+        "completion_tokens": 305,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 256,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 53,
+          "engine_ttlt_ms": 2202,
+          "pre_inference_ms": 239,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 344,
+          "service_ttlt_ms": 2486,
+          "user_visible_ttft_ms": 104
+        },
+        "prompt_tokens": 4130,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 2944
+        },
+        "total_tokens": 4435
+      }
+    },
+    {
+      "type": "tool_selected",
+      "tool": "search_enterprise_documents",
+      "args": {
+        "query": "REPORT-SEGMENT-PUBLIC-SECTOR 2026-Q3 \"Public Sector\" segment review published 2026-10"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "foundry-iq",
+      "tool": "foundryiq_knowledge_base_retrieve",
+      "args": {
+        "queries": [
+          "REPORT-SEGMENT-PUBLIC-SECTOR 2026-Q3 \"Public Sector\" segment review published 2026-10"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 1070,
+      "outcome": "ok",
+      "result_chars": 2
+    },
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000072",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.005976750",
+      "latency_ms": 16753,
+      "usage": {
+        "completion_tokens": 2463,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 1728,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 121,
+          "engine_ttlt_ms": 15890,
+          "pre_inference_ms": 126,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 290,
+          "service_ttlt_ms": 16053,
+          "user_visible_ttft_ms": 164
+        },
+        "prompt_tokens": 4203,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 6666
+      }
+    }
+  ],
+  "sources": [],
+  "answer": "Metrics (Fabric IQ)\n- dim_account segment: SMB \u2014 Revenue: $235,660.86 \u2014 Revenue Prior Quarter: $294,285.27 \u2014 Revenue QoQ %: -19.92%\n- dim_account segment: Mid-Market \u2014 Revenue: $971,709.13 \u2014 Revenue Prior Quarter: $935,707.99 \u2014 Revenue QoQ %: 3.85%\n- dim_account segment: Public Sector \u2014 Revenue: $1,104,710.25 \u2014 Revenue Prior Quarter: $1,120,045.98 \u2014 Revenue QoQ %: -1.37%\n- dim_account segment: Enterprise \u2014 Revenue: $3,630,579.30 \u2014 Revenue Prior Quarter: $3,767,459.21 \u2014 Revenue QoQ %: -3.63%\n\nWhat the documents say (Foundry IQ)\n- SMB \u2014 Documented explanation (fact): The SMB segment review states: \"The SMB segment declined in the third quarter. The list-price increase of June 1, 2026 drove downgrades and partial cancellations among price-sensitive customers, especially in Cloud Backup and Managed Video bundles.\" Examples called out include Sample Account 05 (56789) moving to a lower bandwidth tier and pausing Cloud Backup, and Sample Account 09 (90123) and Sample Account 12 (33445) reducing Managed Video seats. Recommended actions in the document: a targeted SMB loyalty discount and a simplified two-tier bundle for Q1 2027. [REPORT-SEGMENT-SMB-2026-Q3] (published 2026-10-12).\n\n- Enterprise \u2014 Documented explanation (fact): The Enterprise segment review states: \"Enterprise revenue was slightly lower in the third quarter. The decline is concentrated in one account, Sample Account 01 (12345), following the July Managed Video outage and the subsequent contract amendment.\" Other named enterprise accounts were described as broadly stable. [REPORT-SEGMENT-ENTERPRISE-2026-Q3] (published 2026-10-14).\n\n- Public Sector \u2014 Document unavailable: I searched Foundry IQ for a Public Sector segment report for the third quarter 2026 but the search returned no matching document(s). Therefore there is no Foundry IQ segment report available to explain the Public Sector decline. (Source unavailable: Foundry IQ returned no Public Sector segment report.)\n\nGaps and caveats\n- Facts vs. interpretation: The revenue figures and QoQ % above are the authoritative Fabric IQ values and are copied exactly from the Fabric IQ query results. The explanations summarized in the previous section are facts taken directly from Foundry IQ documents (each cited). Any further interpretation (e.g., linking a specific initiative to future recovery) would be my analysis and is not in the cited documents unless explicitly labeled above.\n\n- Missing support for Public Sector: Fabric IQ shows Public Sector declined (-1.37%), but Foundry IQ contained no Public Sector segment report to explain why. This is a data gap in the document source (Foundry IQ).\n\n- Consistency check: The SMB and Enterprise segment reports\u2019 qualitative reasons align with the Fabric IQ direction of movement (SMB large decline; Enterprise modest decline). None of the Foundry IQ documents returned included numeric segment figures that conflict with the Fabric IQ values; if such a conflict existed I would flag Fabric IQ as authoritative and note the discrepancy.\n\n- Recommended next steps (interpretation, not from documents): to explain the Public Sector decline, retrieve or request the missing Public Sector segment report from Foundry IQ (segment lead) or open a targeted search for recent Public Sector account notes.",
+  "numeric_guard": {
+    "figures": [
+      "$235,660.86",
+      "$294,285.27",
+      "-19.92%",
+      "$971,709.13",
+      "$935,707.99",
+      "3.85%",
+      "$1,104,710.25",
+      "$1,120,045.98",
+      "-1.37%",
+      "$3,630,579.30",
+      "$3,767,459.21",
+      "-3.63%",
+      "-1.37%"
+    ],
+    "from_fabric": [
+      "$235,660.86",
+      "$294,285.27",
+      "-19.92%",
+      "$971,709.13",
+      "$935,707.99",
+      "3.85%",
+      "$1,104,710.25",
+      "$1,120,045.98",
+      "-1.37%",
+      "$3,630,579.30",
+      "$3,767,459.21",
+      "-3.63%",
+      "-1.37%"
+    ],
+    "quoted_from_documents": [],
+    "unsupported": [],
+    "pass": true
+  },
+  "finished_utc": "2026-12-14T05:51:36.549096+00:00"
+}

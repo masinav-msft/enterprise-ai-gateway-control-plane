@@ -1,0 +1,13 @@
+account_id,account_name,segment,region,account_owner,industry
+12345,Sample Account 01,Enterprise,East,Account Owner A,Transportation
+23456,Sample Account 02,Enterprise,Central,Account Owner B,Healthcare
+34567,Sample Account 03,Mid-Market,West,Account Owner C,Retail
+45678,Sample Account 04,Mid-Market,East,Account Owner A,Hospitality
+56789,Sample Account 05,SMB,Central,Account Owner D,Agriculture
+67890,Sample Account 06,Mid-Market,West,Account Owner C,Media
+78901,Sample Account 07,Public Sector,East,Account Owner E,Education
+89012,Sample Account 08,Enterprise,Central,Account Owner B,Energy
+90123,Sample Account 09,SMB,West,Account Owner F,Healthcare
+11223,Sample Account 10,Public Sector,Central,Account Owner E,Government
+22334,Sample Account 11,Enterprise,East,Account Owner A,Manufacturing
+33445,Sample Account 12,SMB,East,Account Owner D,Food & Beverage

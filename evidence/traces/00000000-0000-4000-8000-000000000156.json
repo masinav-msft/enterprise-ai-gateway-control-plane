@@ -1,0 +1,145 @@
+{
+  "correlation_id": "00000000-0000-4000-8000-000000000156",
+  "identity": "user",
+  "model_alias": "chat",
+  "question": "What was revenue for account 12345 last quarter, and what do the latest account notes say about the change?",
+  "started_utc": "2026-12-14T05:31:43.429279+00:00",
+  "events": [
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000157",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.000693500",
+      "latency_ms": 9310,
+      "usage": {
+        "completion_tokens": 271,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 192,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 7,
+          "engine_ttft_ms": 45,
+          "engine_ttlt_ms": 2256,
+          "pre_inference_ms": 81,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 178,
+          "service_ttlt_ms": 2383,
+          "user_visible_ttft_ms": 97
+        },
+        "prompt_tokens": 606,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 877
+      }
+    },
+    {
+      "type": "tool_selected",
+      "tool": "query_fabric_metrics",
+      "args": {
+        "metric_view": "account_revenue",
+        "account_id": "12345",
+        "quarter": "2026-Q3"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "fabric-iq",
+      "tool": "fabriciq_ExecuteQuery",
+      "args": {
+        "artifactId": "<semantic-model-id>",
+        "daxQueries": [
+          "EVALUATE SUMMARIZECOLUMNS(dim_account[account_id], dim_account[account_name], dim_account[segment], dim_account[region], TREATAS({\"12345\"}, dim_account[account_id]), TREATAS({\"2026-Q3\"}, dim_date[quarter_label]), \"Revenue\", [Revenue], \"Revenue Prior Quarter\", [Revenue Prior Quarter], \"Revenue QoQ %\", [Revenue QoQ %])"
+        ]
+      },
+      "outcome": "http_error",
+      "http_status": 502,
+      "gateway_correlation_id": null,
+      "error": "{'statusCode': 502, 'message': 'An upstream tool server returned an invalid or unsuccessful response.'}",
+      "latency_ms": 1488
+    },
+    {
+      "type": "tool_selected",
+      "tool": "search_enterprise_documents",
+      "args": {
+        "query": "account 12345 latest account notes"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "foundry-iq",
+      "tool": "foundryiq_knowledge_base_retrieve",
+      "args": {
+        "queries": [
+          "account 12345 latest account notes"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 1414,
+      "outcome": "ok",
+      "result_chars": 13179
+    },
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000158",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.006032000",
+      "latency_ms": 20879,
+      "usage": {
+        "completion_tokens": 2803,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 1792,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 7,
+          "engine_ttft_ms": 51,
+          "engine_ttlt_ms": 20207,
+          "pre_inference_ms": 96,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 202,
+          "service_ttlt_ms": 20339,
+          "user_visible_ttft_ms": 106
+        },
+        "prompt_tokens": 1704,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 4507
+      }
+    }
+  ],
+  "sources": [],
+  "answer": "Metrics (Fabric IQ)\n- I attempted to retrieve account 12345 revenue for last closed quarter (2026-Q3) from Fabric IQ, but the request failed: \"fabric-iq request failed with HTTP 502 (access denied or unavailable).\" Because Fabric IQ was unavailable, I cannot provide the governed revenue figure for 2026-Q3.\n\nWhat the documents say (Foundry IQ)\nFacts recorded in the latest account notes:\n- Quarterly business review (meeting 2026-10-02): the account executive estimated that \"third-quarter revenue fell \\\"roughly 25%\\\" versus the second quarter.\" The note also records NPS moved \"from 12 to 31\", renewal risk \"medium\", competitor streaming pilot ends in December 2026, and a proposed win-back plan (Managed Video resiliency package). [NOTE-12345-2026-10-05] (published 2026-10-05).\n- Contract amendment: effective July 1, 2026 the customer \"reduced Managed Video seats from 420 to 190.\" Effective August 1, 2026, \"Fleet Mobile lines were reduced by roughly 15%.\" Business Broadband and Cloud Backup were renewed unchanged for 24 months. The account team assessment: \"the Managed Video reduction is the main driver of lower billing in the third quarter; the Fleet Mobile change is a smaller, structural reduction.\" [NOTE-12345-2026-08-22] (published 2026-08-22).\n- Service incident review: between July 9 and July 12, 2026 a platform fault affected 40 of the customer's 52 distribution sites; video streams were unavailable \"for up to 61 hours at some locations.\" Service credits of one month were issued for Managed Video only. The customer said they would \"review the scope of Managed Video at the next contract checkpoint.\" [NOTE-12345-2026-07-18] (published 2026-07-18).\n- Finance analyst commentary: finance's view is that price competitiveness also contributed to the Managed Video reduction; a competitor quoted \"roughly 30% below our per-seat list price\" during the customer's July procurement review. This differs from the account team's assessment; \"Both factors are documented; the relative weight of each has not been confirmed with the customer.\" [NOTE-12345-2026-09-30] (published 2026-09-30).\n\nInterpretations versus documented assessments\n- Documented interpretation by the account team: the Managed Video seat reduction (420 -> 190 effective July 1) is the primary driver of lower billing in Q3 (cited in the contract amendment note) and outage remediation improved satisfaction (QBR). [NOTE-12345-2026-08-22] (2026-08-22); [NOTE-12345-2026-10-05] (2026-10-05).\n- Documented interpretation by finance: price competitiveness (competitor ~30% below list) was an important contributor to the Managed Video reduction. This assessment explicitly differs from the account team's view. [NOTE-12345-2026-09-30] (2026-09-30).\n- Documented estimate vs. official figures: the QBR records an AE estimate that Q3 revenue fell \"roughly 25%\" vs Q2, but the note states this estimate \"was made before finance closed the quarter and has not been reconciled to reported figures.\" [NOTE-12345-2026-10-05] (2026-10-05).\n\nGaps and caveats\n- Fabric IQ revenue data for account 12345 (2026-Q3) was unavailable due to the Fabric IQ request error (\"fabric-iq request failed with HTTP 502 (access denied or unavailable)\"). I therefore cannot provide the governed revenue number or any Fabric IQ\u2013sourced comparisons; if you need the official revenue figure, I can retry the Fabric IQ query when access is restored.\n- The AE's \"roughly 25%\" Q3 decline is an internal estimate recorded before finance closed the quarter and has not been reconciled to reported figures\u2014treat it as an estimate, not the authoritative revenue figure. [NOTE-12345-2026-10-05] (2026-10-05).\n- The notes show two differing explanations for the decline (outage + seat reductions per the account team vs. competitor pricing per finance). Both are documented; their relative impact has not been confirmed with the customer. [NOTE-12345-2026-08-22] (2026-08-22); [NOTE-12345-2026-09-30] (2026-09-30).\n\nIf you want, I can retry the Fabric IQ revenue query for account 12345 (2026-Q3) and update the Metrics section once the service is available.",
+  "numeric_guard": {
+    "figures": [
+      "25%",
+      "15%",
+      "30%",
+      "30%",
+      "25%",
+      "25%"
+    ],
+    "unsupported_by_fabric": [
+      "25%",
+      "15%",
+      "30%",
+      "30%",
+      "25%",
+      "25%"
+    ]
+  },
+  "finished_utc": "2026-12-14T05:32:16.526724+00:00"
+}

@@ -1,0 +1,99 @@
+{
+  "mapping": [
+    {
+      "system": "Foundry Agent Service",
+      "identifier": "agent 'enterprise-knowledge-assistant' v3",
+      "value": "00000000-0000-4000-8000-000000000025"
+    },
+    {
+      "system": "Microsoft Entra Agent ID (Agent 365 identity)",
+      "identifier": "agent instance identity (oid)",
+      "value": "00000000-0000-4000-8000-000000000009"
+    },
+    {
+      "system": "Microsoft Entra Agent ID",
+      "identifier": "agent blueprint (client id)",
+      "value": "00000000-0000-4000-8000-000000000024"
+    },
+    {
+      "system": "Foundry project",
+      "identifier": "project managed identity (oid) - model calls",
+      "value": "<project-mi-object-id>"
+    },
+    {
+      "system": "Azure AI Gateway telemetry",
+      "identifier": "azure.ai_gateway.identity.claims.oid",
+      "value": "matches rows below"
+    }
+  ],
+  "gateway_rows": [
+    {
+      "oid": "<project-mi-object-id>",
+      "op": "chat",
+      "server": "",
+      "tool": "",
+      "calls": 5,
+      "cost_usd": 0.012636925,
+      "statuses": "[200]"
+    },
+    {
+      "oid": "00000000-0000-4000-8000-000000000009",
+      "op": "execute_tool",
+      "server": "accounts",
+      "tool": "get_account_status",
+      "calls": 1,
+      "cost_usd": 0,
+      "statuses": "[200]"
+    },
+    {
+      "oid": "00000000-0000-4000-8000-000000000009",
+      "op": "execute_tool",
+      "server": "foundryiq",
+      "tool": "knowledge_base_retrieve",
+      "calls": 1,
+      "cost_usd": 0,
+      "statuses": "[200]"
+    },
+    {
+      "oid": "00000000-0000-4000-8000-000000000009",
+      "op": "execute_tool",
+      "server": "",
+      "tool": "accounts_get_account_status",
+      "calls": 1,
+      "cost_usd": 0,
+      "statuses": "[200]"
+    }
+  ],
+  "boundary": {
+    "Azure AI Gateway (runtime)": [
+      "caller identity (oid/appid/azp)",
+      "model alias + served model",
+      "tool server + tool name",
+      "allow/deny status codes",
+      "per-call estimated cost",
+      "latency spans",
+      "policy decisions"
+    ],
+    "Foundry Agent Service": [
+      "agent definition/version",
+      "tool selection + arguments per response",
+      "agent instance identity"
+    ],
+    "Microsoft Entra Agent ID / Agent 365": [
+      "agent identity + blueprint + owner/sponsor",
+      "inventory, lifecycle",
+      "MCP server/tool inventory and block policy (after gateway consent)"
+    ],
+    "Purview DSPM for AI": [
+      "AI interaction posture/risk where supported (not gateway runtime traces)"
+    ],
+    "Not automatically shared": [
+      "gateway token/cost metrics are not pushed into Agent 365 analytics",
+      "Foundry response IDs are not propagated as gateway correlation IDs"
+    ]
+  },
+  "responses": [
+    "resp_0d7045991fc087b3006b1f87c959f087d1b05a27492a2084de",
+    "resp_0c3d5a81c0e67506006b1f8828b35c87d1b9f1f40dacb12caf"
+  ]
+}

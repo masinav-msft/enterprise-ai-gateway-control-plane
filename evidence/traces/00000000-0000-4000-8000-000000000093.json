@@ -1,0 +1,172 @@
+{
+  "correlation_id": "00000000-0000-4000-8000-000000000093",
+  "identity": "user",
+  "model_alias": "chat",
+  "question": "Which customer segments declined last quarter, and what do the segment reports say about why?",
+  "started_utc": "2026-12-14T06:02:59.878170+00:00",
+  "events": [
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000094",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.000836000",
+      "latency_ms": 2999,
+      "usage": {
+        "completion_tokens": 343,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 256,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 31,
+          "engine_ttlt_ms": 2138,
+          "pre_inference_ms": 96,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 175,
+          "service_ttlt_ms": 2276,
+          "user_visible_ttft_ms": 80
+        },
+        "prompt_tokens": 600,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 943
+      }
+    },
+    {
+      "type": "tool_selected",
+      "tool": "query_fabric_metrics",
+      "args": {
+        "metric_view": "segment_revenue",
+        "quarter": "2026-Q3"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "fabric-iq",
+      "tool": "fabriciq_ExecuteQuery",
+      "args": {
+        "artifactId": "<semantic-model-id>",
+        "daxQueries": [
+          "EVALUATE SUMMARIZECOLUMNS(dim_account[segment], TREATAS({\"2026-Q3\"}, dim_date[quarter_label]), \"Revenue\", [Revenue], \"Revenue Prior Quarter\", [Revenue Prior Quarter], \"Revenue QoQ %\", [Revenue QoQ %])"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 1722,
+      "outcome": "ok",
+      "result_chars": 837
+    },
+    {
+      "type": "tool_selected",
+      "tool": "search_enterprise_documents",
+      "args": {
+        "query": "segment revenue 2026-Q3 decline segment report 2026-Q3 explanation reasons for decline segments"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "foundry-iq",
+      "tool": "foundryiq_knowledge_base_retrieve",
+      "args": {
+        "queries": [
+          "segment revenue 2026-Q3 decline segment report 2026-Q3 explanation reasons for decline segments"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 976,
+      "outcome": "ok",
+      "result_chars": 6099
+    },
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000095",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.005042750",
+      "latency_ms": 19182,
+      "usage": {
+        "completion_tokens": 2347,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 1472,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 8,
+          "engine_ttft_ms": 41,
+          "engine_ttlt_ms": 18331,
+          "pre_inference_ms": 87,
+          "service_tbt_ms": 8,
+          "service_ttft_ms": 162,
+          "service_ttlt_ms": 18448,
+          "user_visible_ttft_ms": 76
+        },
+        "prompt_tokens": 1395,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 3742
+      }
+    }
+  ],
+  "sources": [
+    "[REPORT-SEGMENT-SMB-2026-Q3 | published 2026-10-12] SMB segment review - third q",
+    "[REPORT-SEGMENT-ENTERPRISE-2026-Q3 | published 2026-10-14] Enterprise segment re",
+    "[NOTE-12345-2026-10-05 | published 2026-10-05] Quarterly business review notes -"
+  ],
+  "answer": "Metrics (Fabric IQ)\n- SMB \u2014 Revenue: $235,660.86; Revenue Prior Quarter: $294,285.27; Revenue QoQ %: -19.92%\n- Mid-Market \u2014 Revenue: $971,709.13; Revenue Prior Quarter: $935,707.99; Revenue QoQ %: 3.85%\n- Public Sector \u2014 Revenue: $1,104,710.25; Revenue Prior Quarter: $1,120,045.98; Revenue QoQ %: -1.37%\n- Enterprise \u2014 Revenue: $3,630,579.30; Revenue Prior Quarter: $3,767,459.21; Revenue QoQ %: -3.63%\n\n(These figures are taken from Fabric IQ for 2026-Q3. Per Fabric IQ, the segments that declined QoQ are: SMB, Public Sector, and Enterprise. Mid\u2011Market increased.)\n\nWhat the documents say (Foundry IQ)\n- SMB \u2014 [REPORT-SEGMENT-SMB-2026-Q3] (published 2026-10-12)\n  - Fact reported in document: \u201cThe SMB segment declined in the third quarter.\u201d\n  - Document explanation: attributes the decline to \u201cThe list-price increase of June 1, 2026\u201d which \u201cdrove downgrades and partial cancellations among price-sensitive customers, especially in Cloud Backup and Managed Video bundles.\u201d The report gives named examples of SMB customers that downgraded or reduced seats and recommends targeted SMB loyalty discounts and a simplified two-tier bundle for Q1 2027.\n- Enterprise \u2014 [REPORT-SEGMENT-ENTERPRISE-2026-Q3] (published 2026-10-14)\n  - Fact reported in document: \u201cEnterprise revenue was slightly lower in the third quarter.\u201d\n  - Document explanation: states the decline \u201cis concentrated in one account, Sample Account 01 (12345), following the July Managed Video outage and the subsequent contract amendment.\u201d \n  - Related account note: [NOTE-12345-2026-10-05] (published 2026-10-05) \u2014 notes from a QBR for Sample Account 01 say customer satisfaction improved after remediation (NPS from 12 to 31) and that the account executive estimated third-quarter revenue fell \u201croughly 25%\u201d versus the second quarter (this estimate was made before finance closed the quarter and \u201chas not been reconciled to reported figures\u201d). The note also records renewal risk as \u201cmedium\u201d and documents a proposed win-back plan.\n- Public Sector \u2014 No segment report returned\n  - The search of Foundry IQ did not return a Public Sector segment report for 2026-Q3. I do not have a Foundry IQ document explaining the Public Sector decline.\n\nGaps and caveats\n- Authoritative numbers: Fabric IQ figures above are the governed revenue metrics and should be treated as authoritative for segment revenue and QoQ change.\n- Document vs metric reconciliation: the Sample Account 01 account note includes an account-executive estimate of a ~\u201croughly 25%\u201d drop for that account; that estimate is explicitly stated as made before finance closed the quarter and \u201chas not been reconciled to reported figures\u201d [NOTE-12345-2026-10-05 (published 2026-10-05)]. Fabric IQ\u2019s segment totals should be used for official reporting.\n- Missing explanation for Public Sector: Foundry IQ search returned no Public Sector segment report for 2026-Q3, so the root cause for the Public Sector -1.37% decline is not available in the documents returned.\n- Facts vs interpretation: the Fabric IQ lines above are facts (governed metrics). The Foundry IQ summaries are facts about what the documents state. Any causal linking beyond those document statements (for example, estimating how much each cited cause contributed to the Fabric IQ decline) would be an interpretation and is not included here.\n- If you want, I can (a) search Foundry IQ again for Public Sector notes, (b) request the reconciled account-level finance export for Sample Account 01 to compare to the \u201croughly 25%\u201d estimate, or (c) pull the full SMB and Enterprise segment reports. Which would you like next?",
+  "numeric_guard": {
+    "figures": [
+      "$235,660.86",
+      "$294,285.27",
+      "-19.92%",
+      "$971,709.13",
+      "$935,707.99",
+      "3.85%",
+      "$1,104,710.25",
+      "$1,120,045.98",
+      "-1.37%",
+      "$3,630,579.30",
+      "$3,767,459.21",
+      "-3.63%",
+      "25%",
+      "25%",
+      "-1.37%",
+      "25%"
+    ],
+    "from_fabric": [
+      "$235,660.86",
+      "$294,285.27",
+      "-19.92%",
+      "$971,709.13",
+      "$935,707.99",
+      "3.85%",
+      "$1,104,710.25",
+      "$1,120,045.98",
+      "-1.37%",
+      "$3,630,579.30",
+      "$3,767,459.21",
+      "-3.63%",
+      "-1.37%"
+    ],
+    "quoted_from_documents": [
+      "25%",
+      "25%",
+      "25%"
+    ],
+    "unsupported": [],
+    "pass": true
+  },
+  "finished_utc": "2026-12-14T06:03:24.760917+00:00"
+}

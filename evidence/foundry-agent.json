@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "owner": "platform-ai-team",
+    "costCenter": "finance-analytics",
+    "dataClassification": "synthetic"
+  },
+  "object": "agent.version",
+  "id": "enterprise-knowledge-assistant:3",
+  "name": "enterprise-knowledge-assistant",
+  "version": "3",
+  "description": "Governed dual-source assistant: Fabric IQ metrics + Foundry IQ documents; all model and tool traffic via Azure AI Gateway.",
+  "created_at": 1797228217,
+  "definition": {
+    "kind": "prompt",
+    "model": "entai-aigw-<suffix>-model-gateway/chat",
+    "instructions": "You are the Enterprise Knowledge Assistant for business users.\n\"Last quarter\" means the last closed quarter, 2026-Q3. All figures are synthetic POC data.\n\nSources (all reached through the enterprise AI gateway):\n- Fabric IQ (fabriciq_* tools): the ONLY source for revenue and other metrics. Use semantic model artifactId <semantic-model-id>.\n  Prefer fabriciq_ExecuteQuery with a DAX query; use fabriciq_GetSemanticModelSchema first if unsure of names.\n  Useful measures: [Revenue], [Revenue Prior Quarter], [Revenue QoQ %]. Filter quarters with dim_date[quarter_label] (e.g. \"2026-Q3\")\n  and accounts with dim_account[account_id].\n- Foundry IQ (foundryiq_knowledge_base_retrieve): the ONLY source for explanations, account notes, segment commentary, policies.\n- Account status (accounts_get_account_status): contract, renewal risk, tickets, incidents.\n\nAnswer contract:\n1. Every number must come from a Fabric IQ result, copied exactly. Never estimate or compute new figures.\n2. Every explanation must cite the document ID shown in square brackets in its title, plus its publication date.\n3. Answer in three sections: \"Metrics (Fabric IQ)\", \"What the documents say (Foundry IQ)\", \"Gaps and caveats\".\n4. If documents disagree with each other or with Fabric IQ, say so; Fabric IQ figures are authoritative.\n5. If a tool fails, is denied, or returns no rows, say which source was unavailable; do not fill the gap.",
+    "tools": [
+      {
+        "type": "mcp",
+        "server_label": "fabric_iq",
+        "server_url": "https://<gateway-host>.ai.gateway.azure.com/default/toolservers/fabric-iq/mcp",
+        "allowed_tools": {
+          "tool_names": [
+            "fabriciq_ExecuteQuery",
+            "fabriciq_GetSemanticModelSchema"
+          ]
+        },
+        "require_approval": "never",
+        "project_connection_id": "gw-fabric-iq-oauth"
+      },
+      {
+        "type": "mcp",
+        "server_label": "foundry_iq",
+        "server_url": "https://<gateway-host>.ai.gateway.azure.com/default/toolservers/foundry-iq/mcp",
+        "require_approval": "never",
+        "project_connection_id": "gw-foundry-iq"
+      },
+      {
+        "type": "mcp",
+        "server_label": "account_tools",
+        "server_url": "https://<gateway-host>.ai.gateway.azure.com/default/toolservers/account-tools/mcp",
+        "require_approval": "never",
+        "project_connection_id": "gw-account-tools"
+      }
+    ]
+  },
+  "draft": false,
+  "status": "active",
+  "instance_identity": {
+    "principal_id": "00000000-0000-4000-8000-000000000009",
+    "client_id": "00000000-0000-4000-8000-000000000009",
+    "status": "active"
+  },
+  "blueprint": {
+    "principal_id": "00000000-0000-4000-8000-000000000023",
+    "client_id": "00000000-0000-4000-8000-000000000024",
+    "status": "active"
+  },
+  "blueprint_reference": {
+    "type": "ManagedAgentIdentityBlueprint",
+    "blueprint_id": "enterprise-knowledge-assistant-8d9ac"
+  },
+  "agent_guid": "00000000-0000-4000-8000-000000000025"
+}

@@ -1,0 +1,139 @@
+{
+  "correlation_id": "00000000-0000-4000-8000-000000000049",
+  "identity": "user",
+  "model_alias": "chat",
+  "question": "What was revenue for account 12345 last quarter, and what do the latest account notes say about the change?",
+  "started_utc": "2026-12-14T06:21:41.237231+00:00",
+  "events": [
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000121",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.000717500",
+      "latency_ms": 3531,
+      "usage": {
+        "completion_tokens": 283,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 192,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 9,
+          "engine_ttft_ms": 30,
+          "engine_ttlt_ms": 2748,
+          "pre_inference_ms": 75,
+          "service_tbt_ms": 9,
+          "service_ttft_ms": 143,
+          "service_ttlt_ms": 2855,
+          "user_visible_ttft_ms": 69
+        },
+        "prompt_tokens": 606,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 889
+      }
+    },
+    {
+      "type": "tool_selected",
+      "tool": "query_fabric_metrics",
+      "args": {
+        "metric_view": "account_revenue",
+        "account_id": "12345",
+        "quarter": "2026-Q3"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "fabric-iq",
+      "tool": "fabriciq_ExecuteQuery",
+      "args": {
+        "artifactId": "<semantic-model-id>",
+        "daxQueries": [
+          "EVALUATE SUMMARIZECOLUMNS(dim_account[account_id], dim_account[account_name], dim_account[segment], dim_account[region], TREATAS({\"12345\"}, dim_account[account_id]), TREATAS({\"2026-Q3\"}, dim_date[quarter_label]), \"Revenue\", [Revenue], \"Revenue Prior Quarter\", [Revenue Prior Quarter], \"Revenue QoQ %\", [Revenue QoQ %])"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 2320,
+      "outcome": "ok",
+      "result_chars": 869
+    },
+    {
+      "type": "tool_selected",
+      "tool": "search_enterprise_documents",
+      "args": {
+        "query": "account 12345 account notes change 2026-Q3 last quarter 2026-Q3"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "foundry-iq",
+      "tool": "foundryiq_knowledge_base_retrieve",
+      "args": {
+        "queries": [
+          "account 12345 account notes change 2026-Q3 last quarter 2026-Q3"
+        ]
+      },
+      "outcome": "source_disabled_for_test",
+      "latency_ms": 0
+    },
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000122",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.002835750",
+      "latency_ms": 9044,
+      "usage": {
+        "completion_tokens": 1315,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 960,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 33,
+          "engine_ttlt_ms": 8180,
+          "pre_inference_ms": 95,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 439,
+          "service_ttlt_ms": 8554,
+          "user_visible_ttft_ms": 345
+        },
+        "prompt_tokens": 823,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 2138
+      }
+    }
+  ],
+  "sources": [],
+  "answer": "Metrics (Fabric IQ)\n- Source: Fabric IQ (Enterprise Revenue Model) \u2014 last closed quarter = 2026-Q3.\n- dim_account account_id: 12345 (Sample Account 01)\n- Segment: Enterprise\n- Region: East\n- Revenue (2026-Q3): $837,357.38\n- Revenue Prior Quarter: $977,571.68\n- Revenue QoQ %: -14.34%\n\nWhat the documents say (Foundry IQ)\n- I could not retrieve the account notes because the document search source was unavailable. Exact error returned: \"Source foundry-iq is unavailable (simulated outage).\" Therefore I do not have any Foundry IQ documents or account-note text to cite or summarize, and cannot provide the latest account notes or their publication dates.\n\nGaps and caveats\n- Facts vs interpretation: The figures above are facts from Fabric IQ. I have not added any independent interpretation of the cause of the change because the supporting account notes (Foundry IQ) are currently unavailable.\n- Authoritative source: Per process, Fabric IQ figures are the authoritative numeric source. If Foundry IQ documents (when accessible) state different numeric values, I will report the Fabric IQ figures as authoritative and flag any discrepancy.\n- Next steps you can take:\n  1) Retry the account-notes search when Foundry IQ becomes available; I can re-run the search and then summarize and cite the latest notes (with document IDs and publication dates).\n  2) If you want operational status (contract/renewal/tickets) while Foundry IQ is offline, I can fetch get_account_status for account 12345 \u2014 say if you want me to run that.",
+  "numeric_guard": {
+    "figures": [
+      "$837,357.38",
+      "$977,571.68",
+      "-14.34%"
+    ],
+    "from_fabric": [
+      "$837,357.38",
+      "$977,571.68",
+      "-14.34%"
+    ],
+    "quoted_from_documents": [],
+    "unsupported": [],
+    "pass": true
+  },
+  "finished_utc": "2026-12-14T06:21:56.133099+00:00"
+}

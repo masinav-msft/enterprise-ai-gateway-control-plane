@@ -1,0 +1,11 @@
+{
+  "error": {
+    "message": "A user error occurred while executing a tool call.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "tool_user_error",
+    "request_id": "15b271c8d129c609eaf29c6d8f4d7366"
+  },
+  "_latency_ms": 6931,
+  "_http_status": 400
+}

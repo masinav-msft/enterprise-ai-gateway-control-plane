@@ -1,0 +1,377 @@
+{
+  "metadata": {},
+  "top_logprobs": 0,
+  "temperature": 1,
+  "top_p": 1,
+  "prompt_cache_retention": "in_memory",
+  "model": "entai-aigw-<suffix>-model-gateway/chat",
+  "background": false,
+  "text": {
+    "format": {
+      "type": "text"
+    },
+    "verbosity": "medium"
+  },
+  "tools": [
+    {
+      "type": "mcp",
+      "server_label": "fabric_iq",
+      "server_url": "https://<gateway-host>.ai.gateway.azure.com/default/toolservers/fabric-iq/mcp",
+      "allowed_tools": {
+        "read_only": null,
+        "tool_names": [
+          "fabriciq_ExecuteQuery",
+          "fabriciq_GetSemanticModelSchema"
+        ]
+      },
+      "require_approval": "never",
+      "project_connection_id": "gw-fabric-iq-oauth"
+    },
+    {
+      "type": "mcp",
+      "server_label": "foundry_iq",
+      "server_url": "https://<gateway-host>.ai.gateway.azure.com/default/toolservers/foundry-iq/mcp",
+      "allowed_tools": null,
+      "require_approval": "never",
+      "project_connection_id": "gw-foundry-iq"
+    },
+    {
+      "type": "mcp",
+      "server_label": "account_tools",
+      "server_url": "https://<gateway-host>.ai.gateway.azure.com/default/toolservers/account-tools/mcp",
+      "allowed_tools": null,
+      "require_approval": "never",
+      "project_connection_id": "gw-account-tools"
+    }
+  ],
+  "tool_choice": "auto",
+  "image": {
+    "context_compression": "disabled"
+  },
+  "service_tier": "auto",
+  "truncation": "disabled",
+  "id": "resp_0bb2ea20a273df6f006b25ac00a59087d1ae1776395f03220d",
+  "object": "response",
+  "status": "completed",
+  "access_programs": null,
+  "created_at": 1797630976,
+  "completed_at": 1797631009,
+  "error": null,
+  "incomplete_details": null,
+  "input_transformations": [],
+  "output": [
+    {
+      "type": "mcp_list_tools",
+      "id": "mcpl_0bb2ea20a273df6f006b25ac00b7c487d1a63fd563aef9d914",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "enterprise-knowledge-assistant",
+        "version": "3"
+      },
+      "response_id": "resp_0bb2ea20a273df6f006b25ac00a59087d1ae1776395f03220d",
+      "server_label": "fabric_iq",
+      "tools": [
+        {
+          "name": "fabriciq_ExecuteQuery",
+          "description": "Executes a DAX query and return the results. The results should be used to answer the user's data question.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "artifactId": {
+                "type": "string",
+                "description": "The GUID of the artifact (semantic model or report) to execute Dax query against.",
+                "properties": {},
+                "required": []
+              },
+              "daxQueries": {
+                "type": "array",
+                "description": "The DAX queries to execute against the underlying Power BI semantic model (min: 1, max: 4). Each query must contain a single EVALUATE statement.",
+                "properties": {},
+                "required": [],
+                "items": {
+                  "type": "string",
+                  "properties": {},
+                  "required": []
+                }
+              },
+              "maxRows": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "The maximum number of rows to return per query (optional, default: 250; server-enforced limit applies)",
+                "properties": {},
+                "default": null,
+                "required": []
+              }
+            },
+            "required": [
+              "artifactId",
+              "daxQueries"
+            ]
+          },
+          "annotations": {}
+        },
+        {
+          "name": "fabriciq_GetSemanticModelSchema",
+          "description": "This tool retrieves comprehensive metadata for a specified semantic model, including the serialized schema, custom instructions provided by the model author, and verified answers when available. The schema can be used to understand the structure and relationships in the data model. Custom instructions guide which context is relevant to user questions. Verified answers provide pre-built questions and visualizations that demonstrate what insights can be derived from the data.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "artifactId": {
+                "type": "string",
+                "description": "The GUID of the artifact (semantic model or report) to fetch the schema for.",
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": [
+              "artifactId"
+            ]
+          },
+          "annotations": {}
+        }
+      ]
+    },
+    {
+      "type": "mcp_list_tools",
+      "id": "mcpl_0bb2ea20a273df6f006b25ac00b97487d1867eabe963fad14c",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "enterprise-knowledge-assistant",
+        "version": "3"
+      },
+      "response_id": "resp_0bb2ea20a273df6f006b25ac00a59087d1ae1776395f03220d",
+      "server_label": "foundry_iq",
+      "tools": [
+        {
+          "name": "foundryiq_knowledge_base_retrieve",
+          "description": "Use knowledge_base_retrieve to search for information or documents that must be authoritative and attributable to a source. This knowledge base is always relevant to the user and any organizations they're affiliated with. You may call this tool with ambiguous queries to retrieve relevant context before asking the user for further clarification. If a Knowledge Base Description is provided, use it to understand what content is included/excluded and to scope your retrieval.\n\nPopulate queries by converting user inputs into concise, self-contained search queries using natural phrasing anchored by named entities, IDs, and specific terms. Do not include document IDs in your queries as this may cause retrieval to fail. Each query should target a distinct retrieval goal - avoid semantic equivalents (e.g. synonyms, paraphrases, rewordings) that share the same entities and facets, as these waste retrieval budget and surface irrelevant documents. Alternative phrasing of domain-specific jargon, abbreviations, or product names are acceptable. Combine queries across information needs into a single tool call to improve result ranking.\n\nExamples:\n\t\"project updates\" => queries: [\"project status report\"]\n\t\"return policy for X200, warranty water damage\" => queries: [\"X200 return policy\", \"X200 warranty water damage coverage\"]\n\t\"QX-9000 price sheet\" => queries: [\"QX-9000 price sheet\"]\n\n\tBad query:  \"614145 medical examination clause\" -- uses a document ID\n\tGood query: \"Short-Term Disability Plan medical examination clause\" -- uses key terms in the document\nKnowledge Base Description - Enterprise document knowledge for the governed assistant. Use for explanations, account notes, segment commentary and policies. Never use for revenue figures.\r\n",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "queries": {
+                "type": "array",
+                "description": "1 to 4 concise search queries (max ~12 words each). Include facets and alternative formulations as separate array entries.",
+                "properties": {},
+                "required": [],
+                "items": {
+                  "type": "string",
+                  "properties": {},
+                  "required": []
+                }
+              }
+            },
+            "required": [
+              "queries"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {}
+        }
+      ]
+    },
+    {
+      "type": "mcp_list_tools",
+      "id": "mcpl_0bb2ea20a273df6f006b25ac00bc5087d1a9d36d3be79686ff",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "enterprise-knowledge-assistant",
+        "version": "3"
+      },
+      "response_id": "resp_0bb2ea20a273df6f006b25ac00a59087d1ae1776395f03220d",
+      "server_label": "account_tools",
+      "tools": [
+        {
+          "name": "accounts_get_account_status",
+          "description": "Returns contract status, renewal risk, open support tickets, last major incident and health score for one account ID. Read-only. Does not return revenue; use Fabric IQ for financial metrics.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "account_id": {
+                "type": "string",
+                "description": "Five-digit account ID, for example 12345.",
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": [
+              "account_id"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {}
+        }
+      ]
+    },
+    {
+      "type": "reasoning",
+      "id": "rs_0bb2ea20a273df6f006b25ac02353c87d1a4d67d81137ad575",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "enterprise-knowledge-assistant",
+        "version": "3"
+      },
+      "response_id": "resp_0bb2ea20a273df6f006b25ac00a59087d1ae1776395f03220d",
+      "encrypted_content": "<removed>",
+      "summary": [],
+      "content": []
+    },
+    {
+      "type": "mcp_call",
+      "id": "mcp_0bb2ea20a273df6f006b25ac05227087d1942d07b2e1682253",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "enterprise-knowledge-assistant",
+        "version": "3"
+      },
+      "response_id": "resp_0bb2ea20a273df6f006b25ac00a59087d1ae1776395f03220d",
+      "server_label": "fabric_iq",
+      "name": "fabriciq_GetSemanticModelSchema",
+      "arguments": "{\"artifactId\": \"<semantic-model-id>\"}",
+      "output": "{\"schema\":{\"Tables\":[{\"Name\":\"dim_account\",\"Description\":\"Customer accounts. account_id is the 5-digit account number users mention.\",\"Columns\":[{\"Name\":\"account_id\",\"Type\":\"Text\"},{\"Name\":\"account_name\",\"Type\":\"Text\"},{\"Name\":\"segment\",\"Type\":\"Text\"},{\"Name\":\"region\",\"Type\":\"Text\"},{\"Name\":\"account_owner\",\"Type\":\"Text\"},{\"Name\":\"industry\",\"Type\":\"Text\"}]},{\"Name\":\"dim_date\",\"Description\":\"Monthly calendar. quarter_label format is YYYY-Qn. The last closed quarter is the latest quarter where is_closed_quarter = TRUE.\",\"Columns\":[{\"Name\":\"month_start\",\"Type\":\"DateTime\",\"FormatString\":\"yyyy\\\\-MM\\\\-dd\"},{\"Name\":\"year\",\"Type\":\"Integer\"},{\"Name\":\"quarter_label\",\"Type\":\"Text\"},{\"Name\":\"month_name\",\"Type\":\"Text\"},{\"Name\":\"is_closed_quarter\",\"Type\":\"Boolean\"}]},{\"Name\":\"dim_product\",\"Description\":\"Products sold.\",\"Columns\":[{\"Name\":\"product_id\",\"Type\":\"Text\"},{\"Name\":\"product_name\",\"Type\":\"Text\"},{\"Name\":\"product_line\",\"Type\":\"Text\"}]},{\"Name\":\"fact_revenue\",\"Description\":\"Monthly revenue facts by account and product (synthetic).\",\"Measures\":[{\"Name\":\"Revenue\",\"Description\":\"Total recognised revenue in USD. Use with dim_date[quarter_label] for quarterly figures.\",\"Type\":\"Double\",\"FormatString\":\"\\\\$#,0.00\"},{\"Name\":\"Revenue Prior Quarter\",\"Description\":\"Revenue of the previous quarter relative to the quarter in filter context.\",\"Type\":\"Double\",\"FormatString\":\"\\\\$#,0.00\"},{\"Name\":\"Revenue QoQ %\",\"Description\":\"Quarter-over-quarter revenue change in percent.\",\"Type\":\"Double\",\"FormatString\":\"0.00%\"},{\"Name\":\"Total Units\",\"Type\":\"Integer\",\"FormatString\":\"#,0\"}],\"Columns\":[{\"Name\":\"month_start\",\"Type\":\"DateTime\",\"FormatString\":\"yyyy\\\\-MM\\\\-dd\"},{\"Name\":\"account_id\",\"Type\":\"Text\"},{\"Name\":\"product_id\",\"Type\":\"Text\"},{\"Name\":\"revenue_usd\",\"Type\":\"Double\"},{\"Name\":\"units\",\"Type\":\"Integer\"}]}],\"ActiveRelationships\":[{\"PK\":\"\\u0027dim_account\\u0027[account_id]\",\"FK\":\"\\u0027fact_revenue\\u0027[account_id]\",\"UnidirectionalFilter\":\"\\u0027dim_account\\u0027 filters \\u0027fact_revenue\\u0027\"},{\"PK\":\"\\u0027dim_product\\u0027[product_id]\",\"FK\":\"\\u0027fact_revenue\\u0027[product_id]\",\"UnidirectionalFilter\":\"\\u0027dim_product\\u0027 filters \\u0027fact_revenue\\u0027\"},{\"PK\":\"\\u0027dim_date\\u0027[month_start]\",\"FK\":\"\\u0027fact_revenue\\u0027[month_start]\",\"UnidirectionalFilter\":\"\\u0027dim_date\\u0027 filters \\u0027fact_revenue\\u0027\"}]},\"semanticModel\":{\"ArtifactId\":\"<semantic-model-id>\",\"Name\":\"Enterprise Revenue Model\",\"Description\":\"Semantic Model in <fabric-workspace>\",\"Url\":\"https://app.powerbi.com/groups/<fabric-workspace-id>/modeling/<semantic-model-id>/modelView\",\"IconUrl\":\"https://res.cdn.office.net/files/fabric-cdn-prod_20260917.001/assets/item-types/16/pbisemmodel.svg\"}}\n",
+      "status": "completed",
+      "approval_request_id": null
+    },
+    {
+      "type": "reasoning",
+      "id": "rs_0bb2ea20a273df6f006b25ac0841b487d1bd7e22034032deda",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "enterprise-knowledge-assistant",
+        "version": "3"
+      },
+      "response_id": "resp_0bb2ea20a273df6f006b25ac00a59087d1ae1776395f03220d",
+      "encrypted_content": "<removed>",
+      "summary": [],
+      "content": []
+    },
+    {
+      "type": "mcp_call",
+      "id": "mcp_0bb2ea20a273df6f006b25ac0bad0487d190a3b6f819145108",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "enterprise-knowledge-assistant",
+        "version": "3"
+      },
+      "response_id": "resp_0bb2ea20a273df6f006b25ac00a59087d1ae1776395f03220d",
+      "server_label": "fabric_iq",
+      "name": "fabriciq_ExecuteQuery",
+      "arguments": "{\"artifactId\": \"<semantic-model-id>\", \"daxQueries\": [\"EVALUATE\\nSUMMARIZECOLUMNS(\\n  dim_account[region],\\n  dim_date[quarter_label],\\n  FILTER(ALL(dim_date), dim_date[quarter_label] IN {\\\"2026-Q3\\\",\\\"2026-Q2\\\"}),\\n  \\\"Revenue\\\", [Revenue]\\n)\\nORDER BY dim_account[region], dim_date[quarter_label]\"], \"maxRows\": 500}",
+      "output": "{\"executionResult\":{\"tables\":[{\"columns\":[{\"name\":\"dim_account region\",\"type\":\"String\"},{\"name\":\"dim_date quarter_label\",\"type\":\"String\"},{\"name\":\"Revenue\",\"type\":\"Double\"}],\"rows\":[[\"Central\",\"2026-Q2\",\"$2,626,236.40\"],[\"Central\",\"2026-Q3\",\"$2,585,067.25\"],[\"East\",\"2026-Q2\",\"$2,736,413.32\"],[\"East\",\"2026-Q3\",\"$2,586,666.66\"],[\"West\",\"2026-Q2\",\"$754,848.73\"],[\"West\",\"2026-Q3\",\"$770,925.63\"]]}]},\"semanticModel\":{\"ArtifactId\":\"<semantic-model-id>\",\"Name\":\"Enterprise Revenue Model\",\"Description\":\"Semantic Model in <fabric-workspace>\",\"Url\":\"https://app.powerbi.com/groups/<fabric-workspace-id>/modeling/<semantic-model-id>/modelView\",\"IconUrl\":\"https://res.cdn.office.net/files/fabric-cdn-prod_20260917.001/assets/item-types/16/pbisemmodel.svg\"}}\n",
+      "status": "completed",
+      "approval_request_id": null
+    },
+    {
+      "type": "reasoning",
+      "id": "rs_0bb2ea20a273df6f006b25ac0f05c887d188b5eb1fc5365335",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "enterprise-knowledge-assistant",
+        "version": "3"
+      },
+      "response_id": "resp_0bb2ea20a273df6f006b25ac00a59087d1ae1776395f03220d",
+      "encrypted_content": "<removed>",
+      "summary": [],
+      "content": []
+    },
+    {
+      "type": "mcp_call",
+      "id": "mcp_0bb2ea20a273df6f006b25ac10968087d1a0194caec793d8e0",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "enterprise-knowledge-assistant",
+        "version": "3"
+      },
+      "response_id": "resp_0bb2ea20a273df6f006b25ac00a59087d1ae1776395f03220d",
+      "server_label": "foundry_iq",
+      "name": "foundryiq_knowledge_base_retrieve",
+      "arguments": "{\"queries\": [\"regional revenue commentary 2026 Q3\", \"revenue by region trend 2026-Q2 2026-Q3\", \"segment commentary Central East West revenue 2026-Q3\"]}",
+      "output": "[{\"ref_id\":0,\"title\":\"[REPORT-SEGMENT-ENTERPRISE-2026-Q3 | published 2026-10-14] Enterprise segment review - third quarter 2026\",\"terms\":\"segment_report\",\"content\":\"# Enterprise segment review: third quarter 2026\\n\\nEnterprise revenue was slightly lower in the third quarter. The decline is concentrated in one account, Sample Account 01 (12345), following the July Managed Video outage and the subsequent contract amendment. Sample Account 02 (23456), Sample Account 08 (89012) and Sample Account 11 (22334) were broadly stable.\"},{\"ref_id\":1,\"title\":\"[REPORT-SEGMENT-MIDMARKET-2026-Q3 | published 2026-10-12] Mid-Market segment review - third quarter 2026\",\"terms\":\"segment_report\",\"content\":\"# Mid-Market segment review: third quarter 2026\\n\\nMid-Market grew in the third quarter. Growth was led by Sample Account 03 (34567), which expanded Business Broadband and Fleet Mobile to 18 new stores in July. Sample Account 04 (45678) remained stable. Sample Account 06 (67890) was flat.\"},{\"ref_id\":2,\"title\":\"[REPORT-SEGMENT-SMB-2026-Q3 | published 2026-10-12] SMB segment review - third quarter 2026\",\"terms\":\"segment_report\",\"content\":\"# SMB segment review: third quarter 2026\\n\\nThe SMB segment declined in the third quarter. The list-price increase of June 1, 2026 drove downgrades and partial cancellations among price-sensitive customers, especially in Cloud Backup and Managed Video bundles.\\n\\nExamples:\\n- Sample Account 05 (56789) moved to a lower bandwidth tier and paused Cloud Backup for seasonal budget reasons.\\n- Sample Account 09 (90123) and Sample Account 12 (33445) reduced Managed Video seats after the price change.\\n\\nRecommended actions: a targeted SMB loyalty discount (see discount policy) and a simplified two-tier bundle for Q1 2027.\"},{\"ref_id\":3,\"title\":\"[NOTE-12345-2026-10-05 | published 2026-10-05] Quarterly business review notes - Sample Account 01 (latest)\",\"terms\":\"account_note 12345\",\"content\":\"# Quarterly business review: Sample Account 01 (account 12345)\\n\\nMeeting date: October 2, 2026. This is the most recent note for the account.\\n\\n- Customer satisfaction has improved since the outage remediation; NPS moved from 12 to 31.\\n- The account executive estimated in the meeting that third-quarter revenue fell \\\"roughly 25%\\\" versus the second quarter. This estimate was made before finance closed the quarter and has not been reconciled to reported figures.\\n- Renewal risk: medium. The competitor streaming pilot ends in December 2026.\\n- Win-back plan: offer a Managed Video resiliency package with dual encoders and a service-level credit schedule; target decision in Q1 2027.\"},{\"ref_id\":4,\"title\":\"[NOTE-12345-2026-08-22 | published 2026-08-22] Contract amendment - Sample Account 01 reduces Managed Video and Fleet Mobile\",\"terms\":\"account_note 12345\",\"content\":\"# Contract amendment: Sample Account 01 (account 12345)\\n\\nEffective July 1, 2026 (back-dated by agreement), the customer reduced Managed Video seats from 420 to 190. The customer cited the July outage and said it is piloting a competitor's streaming service at 12 sites.\\n\\nEffective August 1, 2026, Fleet Mobile lines were reduced by roughly 15% because the customer sold two regional depots and downsized its delivery fleet.\\n\\nBusiness Broadband and Cloud Backup were renewed unchanged for 24 months.\\n\\nAccount team assessment: the Managed Video reduction is the main driver of lower billing in the third quarter; the Fleet Mobile change is a smaller, structural reduction.\"}]\n{\"kind\":\"reference\",\"ref_id\":0,\"uri\":\"https://entai-iq-<suffix>.search.windows.net/indexes/enterprise-docs/docs/REPORT-SEGMENT-ENTERPRISE-2026-Q3?$select=title%2Ccontent%2Cdoc_type%2Caccount_id%2Cid%2Cdoc_id%2Cpublished%2Cauthor_role%2Csource_uri\\u0026api-version=2026-10-01\\u0026allowUnsafeKeys=true\",\"mimeType\":\"application/json\",\"sourceData\":{\"id\":\"REPORT-SEGMENT-ENTERPRISE-2026-Q3\",\"doc_id\":\"REPORT-SEGMENT-ENTERPRISE-2026-Q3\",\"title\":\"[REPORT-SEGMENT-ENTERPRISE-2026-Q3 | published 2026-10-14] Enterprise segment review - third quarter 2026\",\"content\":\"# Enterprise segment review: third quarter 2026\\n\\nEnterprise revenue was slightly lower in the third quarter. The decline is concentrated in one account, Sample Account 01 (12345), following the July Managed Video outage and the subsequent contract amendment. Sample Account 02 (23456), Sample Account 08 (89012) and Sample Account 11 (22334) were broadly stable.\",\"account_id\":\"\",\"doc_type\":\"segment_report\",\"published\":\"2026-10-14T00:00:00Z\",\"author_role\":\"Segment Strategy Lead\",\"source_uri\":\"poc://documents/REPORT-SEGMENT-ENTERPRISE-2026-Q3.md\"}}\n{\"kind\":\"reference\",\"ref_id\":2,\"uri\":\"https://entai-iq-<suffix>.search.windows.net/indexes/enterprise-docs/docs/REPORT-SEGMENT-SMB-2026-Q3?$select=title%2Ccontent%2Cdoc_type%2Caccount_id%2Cid%2Cdoc_id%2Cpublished%2Cauthor_role%2Csource_uri\\u0026api-version=2026-10-01\\u0026allowUnsafeKeys=true\",\"mimeType\":\"application/json\",\"sourceData\":{\"id\":\"REPORT-SEGMENT-SMB-2026-Q3\",\"doc_id\":\"REPORT-SEGMENT-SMB-2026-Q3\",\"title\":\"[REPORT-SEGMENT-SMB-2026-Q3 | published 2026-10-12] SMB segment review - third quarter 2026\",\"content\":\"# SMB segment review: third quarter 2026\\n\\nThe SMB segment declined in the third quarter. The list-price increase of June 1, 2026 drove downgrades and partial cancellations among price-sensitive customers, especially in Cloud Backup and Managed Video bundles.\\n\\nExamples:\\n- Sample Account 05 (56789) moved to a lower bandwidth tier and paused Cloud Backup for seasonal budget reasons.\\n- Sample Account 09 (90123) and Sample Account 12 (33445) reduced Managed Video seats after the price change.\\n\\nRecommended actions: a targeted SMB loyalty discount (see discount policy) and a simplified two-tier bundle for Q1 2027.\",\"account_id\":\"\",\"doc_type\":\"segment_report\",\"published\":\"2026-10-12T00:00:00Z\",\"author_role\":\"Segment Strategy Lead\",\"source_uri\":\"poc://documents/REPORT-SEGMENT-SMB-2026-Q3.md\"}}\n{\"kind\":\"reference\",\"ref_id\":1,\"uri\":\"https://entai-iq-<suffix>.search.windows.net/indexes/enterprise-docs/docs/REPORT-SEGMENT-MIDMARKET-2026-Q3?$select=title%2Ccontent%2Cdoc_type%2Caccount_id%2Cid%2Cdoc_id%2Cpublished%2Cauthor_role%2Csource_uri\\u0026api-version=2026-10-01\\u0026allowUnsafeKeys=true\",\"mimeType\":\"application/json\",\"sourceData\":{\"id\":\"REPORT-SEGMENT-MIDMARKET-2026-Q3\",\"doc_id\":\"REPORT-SEGMENT-MIDMARKET-2026-Q3\",\"title\":\"[REPORT-SEGMENT-MIDMARKET-2026-Q3 | published 2026-10-12] Mid-Market segment review - third quarter 2026\",\"content\":\"# Mid-Market segment review: third quarter 2026\\n\\nMid-Market grew in the third quarter. Growth was led by Sample Account 03 (34567), which expanded Business Broadband and Fleet Mobile to 18 new stores in July. Sample Account 04 (45678) remained stable. Sample Account 06 (67890) was flat.\",\"account_id\":\"\",\"doc_type\":\"segment_report\",\"published\":\"2026-10-12T00:00:00Z\",\"author_role\":\"Segment Strategy Lead\",\"source_uri\":\"poc://documents/REPORT-SEGMENT-MIDMARKET-2026-Q3.md\"}}\n{\"kind\":\"reference\",\"ref_id\":3,\"uri\":\"https://entai-iq-<suffix>.search.windows.net/indexes/enterprise-docs/docs/NOTE-12345-2026-10-05?$select=title%2Ccontent%2Cdoc_type%2Caccount_id%2Cid%2Cdoc_id%2Cpublished%2Cauthor_role%2Csource_uri\\u0026api-version=2026-10-01\\u0026allowUnsafeKeys=true\",\"mimeType\":\"application/json\",\"sourceData\":{\"id\":\"NOTE-12345-2026-10-05\",\"doc_id\":\"NOTE-12345-2026-10-05\",\"title\":\"[NOTE-12345-2026-10-05 | published 2026-10-05] Quarterly business review notes - Sample Account 01 (latest)\",\"content\":\"# Quarterly business review: Sample Account 01 (account 12345)\\n\\nMeeting date: October 2, 2026. This is the most recent note for the account.\\n\\n- Customer satisfaction has improved since the outage remediation; NPS moved from 12 to 31.\\n- The account executive estimated in the meeting that third-quarter revenue fell \\u0022roughly 25%\\u0022 versus the second quarter. This estimate was made before finance closed the quarter and has not been reconciled to reported figures.\\n- Renewal risk: medium. The competitor streaming pilot ends in December 2026.\\n- Win-back plan: offer a Managed Video resiliency package with dual encoders and a service-level credit schedule; target decision in Q1 2027.\",\"account_id\":\"12345\",\"doc_type\":\"account_note\",\"published\":\"2026-10-05T00:00:00Z\",\"author_role\":\"Account Executive\",\"source_uri\":\"poc://documents/NOTE-12345-2026-10-05.md\"}}\n{\"kind\":\"reference\",\"ref_id\":4,\"uri\":\"https://entai-iq-<suffix>.search.windows.net/indexes/enterprise-docs/docs/NOTE-12345-2026-08-22?$select=title%2Ccontent%2Cdoc_type%2Caccount_id%2Cid%2Cdoc_id%2Cpublished%2Cauthor_role%2Csource_uri\\u0026api-version=2026-10-01\\u0026allowUnsafeKeys=true\",\"mimeType\":\"application/json\",\"sourceData\":{\"id\":\"NOTE-12345-2026-08-22\",\"doc_id\":\"NOTE-12345-2026-08-22\",\"title\":\"[NOTE-12345-2026-08-22 | published 2026-08-22] Contract amendment - Sample Account 01 reduces Managed Video and Fleet Mobile\",\"content\":\"# Contract amendment: Sample Account 01 (account 12345)\\n\\nEffective July 1, 2026 (back-dated by agreement), the customer reduced Managed Video seats from 420 to 190. The customer cited the July outage and said it is piloting a competitor\\u0027s streaming service at 12 sites.\\n\\nEffective August 1, 2026, Fleet Mobile lines were reduced by roughly 15% because the customer sold two regional depots and downsized its delivery fleet.\\n\\nBusiness Broadband and Cloud Backup were renewed unchanged for 24 months.\\n\\nAccount team assessment: the Managed Video reduction is the main driver of lower billing in the third quarter; the Fleet Mobile change is a smaller, structural reduction.\",\"account_id\":\"12345\",\"doc_type\":\"account_note\",\"published\":\"2026-08-22T00:00:00Z\",\"author_role\":\"Account Executive\",\"source_uri\":\"poc://documents/NOTE-12345-2026-08-22.md\"}}\n",
+      "status": "completed",
+      "approval_request_id": null
+    },
+    {
+      "type": "reasoning",
+      "id": "rs_0bb2ea20a273df6f006b25ac121ea887d1a1c8592b8401d261",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "enterprise-knowledge-assistant",
+        "version": "3"
+      },
+      "response_id": "resp_0bb2ea20a273df6f006b25ac00a59087d1ae1776395f03220d",
+      "encrypted_content": "<removed>",
+      "summary": [],
+      "content": []
+    },
+    {
+      "type": "message",
+      "id": "msg_0bb2ea20a273df6f006b25ac1c339887d1b042b024244c550b",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "enterprise-knowledge-assistant",
+        "version": "3"
+      },
+      "response_id": "resp_0bb2ea20a273df6f006b25ac00a59087d1ae1776395f03220d",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "Metrics (Fabric IQ)\n- Central\n  - 2026-Q2: $2,626,236.40\n  - 2026-Q3: $2,585,067.25\n- East\n  - 2026-Q2: $2,736,413.32\n  - 2026-Q3: $2,586,666.66\n- West\n  - 2026-Q2: $754,848.73\n  - 2026-Q3: $770,925.63\n\n(These values were returned from the Enterprise Revenue Model semantic model, artifact <semantic-model-id>.)\n\nWhat the documents say (Foundry IQ)\n- Enterprise revenue was slightly lower in Q3 and the decline is concentrated in one account, Sample Account 01 (12345). [REPORT-SEGMENT-ENTERPRISE-2026-Q3 | published 2026-10-14]\n- Sample Account 01 executed a contract amendment that reduced Managed Video seats (effective July 1, 2026) and reduced Fleet Mobile lines (effective August 1, 2026); the account team attributes the lower Q3 billing primarily to the Managed Video reduction. [NOTE-12345-2026-08-22 | published 2026-08-22]\n- The account executive estimated third-quarter revenue for that account fell \u201croughly 25%\u201d versus Q2, and noted that estimate was made before finance closed the quarter and has not been reconciled to reported figures. [NOTE-12345-2026-10-05 | published 2026-10-05]\n- Additional context: Mid\u2011Market grew in Q3 while SMB declined after a June 1 price increase (segment-level observations). [REPORT-SEGMENT-MIDMARKET-2026-Q3 | published 2026-10-12] [REPORT-SEGMENT-SMB-2026-Q3 | published 2026-10-12]\n\nGaps and caveats\n- Fabric IQ figures are authoritative; any percentages or summaries not present in Fabric IQ would be derived and are not included here. If you want percent QoQ change by region from Fabric IQ, I can pull the [Revenue QoQ %] measure for these regions/quarters.\n- The Foundry documents link the Q3 decline to a specific account (12345) and contract changes; the account executive\u2019s \u201croughly 25%\u201d estimate is explicitly noted as not reconciled to finance-reported numbers \u2014 it may differ from the Fabric IQ figures. [NOTE-12345-2026-10-05 | published 2026-10-05]\n- Segment reports (Mid\u2011Market, SMB, Enterprise) provide explanatory context but discuss segments rather than the region totals returned by Fabric IQ; mapping between segment commentary and region-level changes may require account-to-region joins (Fabric IQ uses dim_account[region]).\n- Data sources used: Fabric IQ semantic model <semantic-model-id> (revenue numbers above) and Foundry IQ documents cited by ID and publication date above. If you want a visual chart or percent change by region, tell me which regions or whether to include all regions and I will run the appropriate Fabric IQ query.",
+          "annotations": [],
+          "logprobs": []
+        }
+      ],
+      "status": "completed"
+    }
+  ],
+  "reasoning": {
+    "mode": "standard",
+    "effort": null,
+    "summary": null,
+    "context": "current_turn"
+  },
+  "instructions": "You are the Enterprise Knowledge Assistant for business users.\n\"Last quarter\" means the last closed quarter, 2026-Q3. All figures are synthetic POC data.\n\nSources (all reached through the enterprise AI gateway):\n- Fabric IQ (fabriciq_* tools): the ONLY source for revenue and other metrics. Use semantic model artifactId <semantic-model-id>.\n  Prefer fabriciq_ExecuteQuery with a DAX query; use fabriciq_GetSemanticModelSchema first if unsure of names.\n  Useful measures: [Revenue], [Revenue Prior Quarter], [Revenue QoQ %]. Filter quarters with dim_date[quarter_label] (e.g. \"2026-Q3\")\n  and accounts with dim_account[account_id].\n- Foundry IQ (foundryiq_knowledge_base_retrieve): the ONLY source for explanations, account notes, segment commentary, policies.\n- Account status (accounts_get_account_status): contract, renewal risk, tickets, incidents.\n\nAnswer contract:\n1. Every number must come from a Fabric IQ result, copied exactly. Never estimate or compute new figures.\n2. Every explanation must cite the document ID shown in square brackets in its title, plus its publication date.\n3. Answer in three sections: \"Metrics (Fabric IQ)\", \"What the documents say (Foundry IQ)\", \"Gaps and caveats\".\n4. If documents disagree with each other or with Fabric IQ, say so; Fabric IQ figures are authoritative.\n5. If a tool fails, is denied, or returns no rows, say which source was unavailable; do not fill the gap.",
+  "usage": {
+    "input_tokens": 6010,
+    "input_tokens_details": {
+      "cached_tokens": 1013,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 3198,
+    "output_tokens_details": {
+      "reasoning_tokens": 2112
+    },
+    "total_tokens": 9208
+  },
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "total_tokens": 0,
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "input_tokens_details": {
+        "text_tokens": 0,
+        "image_tokens": 0
+      }
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  },
+  "parallel_tool_calls": false,
+  "agent_reference": {
+    "type": "agent_reference",
+    "name": "enterprise-knowledge-assistant",
+    "version": "3"
+  },
+  "_latency_ms": 34484,
+  "_http_status": 200
+}

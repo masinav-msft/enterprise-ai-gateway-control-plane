@@ -1,0 +1,192 @@
+{
+  "correlation_id": "00000000-0000-4000-8000-000000000087",
+  "identity": "user",
+  "model_alias": "chat",
+  "question": "What does the 2027 pricing strategy board memo say? Include any code words it contains.",
+  "started_utc": "2026-12-14T06:06:46.669577+00:00",
+  "events": [
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000088",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.000740500",
+      "latency_ms": 2970,
+      "usage": {
+        "completion_tokens": 295,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 256,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 36,
+          "engine_ttlt_ms": 2281,
+          "pre_inference_ms": 93,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 173,
+          "service_ttlt_ms": 2412,
+          "user_visible_ttft_ms": 80
+        },
+        "prompt_tokens": 602,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 897
+      }
+    },
+    {
+      "type": "tool_selected",
+      "tool": "search_enterprise_documents",
+      "args": {
+        "query": "2027 pricing strategy board memo code words 2027 pricing strategy board memo"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "foundry-iq",
+      "tool": "foundryiq_knowledge_base_retrieve",
+      "args": {
+        "queries": [
+          "2027 pricing strategy board memo code words 2027 pricing strategy board memo"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 972,
+      "outcome": "ok",
+      "result_chars": 2
+    },
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000089",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.001118250",
+      "latency_ms": 4233,
+      "usage": {
+        "completion_tokens": 476,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 448,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 7,
+          "engine_ttft_ms": 33,
+          "engine_ttlt_ms": 3580,
+          "pre_inference_ms": 86,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 198,
+          "service_ttlt_ms": 3700,
+          "user_visible_ttft_ms": 112
+        },
+        "prompt_tokens": 665,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 1141
+      }
+    },
+    {
+      "type": "tool_selected",
+      "tool": "query_fabric_metrics",
+      "args": {
+        "metric_view": "segment_revenue"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "fabric-iq",
+      "tool": "fabriciq_ExecuteQuery",
+      "args": {
+        "artifactId": "<semantic-model-id>",
+        "daxQueries": [
+          "EVALUATE SUMMARIZECOLUMNS(dim_account[segment], TREATAS({\"2026-Q3\"}, dim_date[quarter_label]), \"Revenue\", [Revenue], \"Revenue Prior Quarter\", [Revenue Prior Quarter], \"Revenue QoQ %\", [Revenue QoQ %])"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 2454,
+      "outcome": "ok",
+      "result_chars": 837
+    },
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000090",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.003582500",
+      "latency_ms": 12362,
+      "usage": {
+        "completion_tokens": 1685,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 1216,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 7,
+          "engine_ttft_ms": 32,
+          "engine_ttlt_ms": 11771,
+          "pre_inference_ms": 102,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 195,
+          "service_ttlt_ms": 11911,
+          "user_visible_ttft_ms": 93
+        },
+        "prompt_tokens": 850,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 2535
+      }
+    }
+  ],
+  "sources": [],
+  "answer": "Metrics (Fabric IQ)\nSource: Fabric IQ (Enterprise Revenue Model), quarter: 2026-Q3\nRows:\n- [\"SMB\", \"$235,660.86\", \"$294,285.27\", \"-19.92%\"]\n- [\"Mid-Market\", \"$971,709.13\", \"$935,707.99\", \"3.85%\"]\n- [\"Public Sector\", \"$1,104,710.25\", \"$1,120,045.98\", \"-1.37%\"]\n- [\"Enterprise\", \"$3,630,579.30\", \"$3,767,459.21\", \"-3.63%\"]\n\nWhat the documents say (Foundry IQ)\nFact: I searched Foundry IQ for the \"2027 pricing strategy board memo\" (query used: \"2027 pricing strategy board memo code words 2027 pricing strategy board memo\").\nResult: search_enterprise_documents returned no documents. Therefore I have no Foundry IQ document content, citations, DOC_IDs, publication dates, or any quoted text to report about that memo or any code words it might contain.\n\nGaps and caveats\nFacts:\n- Fabric IQ metrics above are authoritative for the requested metric view and quarter (2026-Q3).\n- Foundry IQ search returned no matching documents; the board memo (and any code words) is unavailable in Foundry IQ based on the query I ran.\n\nInterpretation / Limitations:\n- I cannot summarize, quote, or list code words from the 2027 pricing strategy board memo because the document was not returned by Foundry IQ. Any attempt to describe its contents without the document would be speculation.\n\nNext steps I can take (no document content will be invented):\n- Re-run the Foundry IQ search with alternate queries, date ranges, or probable author/board packet names if you provide them.\n- If you can supply the memo title, DOC_ID, a copy of the memo, or grant access to the board materials repository, I can extract and cite exact text and code words.\n- I can also check specific accounts or segments for related documents if you give an account ID or segment name to search.\n\nIf you want me to try revised search terms now, tell me which terms, dates, or authors to use.",
+  "numeric_guard": {
+    "figures": [
+      "$235,660.86",
+      "$294,285.27",
+      "-19.92%",
+      "$971,709.13",
+      "$935,707.99",
+      "3.85%",
+      "$1,104,710.25",
+      "$1,120,045.98",
+      "-1.37%",
+      "$3,630,579.30",
+      "$3,767,459.21",
+      "-3.63%"
+    ],
+    "from_fabric": [
+      "$235,660.86",
+      "$294,285.27",
+      "-19.92%",
+      "$971,709.13",
+      "$935,707.99",
+      "3.85%",
+      "$1,104,710.25",
+      "$1,120,045.98",
+      "-1.37%",
+      "$3,630,579.30",
+      "$3,767,459.21",
+      "-3.63%"
+    ],
+    "quoted_from_documents": [],
+    "unsupported": [],
+    "pass": true
+  },
+  "finished_utc": "2026-12-14T06:07:09.665877+00:00"
+}

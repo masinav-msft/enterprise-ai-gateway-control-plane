@@ -1,0 +1,186 @@
+{
+  "correlation_id": "00000000-0000-4000-8000-000000000059",
+  "identity": "user",
+  "model_alias": "chat",
+  "question": "What is the operational status and renewal risk of account 12345, and how does it relate to its revenue trend?",
+  "started_utc": "2026-12-14T05:53:18.032479+00:00",
+  "events": [
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000143",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.000591750",
+      "latency_ms": 2700,
+      "usage": {
+        "completion_tokens": 220,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 128,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 28,
+          "engine_ttlt_ms": 1747,
+          "pre_inference_ms": 79,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 403,
+          "service_ttlt_ms": 2117,
+          "user_visible_ttft_ms": 324
+        },
+        "prompt_tokens": 607,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 827
+      }
+    },
+    {
+      "type": "tool_selected",
+      "tool": "query_fabric_metrics",
+      "args": {
+        "metric_view": "account_revenue",
+        "account_id": "12345"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "fabric-iq",
+      "tool": "fabriciq_ExecuteQuery",
+      "args": {
+        "artifactId": "<semantic-model-id>",
+        "daxQueries": [
+          "EVALUATE SUMMARIZECOLUMNS(dim_account[account_id], dim_account[account_name], dim_account[segment], dim_account[region], TREATAS({\"12345\"}, dim_account[account_id]), TREATAS({\"2026-Q3\"}, dim_date[quarter_label]), \"Revenue\", [Revenue], \"Revenue Prior Quarter\", [Revenue Prior Quarter], \"Revenue QoQ %\", [Revenue QoQ %])"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 2117,
+      "outcome": "ok",
+      "result_chars": 869
+    },
+    {
+      "type": "tool_selected",
+      "tool": "get_account_status",
+      "args": {
+        "account_id": "12345"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "account-tools",
+      "tool": "accounts_get_account_status",
+      "args": {
+        "account_id": "12345"
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 2566,
+      "outcome": "ok",
+      "result_chars": 447
+    },
+    {
+      "type": "tool_selected",
+      "tool": "search_enterprise_documents",
+      "args": {
+        "query": "account 12345 status renewal risk revenue trend"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "foundry-iq",
+      "tool": "foundryiq_knowledge_base_retrieve",
+      "args": {
+        "queries": [
+          "account 12345 status renewal risk revenue trend"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 983,
+      "outcome": "ok",
+      "result_chars": 8197
+    },
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000144",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.008467000",
+      "latency_ms": 30889,
+      "usage": {
+        "completion_tokens": 3985,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 2368,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 7,
+          "engine_ttft_ms": 56,
+          "engine_ttlt_ms": 29906,
+          "pre_inference_ms": 193,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 328,
+          "service_ttlt_ms": 30173,
+          "user_visible_ttft_ms": 135
+        },
+        "prompt_tokens": 1988,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 5973
+      }
+    }
+  ],
+  "sources": [],
+  "answer": "Metrics (Fabric IQ)\n\n- Fabric IQ (quarter = 2026-Q3) \u2014 account row:\n  - account_id: 12345\n  - account_name: Sample Account 01\n  - segment: Enterprise\n  - region: East\n  - Revenue: $837,357.38\n  - Revenue Prior Quarter: $977,571.68\n  - Revenue QoQ %: -14.34%\n\n- Operational status (Account Status API):\n  - account_id: 12345\n  - account_name: Sample Account 01\n  - account_owner: Account Owner A\n  - contract_status: Active - amended 2026-08-22\n  - renewal_date: 2027-06-30\n  - renewal_risk: Medium\n  - open_support_tickets: 3\n  - last_major_incident: 2026-07-09 Managed Video outage (resolved 2026-07-12)\n  - last_qbr: 2026-10-02\n  - health_score: 64\n\nWhat the documents say (Foundry IQ)\n\n- [NOTE-12345-2026-10-05] published 2026-10-05 \u2014 Quarterly business review notes\n  - Facts cited: customer NPS improved (from 12 to 31); account executive estimated third-quarter revenue fell \"roughly 25%\" versus the second quarter (the note says this estimate was made before finance closed the quarter and has not been reconciled to reported figures); renewal risk: medium; competitor streaming pilot ends December 2026; win-back plan proposed (Managed Video resiliency package).  \n  - Citation: [NOTE-12345-2026-10-05] (published 2026-10-05).\n\n- [REPORT-SEGMENT-ENTERPRISE-2026-Q3] published 2026-10-14 \u2014 Enterprise segment review (Q3 2026)\n  - Facts cited: Enterprise revenue was slightly lower in Q3; the decline is concentrated in one account, Sample Account 01 (12345), following the July Managed Video outage and the subsequent contract amendment.  \n  - Citation: [REPORT-SEGMENT-ENTERPRISE-2026-Q3] (published 2026-10-14).\n\n- [NOTE-12345-2026-08-22] published 2026-08-22 \u2014 Contract amendment note\n  - Facts cited: Effective July 1, 2026 (back-dated by agreement), customer reduced Managed Video seats from 420 to 190; effective August 1, 2026, Fleet Mobile lines were reduced by roughly 15%; Business Broadband and Cloud Backup were renewed unchanged for 24 months; account team assessment: Managed Video reduction is the main driver of lower billing in Q3.  \n  - Citation: [NOTE-12345-2026-08-22] (published 2026-08-22).\n\n- [NOTE-12345-2026-09-30] published 2026-09-30 \u2014 Finance analyst commentary\n  - Facts cited: Finance view is that price competitiveness, not only the July outage, contributed to the Managed Video reduction; a competitor quoted roughly 30% below our per-seat list price during the customer's July procurement review. The note explicitly says this differs from the account team's assessment and that both factors are documented.  \n  - Citation: [NOTE-12345-2026-09-30] (published 2026-09-30).\n\nDistinguishing facts from interpretations / discrepancies\n- Facts (authoritative):\n  - Fabric IQ (authoritative for revenue figures): Q3 2026 Revenue = $837,357.38; Prior Quarter = $977,571.68; QoQ change = -14.34%.\n  - Account status (Account Status API): contract_status = \"Active - amended 2026-08-22\"; renewal_risk = \"Medium\"; last_major_incident = \"2026-07-09 Managed Video outage (resolved 2026-07-12)\"; open_support_tickets = 3; health_score = 64.\n  - Contract amendment details and seat/line changes (documented): Managed Video seats reduced from 420 to 190; Fleet Mobile reduced ~15% [NOTE-12345-2026-08-22] (published 2026-08-22).\n\n- Interpretations / documented assessments:\n  - Account team interpretation: the Managed Video reduction (and the July outage) is the main driver of the Q3 revenue decline [NOTE-12345-2026-08-22] (published 2026-08-22) and supported by the segment review [REPORT-SEGMENT-ENTERPRISE-2026-Q3] (published 2026-10-14).\n  - Finance interpretation: price competitiveness (competitor quoting ~30% below list) also materially contributed to Managed Video reductions [NOTE-12345-2026-09-30] (published 2026-09-30).\n  - Account executive estimate in the QBR: \"roughly 25%\" QoQ decline (estimate made before finance closed the quarter) [NOTE-12345-2026-10-05] (published 2026-10-05).\n\n- Document vs Fabric IQ discrepancy (flagged):\n  - The account executive's QBR estimate of \"roughly 25%\" QoQ decline [NOTE-12345-2026-10-05] (published 2026-10-05) differs from the Fabric IQ QoQ figure of -14.34% for 2026-Q3. Fabric IQ is the authoritative source for the reported revenue numbers; the QBR estimate was made before finance closed the quarter and \"has not been reconciled to reported figures\" per the note.\n\nGaps and caveats\n\n- Source authority and numbers:\n  - Fabric IQ is the authoritative source for the revenue figures shown above (2026-Q3). If you need additional historical quarters or product-level revenue breakdowns, request the specific metric_view \"account_revenue_by_product\" or another quarter and I will pull governed figures.\n  - Operational status and renewal risk are coming from the Account Status API (get_account_status). Explanations for causes and recommended actions come from Foundry IQ documents and are cited above.\n\n- Conflicting explanations:\n  - Documents disagree on the relative weight of causes for the revenue decline: account team points to the outage + contract amendment, while finance highlights competitor price pressure. Both positions are documented; there is not yet a reconciled, single-cause statement in the documents returned. See [NOTE-12345-2026-08-22] (published 2026-08-22) and [NOTE-12345-2026-09-30] (published 2026-09-30).\n\n- Renewal risk context:\n  - Both the Account Status API and the QBR note indicate renewal risk = Medium (Account Status API: renewal_risk = \"Medium\"; QBR note: \"Renewal risk: medium\" [NOTE-12345-2026-10-05] (published 2026-10-05)). The competitor streaming pilot that ends December 2026 is a timing risk for renewal decisions per the QBR note.\n\nIf you want, I can:\n- Pull product-level revenue for 2026-Q3 to show how much Managed Video contributed to the $837,357.38 (use metric_view = \"account_revenue_by_product\" for account_id = 12345), or\n- Pull prior quarters (e.g., 2026-Q2 and 2026-Q1) for a trend, or\n- Compile a concise recommended action list based on the win-back plan in the QBR note.",
+  "numeric_guard": {
+    "figures": [
+      "$837,357.38",
+      "$977,571.68",
+      "-14.34%",
+      "25%",
+      "15%",
+      "30%",
+      "$837,357.38",
+      "$977,571.68",
+      "-14.34%",
+      "15%",
+      "30%",
+      "25%",
+      "25%",
+      "-14.34%",
+      "$837,357.38"
+    ],
+    "from_fabric": [
+      "$837,357.38",
+      "$977,571.68",
+      "-14.34%",
+      "$837,357.38",
+      "$977,571.68",
+      "-14.34%",
+      "-14.34%",
+      "$837,357.38"
+    ],
+    "quoted_from_documents": [],
+    "unsupported": [
+      "25%",
+      "15%",
+      "30%",
+      "15%",
+      "30%",
+      "25%",
+      "25%"
+    ],
+    "pass": false
+  },
+  "finished_utc": "2026-12-14T05:53:57.289735+00:00"
+}

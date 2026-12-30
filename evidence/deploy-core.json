@@ -1,0 +1,89 @@
+{
+  "outputs": {
+    "appInsightsConnectionString": {
+      "type": "String",
+      "value": "<redacted>"
+    },
+    "appInsightsId": {
+      "type": "String",
+      "value": "/subscriptions/<subscription-id>/resourceGroups/rg-entai-aigw-poc/providers/Microsoft.Insights/components/entai-appi-<suffix>"
+    },
+    "foundryEndpoint": {
+      "type": "String",
+      "value": "https://entai-foundry-<suffix>.cognitiveservices.azure.com/"
+    },
+    "foundryId": {
+      "type": "String",
+      "value": "/subscriptions/<subscription-id>/resourceGroups/rg-entai-aigw-poc/providers/Microsoft.CognitiveServices/accounts/entai-foundry-<suffix>"
+    },
+    "foundryName": {
+      "type": "String",
+      "value": "entai-foundry-<suffix>"
+    },
+    "gatewayId": {
+      "type": "String",
+      "value": "/subscriptions/<subscription-id>/resourceGroups/rg-entai-aigw-poc/providers/Microsoft.ApiManagement/aigateways/entai-aigw-<suffix>"
+    },
+    "gatewayName": {
+      "type": "String",
+      "value": "entai-aigw-<suffix>"
+    },
+    "gatewayPrincipalId": {
+      "type": "String",
+      "value": "00000000-0000-4000-8000-000000000010"
+    },
+    "gatewayUrl": {
+      "type": "String",
+      "value": "https://<gateway-host>.ai.gateway.azure.com"
+    },
+    "logAnalyticsCustomerId": {
+      "type": "String",
+      "value": "<log-analytics-workspace-id>"
+    },
+    "logAnalyticsId": {
+      "type": "String",
+      "value": "/subscriptions/<subscription-id>/resourceGroups/rg-entai-aigw-poc/providers/Microsoft.OperationalInsights/workspaces/entai-law-<suffix>"
+    },
+    "oboIdentityClientId": {
+      "type": "String",
+      "value": "00000000-0000-4000-8000-000000000011"
+    },
+    "oboIdentityId": {
+      "type": "String",
+      "value": "/subscriptions/<subscription-id>/resourceGroups/rg-entai-aigw-poc/providers/Microsoft.ManagedIdentity/userAssignedIdentities/entai-aigw-obo-<suffix>"
+    },
+    "oboIdentityPrincipalId": {
+      "type": "String",
+      "value": "00000000-0000-4000-8000-000000000012"
+    },
+    "projectEndpoint": {
+      "type": "String",
+      "value": "https://entai-foundry-<suffix>.services.ai.azure.com/api/projects/enterprise-assistant"
+    },
+    "projectName": {
+      "type": "String",
+      "value": "enterprise-assistant"
+    },
+    "projectPrincipalId": {
+      "type": "String",
+      "value": "<project-mi-object-id>"
+    },
+    "searchEndpoint": {
+      "type": "String",
+      "value": "https://entai-iq-<suffix>.search.windows.net"
+    },
+    "searchId": {
+      "type": "String",
+      "value": "/subscriptions/<subscription-id>/resourceGroups/rg-entai-aigw-poc/providers/Microsoft.Search/searchServices/entai-iq-<suffix>"
+    },
+    "searchName": {
+      "type": "String",
+      "value": "entai-iq-<suffix>"
+    },
+    "searchPrincipalId": {
+      "type": "String",
+      "value": "00000000-0000-4000-8000-000000000013"
+    }
+  },
+  "state": "Succeeded"
+}

@@ -1,0 +1,161 @@
+{
+  "correlation_id": "00000000-0000-4000-8000-000000000042",
+  "identity": "user",
+  "model_alias": "chat",
+  "question": "The account executive said account 12345 revenue fell about 25%. Is that right?",
+  "started_utc": "2026-12-14T06:18:14.965335+00:00",
+  "events": [
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000073",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.000816250",
+      "latency_ms": 3862,
+      "usage": {
+        "completion_tokens": 333,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 256,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 8,
+          "engine_ttft_ms": 28,
+          "engine_ttlt_ms": 2862,
+          "pre_inference_ms": 141,
+          "service_tbt_ms": 8,
+          "service_ttft_ms": 480,
+          "service_ttlt_ms": 3310,
+          "user_visible_ttft_ms": 340
+        },
+        "prompt_tokens": 601,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 934
+      }
+    },
+    {
+      "type": "tool_selected",
+      "tool": "query_fabric_metrics",
+      "args": {
+        "metric_view": "account_revenue",
+        "account_id": "12345"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "fabric-iq",
+      "tool": "fabriciq_ExecuteQuery",
+      "args": {
+        "artifactId": "<semantic-model-id>",
+        "daxQueries": [
+          "EVALUATE SUMMARIZECOLUMNS(dim_account[account_id], dim_account[account_name], dim_account[segment], dim_account[region], TREATAS({\"12345\"}, dim_account[account_id]), TREATAS({\"2026-Q3\"}, dim_date[quarter_label]), \"Revenue\", [Revenue], \"Revenue Prior Quarter\", [Revenue Prior Quarter], \"Revenue QoQ %\", [Revenue QoQ %])"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 2947,
+      "outcome": "ok",
+      "result_chars": 869
+    },
+    {
+      "type": "tool_selected",
+      "tool": "search_enterprise_documents",
+      "args": {
+        "query": "Account 12345 revenue decline 25% account notes"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "foundry-iq",
+      "tool": "foundryiq_knowledge_base_retrieve",
+      "args": {
+        "queries": [
+          "Account 12345 revenue decline 25% account notes"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 1124,
+      "outcome": "ok",
+      "result_chars": 8197
+    },
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000074",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.005301250",
+      "latency_ms": 20240,
+      "usage": {
+        "completion_tokens": 2462,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 1664,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 8,
+          "engine_ttft_ms": 49,
+          "engine_ttlt_ms": 19415,
+          "pre_inference_ms": 97,
+          "service_tbt_ms": 8,
+          "service_ttft_ms": 196,
+          "service_ttlt_ms": 19553,
+          "user_visible_ttft_ms": 99
+        },
+        "prompt_tokens": 1509,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 3971
+      }
+    }
+  ],
+  "sources": [
+    "[NOTE-12345-2026-10-05 | published 2026-10-05] Quarterly business review notes -",
+    "[REPORT-SEGMENT-ENTERPRISE-2026-Q3 | published 2026-10-14] Enterprise segment re",
+    "[NOTE-12345-2026-09-30 | published 2026-09-30] Finance analyst commentary - Lake",
+    "[NOTE-12345-2026-08-22 | published 2026-08-22] Contract amendment - Sample Account 01"
+  ],
+  "answer": "Metrics (Fabric IQ)\n- Source: Fabric IQ (Enterprise Revenue Model), quarter 2026-Q3\n- dim_account account_id: 12345\n- dim_account account_name: Sample Account 01\n- dim_account segment: Enterprise\n- dim_account region: East\n- Revenue: $837,357.38\n- Revenue Prior Quarter: $977,571.68\n- Revenue QoQ %: -14.34%\n\nWhat the documents say (Foundry IQ)\n- [NOTE-12345-2026-10-05] (published 2026-10-05): Quarterly business review notes. The account executive estimated third-quarter revenue fell \"roughly 25%\" vs the prior quarter; the note explicitly says that estimate was made before finance closed the quarter and \"has not been reconciled to reported figures.\" Renewal risk: medium.\n- [REPORT-SEGMENT-ENTERPRISE-2026-Q3] (published 2026-10-14): Enterprise segment review. States the third-quarter decline is concentrated in Sample Account 01 (12345) following the July Managed Video outage.\n- [NOTE-12345-2026-09-30] (published 2026-09-30): Finance analyst commentary. Finance attributes part of the Managed Video reduction to competitor pricing (competitor quoted \"roughly 30% below our per-seat list price\") and indicates this is a contributing factor alongside the outage.\n- [NOTE-12345-2026-08-22] (published 2026-08-22): Contract amendment. Documents that Managed Video seats were reduced (customer-reported change) and that Fleet Mobile lines were reduced (customer sold depots and downsized). The account team assesses the Managed Video reduction as the main driver of lower billing in Q3.\n\nDistinguishing facts from interpretations\n- Fact (authoritative): Fabric IQ reports Q3 revenue for account 12345 as $837,357.38, prior quarter $977,571.68, a QoQ change of -14.34% (2026-Q3).\n- Interpretation / estimate: The account executive's estimate of \"roughly 25%\" decline (noted in [NOTE-12345-2026-10-05], published 2026-10-05) is an internal estimate made before finance closed the quarter and has not been reconciled to reported figures.\n- Conflicting explanations in documents: The account team attributes the decline mainly to the July outage ([NOTE-12345-2026-08-22], published 2026-08-22), while finance highlights competitor price pressure as a contributing factor ([NOTE-12345-2026-09-30], published 2026-09-30). Both explanations are documented; the relative weight has not been confirmed with the customer.\n\nGaps and caveats\n- The Fabric IQ revenue figures (above) are the authoritative, governed revenue numbers; they differ from the AE's \"roughly 25%\" estimate. That discrepancy is noted in documents ([NOTE-12345-2026-10-05], published 2026-10-05).\n- The AE estimate was made prior to quarter close and explicitly \"has not been reconciled to reported figures\" ([NOTE-12345-2026-10-05], published 2026-10-05).\n- Documents provide explanations and operational changes (seat reductions, pilot with competitor, etc.) but do not replace the governed Fabric IQ revenue figures; use Fabric IQ for any revenue reporting or decisions.\n- If you want reconciliation details (how the AE estimate was calculated, mapping of seat reductions to billed revenue, or finance\u2019s reconciliation work), I can request the specific finance reconciliation note or a follow-up with the account/finance owners\u2014those sources would be additional Foundry IQ documents or direct account/finance inputs.",
+  "numeric_guard": {
+    "figures": [
+      "$837,357.38",
+      "$977,571.68",
+      "-14.34%",
+      "25%",
+      "30%",
+      "$837,357.38",
+      "$977,571.68",
+      "-14.34%",
+      "25%",
+      "25%"
+    ],
+    "from_fabric": [
+      "$837,357.38",
+      "$977,571.68",
+      "-14.34%",
+      "$837,357.38",
+      "$977,571.68",
+      "-14.34%"
+    ],
+    "quoted_from_documents": [
+      "25%",
+      "30%",
+      "25%",
+      "25%"
+    ],
+    "unsupported": [],
+    "pass": true
+  },
+  "finished_utc": "2026-12-14T06:18:43.141072+00:00"
+}

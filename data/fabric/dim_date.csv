@@ -1,0 +1,13 @@
+month_start,year,quarter_label,month_name,is_closed_quarter
+2026-01-01,2026,2026-Q1,January,True
+2026-02-01,2026,2026-Q1,February,True
+2026-03-01,2026,2026-Q1,March,True
+2026-04-01,2026,2026-Q2,April,True
+2026-05-01,2026,2026-Q2,May,True
+2026-06-01,2026,2026-Q2,June,True
+2026-07-01,2026,2026-Q3,July,True
+2026-08-01,2026,2026-Q3,August,True
+2026-09-01,2026,2026-Q3,September,True
+2026-10-01,2026,2026-Q4,October,False
+2026-11-01,2026,2026-Q4,November,False
+2026-12-01,2026,2026-Q4,December,False

@@ -1,0 +1,360 @@
+{
+  "costs": [
+    {
+      "appid": "",
+      "azp": "00000000-0000-4000-8000-000000000016",
+      "oid": "00000000-0000-4000-8000-000000000017",
+      "alias": "chat",
+      "model": "gpt-5-mini-2025-08-07",
+      "calls": 88,
+      "cost_usd": 0.23514,
+      "denied": 0
+    },
+    {
+      "appid": "00000000-0000-4000-8000-000000000018",
+      "azp": "",
+      "oid": "<project-mi-object-id>",
+      "alias": "chat",
+      "model": "gpt-5-mini",
+      "calls": 12,
+      "cost_usd": 0.029784,
+      "denied": 0
+    },
+    {
+      "appid": "",
+      "azp": "00000000-0000-4000-8000-000000000019",
+      "oid": "00000000-0000-4000-8000-000000000020",
+      "alias": "chat",
+      "model": "gpt-5-mini-2025-08-07",
+      "calls": 186,
+      "cost_usd": 0.006751,
+      "denied": 0
+    },
+    {
+      "appid": "",
+      "azp": "00000000-0000-4000-8000-000000000021",
+      "oid": "00000000-0000-4000-8000-000000000022",
+      "alias": "chat-economy",
+      "model": "gpt-5-nano-2025-08-07",
+      "calls": 2,
+      "cost_usd": 0.003312,
+      "denied": 0
+    }
+  ],
+  "tokens": [
+    {
+      "model": "gpt-5-nano-2025-08-07",
+      "token_type": "completion_tokens",
+      "appid": "n/a",
+      "azp": "00000000-0000-4000-8000-000000000021",
+      "oid": "00000000-0000-4000-8000-000000000022",
+      "tokens": 4683
+    },
+    {
+      "model": "gpt-5-mini-2025-08-07",
+      "token_type": "total_tokens",
+      "appid": null,
+      "azp": null,
+      "oid": "00000000-0000-4000-8000-000000000020",
+      "tokens": 23
+    },
+    {
+      "model": "gpt-5-mini-2025-08-07",
+      "token_type": "prompt_tokens",
+      "appid": null,
+      "azp": null,
+      "oid": "00000000-0000-4000-8000-000000000020",
+      "tokens": 13
+    },
+    {
+      "model": "gpt-5-mini-2025-08-07",
+      "token_type": "completion_tokens_details.reasoning_tokens",
+      "appid": null,
+      "azp": null,
+      "oid": "00000000-0000-4000-8000-000000000017",
+      "tokens": 7616
+    },
+    {
+      "model": "gpt-5-nano-2025-08-07",
+      "token_type": "completion_tokens",
+      "appid": null,
+      "azp": null,
+      "oid": "00000000-0000-4000-8000-000000000022",
+      "tokens": 3591
+    },
+    {
+      "model": "gpt-5-nano-2025-08-07",
+      "token_type": "total_tokens",
+      "appid": "n/a",
+      "azp": "00000000-0000-4000-8000-000000000021",
+      "oid": "00000000-0000-4000-8000-000000000022",
+      "tokens": 4703
+    },
+    {
+      "model": "gpt-5-mini-2025-08-07",
+      "token_type": "total_tokens",
+      "appid": "n/a",
+      "azp": "00000000-0000-4000-8000-000000000019",
+      "oid": "00000000-0000-4000-8000-000000000020",
+      "tokens": 4663
+    },
+    {
+      "model": "gpt-5-mini-2025-08-07",
+      "token_type": "total_tokens",
+      "appid": null,
+      "azp": null,
+      "oid": "00000000-0000-4000-8000-000000000017",
+      "tokens": 34901
+    },
+    {
+      "model": "gpt-5-mini-2025-08-07",
+      "token_type": "prompt_tokens",
+      "appid": "n/a",
+      "azp": "00000000-0000-4000-8000-000000000019",
+      "oid": "00000000-0000-4000-8000-000000000020",
+      "tokens": 1485
+    },
+    {
+      "model": "gpt-5-nano-2025-08-07",
+      "token_type": "completion_tokens_details.reasoning_tokens",
+      "appid": "n/a",
+      "azp": "00000000-0000-4000-8000-000000000021",
+      "oid": "00000000-0000-4000-8000-000000000022",
+      "tokens": 4288
+    },
+    {
+      "model": "gpt-5-mini-2025-08-07",
+      "token_type": "prompt_tokens",
+      "appid": null,
+      "azp": null,
+      "oid": "00000000-0000-4000-8000-000000000017",
+      "tokens": 22673
+    },
+    {
+      "model": "gpt-5-mini-2025-08-07",
+      "token_type": "prompt_tokens_details.cached_tokens",
+      "appid": null,
+      "azp": null,
+      "oid": "00000000-0000-4000-8000-000000000017",
+      "tokens": 4736
+    },
+    {
+      "model": "gpt-5-mini-2025-08-07",
+      "token_type": "completion_tokens_details.reasoning_tokens",
+      "appid": "n/a",
+      "azp": "00000000-0000-4000-8000-000000000019",
+      "oid": "00000000-0000-4000-8000-000000000020",
+      "tokens": 3168
+    },
+    {
+      "model": "gpt-5-nano-2025-08-07",
+      "token_type": "prompt_tokens",
+      "appid": "n/a",
+      "azp": "00000000-0000-4000-8000-000000000021",
+      "oid": "00000000-0000-4000-8000-000000000022",
+      "tokens": 20
+    },
+    {
+      "model": "gpt-5-mini-2025-08-07",
+      "token_type": "completion_tokens",
+      "appid": null,
+      "azp": null,
+      "oid": "00000000-0000-4000-8000-000000000017",
+      "tokens": 12228
+    },
+    {
+      "model": "gpt-5-mini-2025-08-07",
+      "token_type": "total_tokens",
+      "appid": "n/a",
+      "azp": "00000000-0000-4000-8000-000000000016",
+      "oid": "00000000-0000-4000-8000-000000000017",
+      "tokens": 164715
+    },
+    {
+      "model": "gpt-5-nano-2025-08-07",
+      "token_type": "completion_tokens_details.reasoning_tokens",
+      "appid": null,
+      "azp": null,
+      "oid": "00000000-0000-4000-8000-000000000022",
+      "tokens": 3200
+    },
+    {
+      "model": "gpt-5-mini-2025-08-07",
+      "token_type": "prompt_tokens",
+      "appid": "n/a",
+      "azp": "00000000-0000-4000-8000-000000000016",
+      "oid": "00000000-0000-4000-8000-000000000017",
+      "tokens": 74307
+    },
+    {
+      "model": "gpt-5-mini-2025-08-07",
+      "token_type": "prompt_tokens_details.cached_tokens",
+      "appid": "n/a",
+      "azp": "00000000-0000-4000-8000-000000000016",
+      "oid": "00000000-0000-4000-8000-000000000017",
+      "tokens": 1664
+    },
+    {
+      "model": "gpt-5-mini-2025-08-07",
+      "token_type": "completion_tokens_details.reasoning_tokens",
+      "appid": "n/a",
+      "azp": "00000000-0000-4000-8000-000000000016",
+      "oid": "00000000-0000-4000-8000-000000000017",
+      "tokens": 59712
+    },
+    {
+      "model": "gpt-5-mini-2025-08-07",
+      "token_type": "completion_tokens",
+      "appid": null,
+      "azp": null,
+      "oid": "00000000-0000-4000-8000-000000000020",
+      "tokens": 10
+    },
+    {
+      "model": "gpt-5-mini-2025-08-07",
+      "token_type": "completion_tokens",
+      "appid": "n/a",
+      "azp": "00000000-0000-4000-8000-000000000016",
+      "oid": "00000000-0000-4000-8000-000000000017",
+      "tokens": 90408
+    },
+    {
+      "model": "gpt-5-nano-2025-08-07",
+      "token_type": "prompt_tokens",
+      "appid": null,
+      "azp": null,
+      "oid": "00000000-0000-4000-8000-000000000022",
+      "tokens": 20
+    },
+    {
+      "model": "gpt-5-mini-2025-08-07",
+      "token_type": "completion_tokens",
+      "appid": "n/a",
+      "azp": "00000000-0000-4000-8000-000000000019",
+      "oid": "00000000-0000-4000-8000-000000000020",
+      "tokens": 3178
+    },
+    {
+      "model": "gpt-5-nano-2025-08-07",
+      "token_type": "total_tokens",
+      "appid": null,
+      "azp": null,
+      "oid": "00000000-0000-4000-8000-000000000022",
+      "tokens": 3611
+    }
+  ],
+  "tools": [
+    {
+      "caller": "00000000-0000-4000-8000-000000000016",
+      "oid": "00000000-0000-4000-8000-000000000017",
+      "server": "",
+      "tool": "fabriciq_ExecuteQuery",
+      "calls": 2,
+      "errors": 2
+    },
+    {
+      "caller": "00000000-0000-4000-8000-000000000016",
+      "oid": "00000000-0000-4000-8000-000000000017",
+      "server": "fabriciq",
+      "tool": "ExecuteQuery",
+      "calls": 38,
+      "errors": 0
+    },
+    {
+      "caller": "00000000-0000-4000-8000-000000000016",
+      "oid": "00000000-0000-4000-8000-000000000017",
+      "server": "foundryiq",
+      "tool": "knowledge_base_retrieve",
+      "calls": 41,
+      "errors": 0
+    },
+    {
+      "caller": "00000000-0000-4000-8000-000000000018",
+      "oid": "<project-mi-object-id>",
+      "server": "foundryiq",
+      "tool": "knowledge_base_retrieve",
+      "calls": 1,
+      "errors": 0
+    },
+    {
+      "caller": "00000000-0000-4000-8000-000000000019",
+      "oid": "00000000-0000-4000-8000-000000000020",
+      "server": "",
+      "tool": "accounts_get_account_status",
+      "calls": 3,
+      "errors": 1
+    },
+    {
+      "caller": "00000000-0000-4000-8000-000000000019",
+      "oid": "00000000-0000-4000-8000-000000000020",
+      "server": "accounts",
+      "tool": "get_account_status",
+      "calls": 8,
+      "errors": 0
+    },
+    {
+      "caller": "00000000-0000-4000-8000-000000000019",
+      "oid": "00000000-0000-4000-8000-000000000020",
+      "server": "learn",
+      "tool": "microsoft_docs_search",
+      "calls": 2,
+      "errors": 0
+    },
+    {
+      "caller": "00000000-0000-4000-8000-000000000016",
+      "oid": "00000000-0000-4000-8000-000000000017",
+      "server": "accounts",
+      "tool": "get_account_status",
+      "calls": 6,
+      "errors": 0
+    },
+    {
+      "caller": "00000000-0000-4000-8000-000000000018",
+      "oid": "<project-mi-object-id>",
+      "server": "accounts",
+      "tool": "get_account_status",
+      "calls": 1,
+      "errors": 0
+    },
+    {
+      "caller": "00000000-0000-4000-8000-000000000009",
+      "oid": "00000000-0000-4000-8000-000000000009",
+      "server": "accounts",
+      "tool": "get_account_status",
+      "calls": 2,
+      "errors": 0
+    },
+    {
+      "caller": "00000000-0000-4000-8000-000000000009",
+      "oid": "00000000-0000-4000-8000-000000000009",
+      "server": "foundryiq",
+      "tool": "knowledge_base_retrieve",
+      "calls": 2,
+      "errors": 0
+    },
+    {
+      "caller": "00000000-0000-4000-8000-000000000009",
+      "oid": "00000000-0000-4000-8000-000000000009",
+      "server": "",
+      "tool": "accounts_get_account_status",
+      "calls": 1,
+      "errors": 0
+    }
+  ],
+  "pricing": {
+    "as_of": "2026-12-13",
+    "source": "Azure OpenAI public list prices, Global Standard (verify before use)",
+    "gpt-5-mini": {
+      "input": 0.25,
+      "output": 2.0
+    },
+    "gpt-5-nano": {
+      "input": 0.05,
+      "output": 0.4
+    },
+    "text-embedding-3-small": {
+      "input": 0.02,
+      "output": 0.0
+    }
+  }
+}

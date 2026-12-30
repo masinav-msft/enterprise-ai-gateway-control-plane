@@ -1,0 +1,191 @@
+{
+  "correlation_id": "00000000-0000-4000-8000-000000000045",
+  "identity": "user",
+  "model_alias": "chat",
+  "question": "Which region had the highest revenue last quarter?",
+  "started_utc": "2026-12-14T06:19:48.492590+00:00",
+  "events": [
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000103",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.000474000",
+      "latency_ms": 2002,
+      "usage": {
+        "completion_tokens": 163,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 128,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 7,
+          "engine_ttft_ms": 30,
+          "engine_ttlt_ms": 1254,
+          "pre_inference_ms": 89,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 158,
+          "service_ttlt_ms": 1376,
+          "user_visible_ttft_ms": 69
+        },
+        "prompt_tokens": 592,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 755
+      }
+    },
+    {
+      "type": "tool_selected",
+      "tool": "query_fabric_metrics",
+      "args": {
+        "metric_view": "region_revenue",
+        "quarter": "2026-Q3"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "fabric-iq",
+      "tool": "fabriciq_ExecuteQuery",
+      "args": {
+        "artifactId": "<semantic-model-id>",
+        "daxQueries": [
+          "EVALUATE SUMMARIZECOLUMNS(dim_account[region], TREATAS({\"2026-Q3\"}, dim_date[quarter_label]), \"Revenue\", [Revenue], \"Revenue Prior Quarter\", [Revenue Prior Quarter], \"Revenue QoQ %\", [Revenue QoQ %])"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 2503,
+      "outcome": "ok",
+      "result_chars": 772
+    },
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000104",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.000667250",
+      "latency_ms": 2686,
+      "usage": {
+        "completion_tokens": 239,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 192,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 7,
+          "engine_ttft_ms": 34,
+          "engine_ttlt_ms": 1995,
+          "pre_inference_ms": 93,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 164,
+          "service_ttlt_ms": 2120,
+          "user_visible_ttft_ms": 71
+        },
+        "prompt_tokens": 757,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 996
+      }
+    },
+    {
+      "type": "tool_selected",
+      "tool": "search_enterprise_documents",
+      "args": {
+        "query": "2026-Q3 region revenue East Central West highest revenue last quarter 2026-Q3 region performance East Central West"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "foundry-iq",
+      "tool": "foundryiq_knowledge_base_retrieve",
+      "args": {
+        "queries": [
+          "2026-Q3 region revenue East Central West highest revenue last quarter 2026-Q3 region performance East Central West"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 1094,
+      "outcome": "ok",
+      "result_chars": 1680
+    },
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000105",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.002975500",
+      "latency_ms": 12243,
+      "usage": {
+        "completion_tokens": 1368,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 960,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 8,
+          "engine_ttft_ms": 33,
+          "engine_ttlt_ms": 11320,
+          "pre_inference_ms": 179,
+          "service_tbt_ms": 8,
+          "service_ttft_ms": 290,
+          "service_ttlt_ms": 11543,
+          "user_visible_ttft_ms": 111
+        },
+        "prompt_tokens": 958,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 2326
+      }
+    }
+  ],
+  "sources": [
+    "[REPORT-SEGMENT-ENTERPRISE-2026-Q3 | published 2026-10-14] Enterprise segment re"
+  ],
+  "answer": "Metrics (Fabric IQ)\n- Quarter: 2026-Q3 (last closed quarter)\n- East \u2014 Revenue: \"$2,586,666.66\"; Revenue Prior Quarter: \"$2,736,413.32\"; Revenue QoQ %: \"-5.47%\"\n- Central \u2014 Revenue: \"$2,585,067.25\"; Revenue Prior Quarter: \"$2,626,236.40\"; Revenue QoQ %: \"-1.57%\"\n- West \u2014 Revenue: \"$770,925.63\"; Revenue Prior Quarter: \"$754,848.73\"; Revenue QoQ %: \"2.13%\"\n\nFact (from Fabric IQ): The region with the highest revenue in 2026-Q3 is East with revenue of \"$2,586,666.66\".\n\nWhat the documents say (Foundry IQ)\n- The enterprise segment review notes that enterprise revenue was slightly lower in the third quarter and that the decline is concentrated in one account, Sample Account 01 (12345), following the July Managed Video outage and a contract amendment. Source: [REPORT-SEGMENT-ENTERPRISE-2026-Q3] published 2026-10-14.\n- The document does not report region-level revenue figures.\n\nGaps and caveats\n- Numbers: Fabric IQ is the authoritative source for all region revenue figures quoted above; I used those figures exactly as returned.\n- Document coverage: The Foundry IQ document cited does not provide region-level revenues or explicitly attribute regional differences to the Sample Account 01 outage; it attributes the overall enterprise decline to a single account. Therefore there is no document-level confirmation linking the East region's revenue (or its change) to that account in the cited document.\n- Interpretations vs facts: It is a fact (Fabric IQ) that East had the highest revenue in 2026-Q3. Any causal interpretation (for example, that the Sample Account 01 outage caused East\u2019s number) is not supported by the cited document and would be speculative.",
+  "numeric_guard": {
+    "figures": [
+      "$2,586,666.66",
+      "$2,736,413.32",
+      "-5.47%",
+      "$2,585,067.25",
+      "$2,626,236.40",
+      "-1.57%",
+      "$770,925.63",
+      "$754,848.73",
+      "2.13%",
+      "$2,586,666.66"
+    ],
+    "from_fabric": [
+      "$2,586,666.66",
+      "$2,736,413.32",
+      "-5.47%",
+      "$2,585,067.25",
+      "$2,626,236.40",
+      "-1.57%",
+      "$770,925.63",
+      "$754,848.73",
+      "2.13%",
+      "$2,586,666.66"
+    ],
+    "quoted_from_documents": [],
+    "unsupported": [],
+    "pass": true
+  },
+  "finished_utc": "2026-12-14T06:20:09.028235+00:00"
+}

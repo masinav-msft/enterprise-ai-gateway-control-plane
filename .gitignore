@@ -1,0 +1,14 @@
+.secrets/
+*.env
+.venv/
+__pycache__/
+local.settings.json
+
+node_modules/
+
+*.webm
+# office lock files
+~$*
+
+# tenant-wide inventory exports
+evidence/agent_inventory.*

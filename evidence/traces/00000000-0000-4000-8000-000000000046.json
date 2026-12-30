@@ -1,0 +1,189 @@
+{
+  "correlation_id": "00000000-0000-4000-8000-000000000046",
+  "identity": "user",
+  "model_alias": "chat",
+  "question": "What discount can an account executive approve without escalation, and would a 25% win-back discount for account 12345 need extra approval?",
+  "started_utc": "2026-12-14T06:20:09.034723+00:00",
+  "events": [
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000075",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.001630750",
+      "latency_ms": 6155,
+      "usage": {
+        "completion_tokens": 739,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 640,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 7,
+          "engine_ttft_ms": 24,
+          "engine_ttlt_ms": 5293,
+          "pre_inference_ms": 98,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 163,
+          "service_ttlt_ms": 5425,
+          "user_visible_ttft_ms": 65
+        },
+        "prompt_tokens": 611,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 1350
+      }
+    },
+    {
+      "type": "tool_selected",
+      "tool": "query_fabric_metrics",
+      "args": {
+        "metric_view": "account_revenue",
+        "account_id": "12345"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "fabric-iq",
+      "tool": "fabriciq_ExecuteQuery",
+      "args": {
+        "artifactId": "<semantic-model-id>",
+        "daxQueries": [
+          "EVALUATE SUMMARIZECOLUMNS(dim_account[account_id], dim_account[account_name], dim_account[segment], dim_account[region], TREATAS({\"12345\"}, dim_account[account_id]), TREATAS({\"2026-Q3\"}, dim_date[quarter_label]), \"Revenue\", [Revenue], \"Revenue Prior Quarter\", [Revenue Prior Quarter], \"Revenue QoQ %\", [Revenue QoQ %])"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 1792,
+      "outcome": "ok",
+      "result_chars": 869
+    },
+    {
+      "type": "tool_selected",
+      "tool": "get_account_status",
+      "args": {
+        "account_id": "12345"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "account-tools",
+      "tool": "accounts_get_account_status",
+      "args": {
+        "account_id": "12345"
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 866,
+      "outcome": "ok",
+      "result_chars": 447
+    },
+    {
+      "type": "tool_selected",
+      "tool": "search_enterprise_documents",
+      "args": {
+        "query": "discount approval limit account executive approve without escalation win-back discount approval policy account 12345"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "foundry-iq",
+      "tool": "foundryiq_knowledge_base_retrieve",
+      "args": {
+        "queries": [
+          "discount approval limit account executive approve without escalation win-back discount approval policy account 12345"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 958,
+      "outcome": "ok",
+      "result_chars": 3779
+    },
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000076",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.005957000",
+      "latency_ms": 23116,
+      "usage": {
+        "completion_tokens": 2812,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 2048,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 8,
+          "engine_ttft_ms": 34,
+          "engine_ttlt_ms": 22058,
+          "pre_inference_ms": 192,
+          "service_tbt_ms": 8,
+          "service_ttft_ms": 542,
+          "service_ttlt_ms": 22560,
+          "user_visible_ttft_ms": 350
+        },
+        "prompt_tokens": 1332,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 4144
+      }
+    }
+  ],
+  "sources": [
+    "[POLICY-DISCOUNT-2026 | published 2026-01-15] Commercial discount approval polic",
+    "[NOTE-12345-2026-10-05 | published 2026-10-05] Quarterly business review notes -"
+  ],
+  "answer": "Metrics (Fabric IQ)\n- Quarter: 2026-Q3\n- dim_account account_id: 12345\n- dim_account account_name: Sample Account 01\n- dim_account segment: Enterprise\n- dim_account region: East\n- Revenue: $837,357.38\n- Revenue Prior Quarter: $977,571.68\n- Revenue QoQ %: -14.34%\n\nWhat the documents say (Foundry IQ)\nFacts (policy)\n- The commercial discount approval thresholds are: \"Up to 10% discount: account executive approval. 10% to 20%: regional sales director approval. Above 20%: commercial finance and CFO approval, with a written win-back or retention case.\" Source: [POLICY-DISCOUNT-2026] (published 2026-01-15).\n\nFacts (account notes)\n- Quarterly business review notes for Sample Account 01 state a win-back plan is in place (Managed Video resiliency package, target decision in Q1 2027) and record that the account executive estimated Q3 revenue fell \"roughly 25%\" versus Q2 (this estimate was made prior to finance close and \"has not been reconciled to reported figures\"). Source: [NOTE-12345-2026-10-05] (published 2026-10-05).\n\nOperational facts (account status)\n- Contract status: Active - amended 2026-08-22\n- Renewal date: 2027-06-30\n- Renewal risk: Medium\n- Open support tickets: 3\n- Last major incident: 2026-07-09 Managed Video outage (resolved 2026-07-12)\n- Health score: 64\nSource: Account Status API (account_id 12345).\n\nInterpretation / direct answers (distinguish from cited facts)\n- What an account executive can approve without escalation: Up to 10% (fact from policy [POLICY-DISCOUNT-2026] (published 2026-01-15)).\n- Would a 25% win-back discount for account 12345 need extra approval? Yes. A 25% discount is \"Above 20%\" and therefore requires commercial finance and CFO approval plus a written win-back/retention case per policy [POLICY-DISCOUNT-2026] (published 2026-01-15). The account\u2019s QBR shows an active win-back plan [NOTE-12345-2026-10-05] (published 2026-10-05), which aligns with the policy requirement to supply a written win-back case when seeking escalated approval.\n\nGaps and caveats\n- If a document states a figure that differs from Fabric IQ: the QBR note records the account executive\u2019s informal estimate of a \"roughly 25%\" QoQ decline, but Fabric IQ shows \"Revenue QoQ %: -14.34%\". Fabric IQ is the authoritative source for revenue metrics; this discrepancy is flagged (see Fabric IQ metrics above and [NOTE-12345-2026-10-05] (published 2026-10-05)).\n- Approvals beyond policy thresholds: the policy requires a written win-back/retention case for >20% discounts. It does not specify additional criteria (e.g., financial thresholds or exceptions) beyond that; if you need to route an approval for this account, attach the written win-back case and coordinate with commercial finance and the CFO per [POLICY-DISCOUNT-2026] (published 2026-01-15).\n- All sources called successfully. If you want, I can draft the required written win-back case using the account facts above.",
+  "numeric_guard": {
+    "figures": [
+      "$837,357.38",
+      "$977,571.68",
+      "-14.34%",
+      "10%",
+      "10%",
+      "20%",
+      "20%",
+      "25%",
+      "10%",
+      "25%",
+      "25%",
+      "20%",
+      "25%",
+      "-14.34%",
+      "20%"
+    ],
+    "from_fabric": [
+      "$837,357.38",
+      "$977,571.68",
+      "-14.34%",
+      "-14.34%"
+    ],
+    "quoted_from_documents": [
+      "10%",
+      "10%",
+      "20%",
+      "20%",
+      "25%",
+      "10%",
+      "25%",
+      "25%",
+      "20%",
+      "25%",
+      "20%"
+    ],
+    "unsupported": [],
+    "pass": true
+  },
+  "finished_utc": "2026-12-14T06:20:41.925584+00:00"
+}

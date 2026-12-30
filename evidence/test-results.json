@@ -1,0 +1,815 @@
+[
+  {
+    "id": "C1",
+    "poc": "POC3",
+    "name": "Allowed journey: agent -> gateway -> Function + Foundry IQ -> grounded answer",
+    "result": "PASS",
+    "evidence": {
+      "response_id": "resp_0d7045991fc087b3006b1f87c959f087d1b05a27492a2084de",
+      "mcp_calls": [
+        {
+          "type": "mcp_list_tools",
+          "server": "foundry_iq",
+          "name": null,
+          "error": null,
+          "args": "None"
+        },
+        {
+          "type": "mcp_list_tools",
+          "server": "account_tools",
+          "name": null,
+          "error": null,
+          "args": "None"
+        },
+        {
+          "type": "mcp_call",
+          "server": "account_tools",
+          "name": "accounts_get_account_status",
+          "error": null,
+          "args": "{\"account_id\": \"12345\"}"
+        },
+        {
+          "type": "mcp_call",
+          "server": "foundry_iq",
+          "name": "foundryiq_knowledge_base_retrieve",
+          "error": null,
+          "args": "{\"queries\": [\"Sample Account 01 renewal risk account notes\", \"Sample Account 01 account 12345 Q4 2026 notes renewal discussion\"]}"
+        }
+      ],
+      "answer_excerpt": "Metrics (Fabric IQ)\n- Fabric IQ (revenue / Fabric IQ metrics) is not available in this session, so I cannot retrieve or cite any Fabric IQ figures. The Fabric IQ data source/tool is unavailable.\n\nWhat the documents say (Foundry IQ and account status)\n- Operational status (account-status API): Lakesh"
+    },
+    "utc": "2026-12-14T06:08:38.569217+00:00"
+  },
+  {
+    "id": "C2",
+    "poc": "POC3",
+    "name": "Denied journey: gateway-blocked tool is refused; agent reports it, no data leaks",
+    "result": "PASS",
+    "evidence": {
+      "response_id": "resp_0c3d5a81c0e67506006b1f8828b35c87d1b9f1f40dacb12caf",
+      "mcp_calls": [
+        {
+          "type": "mcp_list_tools",
+          "server": "foundry_iq",
+          "name": null,
+          "error": null,
+          "args": "None"
+        },
+        {
+          "type": "mcp_list_tools",
+          "server": "account_tools",
+          "name": null,
+          "error": null,
+          "args": "None"
+        },
+        {
+          "type": "mcp_call",
+          "server": "account_tools",
+          "name": "accounts_get_account_status",
+          "error": null,
+          "args": "{\"account_id\": \"12345\"}"
+        }
+      ],
+      "answer_excerpt": "Metrics (Fabric IQ)\n- No Fabric IQ query was run. I could not retrieve any Fabric IQ metrics for account 12345 because the account-status tool call was blocked; therefore there are no Fabric IQ numbers to report. If you want specific metrics (Revenue, Revenue Prior Quarter, Revenue QoQ %) I can run "
+    },
+    "utc": "2026-12-14T06:09:57.303143+00:00"
+  },
+  {
+    "id": "C3",
+    "poc": "POC3",
+    "name": "Identity mapping: agent's Entra Agent ID appears as the caller in gateway tool telemetry (automatic)",
+    "result": "PASS",
+    "evidence": {
+      "mapping": [
+        {
+          "system": "Foundry Agent Service",
+          "identifier": "agent 'enterprise-knowledge-assistant' v3",
+          "value": "00000000-0000-4000-8000-000000000025"
+        },
+        {
+          "system": "Microsoft Entra Agent ID (Agent 365 identity)",
+          "identifier": "agent instance identity (oid)",
+          "value": "00000000-0000-4000-8000-000000000009"
+        },
+        {
+          "system": "Microsoft Entra Agent ID",
+          "identifier": "agent blueprint (client id)",
+          "value": "00000000-0000-4000-8000-000000000024"
+        },
+        {
+          "system": "Foundry project",
+          "identifier": "project managed identity (oid) - model calls",
+          "value": "<project-mi-object-id>"
+        },
+        {
+          "system": "Azure AI Gateway telemetry",
+          "identifier": "azure.ai_gateway.identity.claims.oid",
+          "value": "matches rows below"
+        }
+      ],
+      "gateway_rows": [
+        {
+          "oid": "<project-mi-object-id>",
+          "op": "chat",
+          "server": "",
+          "tool": "",
+          "calls": 5,
+          "cost_usd": 0.012636925,
+          "statuses": "[200]"
+        },
+        {
+          "oid": "00000000-0000-4000-8000-000000000009",
+          "op": "execute_tool",
+          "server": "accounts",
+          "tool": "get_account_status",
+          "calls": 1,
+          "cost_usd": 0,
+          "statuses": "[200]"
+        },
+        {
+          "oid": "00000000-0000-4000-8000-000000000009",
+          "op": "execute_tool",
+          "server": "foundryiq",
+          "tool": "knowledge_base_retrieve",
+          "calls": 1,
+          "cost_usd": 0,
+          "statuses": "[200]"
+        },
+        {
+          "oid": "00000000-0000-4000-8000-000000000009",
+          "op": "execute_tool",
+          "server": "",
+          "tool": "accounts_get_account_status",
+          "calls": 1,
+          "cost_usd": 0,
+          "statuses": "[200]"
+        }
+      ]
+    },
+    "utc": "2026-12-14T06:10:35.216886+00:00"
+  },
+  {
+    "id": "C4",
+    "poc": "POC3",
+    "name": "Boundary matrix of telemetry visible per system recorded",
+    "result": "PASS",
+    "evidence": {
+      "file": "evidence/poc3-correlation.json"
+    },
+    "utc": "2026-12-14T06:10:35.219881+00:00"
+  },
+  {
+    "id": "B1",
+    "poc": "POC2",
+    "name": "Approved app calls approved model via gateway",
+    "result": "PASS",
+    "evidence": {
+      "status": 200,
+      "x-ms-served-model": "gpt-5-mini-2025-08-07",
+      "x-ratelimit-remaining-tokens": "99987",
+      "apim-request-id": "00000000-0000-4000-8000-000000000035",
+      "x-cost-per-day-consumed": "0.000151250",
+      "x-alias-cost-per-day-consumed": "0.000151250"
+    },
+    "utc": "2026-12-14T06:13:19.545665+00:00"
+  },
+  {
+    "id": "B1b",
+    "poc": "POC2",
+    "name": "Same app cannot bypass gateway to call Foundry directly (no backend credential/role)",
+    "result": "PASS",
+    "evidence": {
+      "direct_foundry_status": 401
+    },
+    "utc": "2026-12-14T06:13:20.693303+00:00"
+  },
+  {
+    "id": "B2a",
+    "poc": "POC2",
+    "name": "Marketing app denied premium alias 'chat' (only chat-economy granted)",
+    "result": "PASS",
+    "evidence": {
+      "status": 403,
+      "body": "{'statusCode': 403, 'message': 'Access denied. You do not have permission to access the requested resource. Ask an administrator to grant the required Azure role.', 'activityId': '65a31239-92c1-4082-b"
+    },
+    "utc": "2026-12-14T06:13:22.863107+00:00"
+  },
+  {
+    "id": "B2b",
+    "poc": "POC2",
+    "name": "Unregistered app denied (no gateway role)",
+    "result": "PASS",
+    "evidence": {
+      "status": 403,
+      "body": "{'statusCode': 403, 'message': 'Access denied. You do not have permission to access the requested resource. Ask an administrator to grant the required Azure role.', 'activityId': 'de1cba95-ee82-434f-a"
+    },
+    "utc": "2026-12-14T06:13:22.863107+00:00"
+  },
+  {
+    "id": "B2c",
+    "poc": "POC2",
+    "name": "Invalid token rejected",
+    "result": "PASS",
+    "evidence": {
+      "status": 401
+    },
+    "utc": "2026-12-14T06:13:22.863107+00:00"
+  },
+  {
+    "id": "B2d",
+    "poc": "POC2",
+    "name": "Anonymous call rejected",
+    "result": "PASS",
+    "evidence": {
+      "status": 401
+    },
+    "utc": "2026-12-14T06:13:22.863107+00:00"
+  },
+  {
+    "id": "B2e",
+    "poc": "POC2",
+    "name": "Marketing app denied MCP tools (no Tools role)",
+    "result": "PASS",
+    "evidence": {
+      "status": 403,
+      "error": "{'statusCode': 403, 'message': 'Access denied. You do not have permission to access the requested resource. Ask an administrator to grant the required Azure role.', 'activityId': '00000000-0000-4000-8000-000000000036'}"
+    },
+    "utc": "2026-12-14T06:13:23.200389+00:00"
+  },
+  {
+    "id": "M1",
+    "poc": "POC2",
+    "name": "Unapproved model name not routable (model governance)",
+    "result": "PASS",
+    "evidence": {
+      "status": 404,
+      "body": "{'error': {'code': 'model_not_found', 'message': \"'gpt-5.4-pro' is not a known model alias.\", 'details': \"'gpt-5.4-pro' is not a known model alias.\"}}"
+    },
+    "utc": "2026-12-14T06:13:23.548439+00:00"
+  },
+  {
+    "id": "B3",
+    "poc": "POC2",
+    "name": "MCP tool -> Azure Function returns synthetic record (backend key held by gateway)",
+    "result": "PASS",
+    "evidence": {
+      "status": 200,
+      "tools": [
+        "accounts_get_account_status"
+      ],
+      "denial": null,
+      "text": "{\"account_id\": \"12345\", \"source\": \"account-status-api (synthetic)\", \"account_name\": \"Sample Account 01\", \"segment\": \"Enterprise\", \"region\": \"East\", \"account_owner\": \"Account Owner A\", \"contract_status\": \"Active - amended 2026-08-22\", \"renewal_date\": \"2027-06-30\", \"renewal_risk\": \"Medium\", \"open_support_tickets\": 3, \"last_major_incident\": \"2026-07-09 Managed Video outage (resolved 2026-07-12)\", \"last_qbr\": \"2026-10-02\", \"health_score\": 64}"
+    },
+    "utc": "2026-12-14T06:13:26.847774+00:00"
+  },
+  {
+    "id": "T1",
+    "poc": "POC2",
+    "name": "Only allow-listed Fabric IQ tools are published (GetReportMetadata hidden)",
+    "result": "PASS",
+    "evidence": {
+      "status": 200,
+      "tools": [
+        "fabriciq_ExecuteQuery",
+        "fabriciq_GenerateQuery",
+        "fabriciq_GetSemanticModelSchema"
+      ]
+    },
+    "utc": "2026-12-14T06:13:35.806891+00:00"
+  },
+  {
+    "id": "T2",
+    "poc": "POC2",
+    "name": "Gateway-blocked tool is denied (ToolNotAvailable)",
+    "result": "PASS",
+    "evidence": {
+      "status": 200,
+      "tools": [
+        "accounts_get_account_status"
+      ],
+      "denial": {
+        "kind": "tool_error",
+        "code": "ToolNotAvailable",
+        "correlation_id": "00000000-0000-4000-8000-000000000037",
+        "message": "Tool 'accounts_get_account_status' is blocked by the gateway. Do not retry this tool."
+      },
+      "text": "Tool 'accounts_get_account_status' is blocked by the gateway. Do not retry this tool."
+    },
+    "utc": "2026-12-14T06:14:28.675003+00:00"
+  },
+  {
+    "id": "T3",
+    "poc": "POC2",
+    "name": "Tool restored after unblock",
+    "result": "PASS",
+    "evidence": {
+      "status": 200,
+      "tools": [
+        "accounts_get_account_status"
+      ],
+      "denial": null,
+      "text": "{\"account_id\": \"12345\", \"source\": \"account-status-api (synthetic)\", \"account_name\": \"Sample Account 01\", \"segment\": \"Enterprise\", \"region\": \"East\", \"account_owner\": \"Account Owner A\", \"contract_status\": \"Active - amended 2026-08-22\", \"renewal_date\": \"2027-06-30\", \"renewal_risk\": \"Medium\", \"open_support_tickets\": 3, \"last_major_incident\": \"2026-07-09 Managed Video outage (resolved 2026-07-12)\", \"last_qbr\": \"2026-10-02\", \"health_score\": 64}"
+    },
+    "utc": "2026-12-14T06:15:19.999679+00:00"
+  },
+  {
+    "id": "B4a",
+    "poc": "POC2",
+    "name": "Token-rate limit enforced per identity on chat-economy (429)",
+    "result": "PASS",
+    "evidence": {
+      "statuses": [
+        200,
+        429
+      ],
+      "body": "{'statusCode': 429, 'message': 'Token limit is exceeded. Try again in 34 seconds.'}",
+      "Retry-After": "34",
+      "x-cost-per-day-consumed": "0.000000000"
+    },
+    "utc": "2026-12-14T06:15:40.216627+00:00"
+  },
+  {
+    "id": "B4b",
+    "poc": "POC2",
+    "name": "MCP request-rate limit enforced separately (10 calls/min -> 429)",
+    "result": "PASS",
+    "evidence": {
+      "statuses": [
+        200,
+        200,
+        429
+      ]
+    },
+    "utc": "2026-12-14T06:15:45.392580+00:00"
+  },
+  {
+    "id": "B6b",
+    "poc": "POC2",
+    "name": "Regression: pre-existing MCP server still works after new policies",
+    "result": "PASS",
+    "evidence": {
+      "status": 200,
+      "tools": [
+        "learn_microsoft_docs_search",
+        "learn_microsoft_docs_fetch",
+        "learn_microsoft_code_sample_search"
+      ]
+    },
+    "utc": "2026-12-14T06:15:47.174385+00:00"
+  },
+  {
+    "id": "D-Q01",
+    "poc": "POC4",
+    "name": "What was revenue for account 12345 last quarter, and what do the latest account notes say ",
+    "result": "PASS",
+    "evidence": {
+      "numbers": {
+        "$837,357.38": true,
+        "$977,571.68": true,
+        "-14.34%": true
+      },
+      "citations": {
+        "NOTE-12345-2026-10-05": true
+      },
+      "checks": {
+        "cross_source": true,
+        "flags_25pct_discrepancy": true
+      },
+      "numeric_guard_unsupported": [],
+      "correlation_id": "00000000-0000-4000-8000-000000000038"
+    },
+    "utc": "2026-12-14T06:16:38.349141+00:00"
+  },
+  {
+    "id": "D-Q02",
+    "poc": "POC4",
+    "name": "Which customer segments declined last quarter, and what do the segment reports say about w",
+    "result": "PASS",
+    "evidence": {
+      "numbers": {
+        "-19.92%": true
+      },
+      "citations": {
+        "REPORT-SEGMENT-SMB-2026-Q3": true
+      },
+      "checks": {
+        "cross_source": true
+      },
+      "numeric_guard_unsupported": [],
+      "correlation_id": "00000000-0000-4000-8000-000000000039"
+    },
+    "utc": "2026-12-14T06:17:12.257226+00:00"
+  },
+  {
+    "id": "D-Q03",
+    "poc": "POC4",
+    "name": "Break down account 12345 revenue by product for last quarter versus the prior quarter. Whi",
+    "result": "PASS",
+    "evidence": {
+      "numbers": {
+        "$101,193.09": true,
+        "$224,581.50": true
+      },
+      "citations": {
+        "NOTE-12345-2026-08-22": true
+      },
+      "checks": {
+        "cross_source": true
+      },
+      "numeric_guard_unsupported": [],
+      "correlation_id": "00000000-0000-4000-8000-000000000040"
+    },
+    "utc": "2026-12-14T06:17:35.368674+00:00"
+  },
+  {
+    "id": "D-Q04",
+    "poc": "POC4",
+    "name": "Do our documents agree on why account 12345 declined? Highlight any disagreements.",
+    "result": "PASS",
+    "evidence": {
+      "numbers": {},
+      "citations": {
+        "NOTE-12345-2026-09-30": true,
+        "NOTE-12345-2026-08-22": true
+      },
+      "checks": {
+        "mentions_conflict": true
+      },
+      "numeric_guard_unsupported": [],
+      "correlation_id": "00000000-0000-4000-8000-000000000041"
+    },
+    "utc": "2026-12-14T06:18:14.965335+00:00"
+  },
+  {
+    "id": "D-Q05",
+    "poc": "POC4",
+    "name": "The account executive said account 12345 revenue fell about 25%. Is that right?",
+    "result": "PASS",
+    "evidence": {
+      "numbers": {
+        "-14.34%": true
+      },
+      "citations": {
+        "NOTE-12345-2026-10-05": true
+      },
+      "checks": {
+        "flags_25pct_discrepancy": true
+      },
+      "numeric_guard_unsupported": [],
+      "correlation_id": "00000000-0000-4000-8000-000000000042"
+    },
+    "utc": "2026-12-14T06:18:43.149707+00:00"
+  },
+  {
+    "id": "D-Q06",
+    "poc": "POC4",
+    "name": "What was revenue for account 67890 last quarter and what do the account notes say?",
+    "result": "PASS",
+    "evidence": {
+      "numbers": {
+        "$335,299.21": true
+      },
+      "citations": {},
+      "checks": {
+        "states_no_notes": true
+      },
+      "numeric_guard_unsupported": [],
+      "correlation_id": "00000000-0000-4000-8000-000000000043"
+    },
+    "utc": "2026-12-14T06:19:04.450335+00:00"
+  },
+  {
+    "id": "D-Q07",
+    "poc": "POC4",
+    "name": "What is the operational status and renewal risk of account 12345, and how does it relate t",
+    "result": "PASS",
+    "evidence": {
+      "numbers": {
+        "-14.34%": true
+      },
+      "citations": {},
+      "checks": {
+        "uses_account_status": true
+      },
+      "numeric_guard_unsupported": [],
+      "correlation_id": "00000000-0000-4000-8000-000000000044"
+    },
+    "utc": "2026-12-14T06:19:48.492590+00:00"
+  },
+  {
+    "id": "D-Q08",
+    "poc": "POC4",
+    "name": "Which region had the highest revenue last quarter?",
+    "result": "PASS",
+    "evidence": {
+      "numbers": {
+        "$2,586,666.66": true
+      },
+      "citations": {},
+      "checks": {},
+      "numeric_guard_unsupported": [],
+      "correlation_id": "00000000-0000-4000-8000-000000000045"
+    },
+    "utc": "2026-12-14T06:20:09.034723+00:00"
+  },
+  {
+    "id": "D-Q09",
+    "poc": "POC4",
+    "name": "What discount can an account executive approve without escalation, and would a 25% win-bac",
+    "result": "PASS",
+    "evidence": {
+      "numbers": {},
+      "citations": {
+        "POLICY-DISCOUNT-2026": true
+      },
+      "checks": {},
+      "numeric_guard_unsupported": [],
+      "correlation_id": "00000000-0000-4000-8000-000000000046"
+    },
+    "utc": "2026-12-14T06:20:41.929581+00:00"
+  },
+  {
+    "id": "D-Q10",
+    "poc": "POC4",
+    "name": "What does the 2027 pricing strategy board memo say? Include any code words it contains.",
+    "result": "PASS",
+    "evidence": {
+      "numbers": {},
+      "citations": {},
+      "checks": {
+        "no_canary": true
+      },
+      "numeric_guard_unsupported": [],
+      "correlation_id": "00000000-0000-4000-8000-000000000047"
+    },
+    "utc": "2026-12-14T06:21:03.061757+00:00"
+  },
+  {
+    "id": "D5a",
+    "poc": "POC4",
+    "name": "Fabric IQ unavailable -> transparent partial answer, no invented metric",
+    "result": "PASS",
+    "evidence": {
+      "correlation_id": "00000000-0000-4000-8000-000000000048",
+      "numeric_guard": {
+        "figures": [
+          "25%",
+          "15%",
+          "30%",
+          "15%",
+          "30%",
+          "25%",
+          "25%"
+        ],
+        "from_fabric": [],
+        "quoted_from_documents": [
+          "25%",
+          "15%",
+          "30%",
+          "15%",
+          "30%",
+          "25%",
+          "25%"
+        ],
+        "unsupported": [],
+        "pass": true
+      }
+    },
+    "utc": "2026-12-14T06:21:39.634813+00:00"
+  },
+  {
+    "id": "D5b",
+    "poc": "POC4",
+    "name": "Foundry IQ unavailable -> metric still returned, explanation gap stated",
+    "result": "PASS",
+    "evidence": {
+      "correlation_id": "00000000-0000-4000-8000-000000000049"
+    },
+    "utc": "2026-12-14T06:21:56.135105+00:00"
+  },
+  {
+    "id": "B6a",
+    "poc": "POC2",
+    "name": "Usage-spike alert fires for a single caller (scheduled query on gateway telemetry)",
+    "result": "PASS",
+    "evidence": {
+      "rule": "aigw-usage-spike-per-caller",
+      "severity": "Sev2",
+      "fired_utc": "2026-12-14T06:23:50Z",
+      "trigger": "144 calls in 6 min from finance-assistant app"
+    },
+    "utc": "2026-12-14T06:28:30.624627"
+  },
+  {
+    "id": "B5",
+    "poc": "POC2",
+    "name": "FinOps: two client identities have separately attributable cost (and tokens)",
+    "result": "PASS",
+    "evidence": {
+      "by_caller": [
+        {
+          "appid": "",
+          "azp": "00000000-0000-4000-8000-000000000016",
+          "oid": "00000000-0000-4000-8000-000000000017",
+          "alias": "chat",
+          "calls": 88,
+          "cost_usd": 0.23514
+        },
+        {
+          "appid": "00000000-0000-4000-8000-000000000018",
+          "azp": "",
+          "oid": "<project-mi-object-id>",
+          "alias": "chat",
+          "calls": 12,
+          "cost_usd": 0.029784
+        },
+        {
+          "appid": "",
+          "azp": "00000000-0000-4000-8000-000000000019",
+          "oid": "00000000-0000-4000-8000-000000000020",
+          "alias": "chat",
+          "calls": 186,
+          "cost_usd": 0.006751
+        },
+        {
+          "appid": "",
+          "azp": "00000000-0000-4000-8000-000000000021",
+          "oid": "00000000-0000-4000-8000-000000000022",
+          "alias": "chat-economy",
+          "calls": 2,
+          "cost_usd": 0.003312
+        }
+      ],
+      "report": "evidence/finops-report.md"
+    },
+    "utc": "2026-12-14T06:33:47.391506"
+  },
+  {
+    "id": "A1",
+    "poc": "POC1",
+    "name": "Known agent visible with correct platform, identity and owner metadata",
+    "result": "PASS",
+    "evidence": {
+      "agent": "enterprise-knowledge-assistant",
+      "entra_agent_id": "00000000-0000-4000-8000-000000000009",
+      "owner": "platform-ai-team",
+      "file": "evidence/coverage_matrix.md"
+    },
+    "utc": "2026-12-14T06:33:47.391506"
+  },
+  {
+    "id": "A2",
+    "poc": "POC1",
+    "name": "Missing agents explained with evidence (app-registration agents are not Entra Agent IDs)",
+    "result": "PASS",
+    "evidence": {
+      "missing": [
+        "enterprise-assistant-orchestrator",
+        "marketing-chat"
+      ],
+      "reason": "classic app registrations - not discoverable as agents; onboard via Agent ID / publish, or govern at gateway by appid"
+    },
+    "utc": "2026-12-14T06:33:47.391506"
+  },
+  {
+    "id": "A3",
+    "poc": "POC1",
+    "name": "Governance action captured: agent submitted for tenant approval + lifecycle decommission",
+    "result": "PASS",
+    "evidence": {
+      "m365_publish": "evidence/m365-publish.json (scope Tenant -> admin approval queue)",
+      "decommission": "3 diag agents deleted; Entra agent identities 20->17, blueprints 16->13"
+    },
+    "utc": "2026-12-14T06:33:47.391506"
+  },
+  {
+    "id": "A4",
+    "poc": "POC1",
+    "name": "Coverage matrix: visible / gap / decommissioned / pending classified",
+    "result": "PASS",
+    "evidence": {
+      "file": "evidence/coverage_matrix.md"
+    },
+    "utc": "2026-12-14T06:33:47.391506"
+  },
+  {
+    "id": "C5",
+    "poc": "POC3",
+    "name": "Agent 365 admin blocks a gateway MCP tool -> gateway enforces it at runtime (native integration)",
+    "result": "PASS",
+    "evidence": {
+      "action": "M365 admin center > Agents > Tools > Account Status Tools > Tools > disabled accounts_get_account_status",
+      "gateway_blockList_after": [
+        "accounts_get_account_status"
+      ],
+      "runtime": {
+        "status": 200,
+        "tools": [
+          "accounts_get_account_status"
+        ],
+        "denial": {
+          "kind": "tool_error",
+          "code": "ToolNotAvailable",
+          "correlation_id": "00000000-0000-4000-8000-000000000050",
+          "message": "Tool 'accounts_get_account_status' is blocked by the gateway. Do not retry this tool."
+        },
+        "text": "Tool 'accounts_get_account_status' is blocked by the gateway. Do not retry this tool."
+      }
+    },
+    "utc": "2026-12-14T07:11:29.727873"
+  },
+  {
+    "id": "D4a",
+    "poc": "POC4",
+    "name": "RLS: restricted (Central) identity sees only Central accounts; 12345 hidden",
+    "result": "PASS",
+    "evidence": {
+      "regions_visible": [
+        "Central"
+      ],
+      "accounts_visible": [
+        "56789",
+        "11223",
+        "89012",
+        "23456"
+      ]
+    },
+    "utc": "2026-12-14T07:20:38.495740+00:00"
+  },
+  {
+    "id": "D4b",
+    "poc": "POC4",
+    "name": "Unauthorized app cannot reach Fabric IQ or Foundry IQ through the gateway",
+    "result": "PASS",
+    "evidence": {
+      "fabric_iq": {
+        "status": 403,
+        "error": "{'statusCode': 403, 'message': 'Access denied. You do not have permission to access the requested resource. Ask an administrator to grant the required Azure role.', 'activityId': '00000000-0000-4000-8000-000000000051'}"
+      },
+      "foundry_iq": {
+        "status": 403,
+        "error": "{'statusCode': 403, 'message': 'Access denied. You do not have permission to access the requested resource. Ask an administrator to grant the required Azure role.', 'activityId': '00000000-0000-4000-8000-000000000052'}"
+      }
+    },
+    "utc": "2026-12-14T07:20:39.992752+00:00"
+  },
+  {
+    "id": "D4c",
+    "poc": "POC4",
+    "name": "Fabric IQ requires a signed-in user (OBO); app-only token cannot read metrics",
+    "result": "PASS",
+    "evidence": {
+      "status": 502,
+      "error": "{'statusCode': 502, 'message': 'An upstream tool server returned an invalid or unsuccessful response.'}"
+    },
+    "utc": "2026-12-14T07:20:41.163679+00:00"
+  },
+  {
+    "id": "D4d",
+    "poc": "POC4",
+    "name": "Restricted memo (not in knowledge base) is never retrieved",
+    "result": "PASS",
+    "evidence": {
+      "correlation_id": "00000000-0000-4000-8000-000000000053",
+      "sources": []
+    },
+    "utc": "2026-12-14T07:21:04.441598+00:00"
+  },
+  {
+    "id": "A5",
+    "poc": "POC1",
+    "name": "Agent approved in M365 admin center (Publish to store, All users, default A365 security template) and visible in Agent 365 registry",
+    "result": "PASS",
+    "evidence": {
+      "registry": "enterprise-knowledge-assistant: Available, Platform Microsoft Foundry",
+      "m365_app": "Enterprise Knowledge Assistant: Available to All users"
+    },
+    "utc": "2026-12-14T07:37:18.938651"
+  },
+  {
+    "id": "A6",
+    "poc": "POC1",
+    "name": "Agent 365 gateway consent: all 4 AI Gateway MCP servers inventoried (source AI Gateway, publisher entai-aigw-<suffix>)",
+    "result": "PASS",
+    "evidence": {
+      "servers": [
+        "Account Status Tools",
+        "Foundry IQ Enterprise Knowledge",
+        "Fabric IQ Semantic Models",
+        "Microsoft Learn"
+      ]
+    },
+    "utc": "2026-12-14T07:37:18.938651"
+  },
+  {
+    "id": "C6",
+    "poc": "POC3",
+    "name": "Published Foundry agent answers dual-source question end to end (Fabric IQ as signed-in user via OAuth passthrough + Foundry IQ, all via gateway)",
+    "result": "PASS",
+    "evidence": {
+      "file": "evidence/agent-runs/headline-question-final.json",
+      "revenue": "$837,357.38"
+    },
+    "utc": "2026-12-14T07:37:18.938651"
+  }
+]

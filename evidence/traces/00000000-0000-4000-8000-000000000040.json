@@ -1,0 +1,181 @@
+{
+  "correlation_id": "00000000-0000-4000-8000-000000000040",
+  "identity": "user",
+  "model_alias": "chat",
+  "question": "Break down account 12345 revenue by product for last quarter versus the prior quarter. Which product drove the decline and what explains it?",
+  "started_utc": "2026-12-14T06:17:12.258209+00:00",
+  "events": [
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000129",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.000952500",
+      "latency_ms": 3840,
+      "usage": {
+        "completion_tokens": 400,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 320,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 7,
+          "engine_ttft_ms": 31,
+          "engine_ttlt_ms": 2822,
+          "pre_inference_ms": 180,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 262,
+          "service_ttlt_ms": 3037,
+          "user_visible_ttft_ms": 81
+        },
+        "prompt_tokens": 610,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 1010
+      }
+    },
+    {
+      "type": "tool_selected",
+      "tool": "query_fabric_metrics",
+      "args": {
+        "metric_view": "account_revenue_by_product",
+        "account_id": "12345"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "fabric-iq",
+      "tool": "fabriciq_ExecuteQuery",
+      "args": {
+        "artifactId": "<semantic-model-id>",
+        "daxQueries": [
+          "EVALUATE SUMMARIZECOLUMNS(dim_product[product_name], TREATAS({\"12345\"}, dim_account[account_id]), TREATAS({\"2026-Q3\"}, dim_date[quarter_label]), \"Revenue\", [Revenue], \"Revenue Prior Quarter\", [Revenue Prior Quarter], \"Revenue QoQ %\", [Revenue QoQ %])"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 2120,
+      "outcome": "ok",
+      "result_chars": 852
+    },
+    {
+      "type": "tool_selected",
+      "tool": "search_enterprise_documents",
+      "args": {
+        "query": "account 12345 revenue by product last quarter prior quarter decline explanation"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "foundry-iq",
+      "tool": "foundryiq_knowledge_base_retrieve",
+      "args": {
+        "queries": [
+          "account 12345 revenue by product last quarter prior quarter decline explanation"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 1095,
+      "outcome": "ok",
+      "result_chars": 8197
+    },
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000130",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.005019250",
+      "latency_ms": 16046,
+      "usage": {
+        "completion_tokens": 2314,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 1152,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 7,
+          "engine_ttft_ms": 46,
+          "engine_ttlt_ms": 15328,
+          "pre_inference_ms": 127,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 219,
+          "service_ttlt_ms": 15494,
+          "user_visible_ttft_ms": 92
+        },
+        "prompt_tokens": 1565,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 3879
+      }
+    }
+  ],
+  "sources": [
+    "[REPORT-SEGMENT-ENTERPRISE-2026-Q3 | published 2026-10-14] Enterprise segment re",
+    "[NOTE-12345-2026-10-05 | published 2026-10-05] Quarterly business review notes -",
+    "[NOTE-12345-2026-09-30 | published 2026-09-30] Finance analyst commentary - Lake",
+    "[NOTE-12345-2026-08-22 | published 2026-08-22] Contract amendment - Sample Account 01"
+  ],
+  "answer": "Metrics (Fabric IQ)\n- Quarter: 2026-Q3\n- Fleet Mobile \u2014 Revenue: $246,617.40; Revenue Prior Quarter: $270,036.89; Revenue QoQ %: -8.67%\n- Managed Video \u2014 Revenue: $101,193.09; Revenue Prior Quarter: $224,581.50; Revenue QoQ %: -54.94%\n- Business Broadband \u2014 Revenue: $225,208.42; Revenue Prior Quarter: $222,221.47; Revenue QoQ %: 1.34%\n- Cloud Backup \u2014 Revenue: $264,338.47; Revenue Prior Quarter: $260,731.82; Revenue QoQ %: 1.38%\n\nWhat the documents say (Foundry IQ)\nFacts from documents\n- The segment review states the third-quarter enterprise decline is concentrated in account Sample Account 01 (12345) after the July Managed Video outage and a contract amendment. [REPORT-SEGMENT-ENTERPRISE-2026-Q3] (published 2026-10-14).\n- A contract amendment effective July 1, 2026 documents a reduction in Managed Video seats from 420 to 190 and, effective August 1, 2026, Fleet Mobile lines reduced roughly 15%; Business Broadband and Cloud Backup were renewed unchanged for 24 months. The amendment notes the customer cited the July outage and a competitor pilot at 12 sites. [NOTE-12345-2026-08-22] (published 2026-08-22).\n- A quarterly business review note (Oct 2, 2026 meeting) records the account executive\u2019s estimate that third-quarter revenue fell \u201croughly 25%\u201d versus the second quarter and notes NPS improvement and a medium renewal risk with a competitor streaming pilot ending Dec 2026. The note says the 25% estimate was made before finance closed the quarter and has not been reconciled to reported figures. [NOTE-12345-2026-10-05] (published 2026-10-05).\n- Finance commentary documents that finance believes price competitiveness also contributed to the Managed Video reduction, noting a competitor quoted roughly 30% below our per-seat list price during the customer\u2019s July procurement review. The note states this differs from the account team\u2019s outage-centric assessment and that the relative weight of each factor has not been confirmed with the customer. [NOTE-12345-2026-09-30] (published 2026-09-30).\n\nInterpretations and attributions in the documents\n- Account team attribution: the account team and the contract amendment characterize the Managed Video reduction as the main driver of lower billing and link it to the July outage and the customer piloting a competitor\u2019s streaming service. [NOTE-12345-2026-08-22] (published 2026-08-22); [REPORT-SEGMENT-ENTERPRISE-2026-Q3] (published 2026-10-14).\n- Finance attribution: the finance team attributes a material portion of the Managed Video decline to price competitiveness (competitor pricing ~30% below list) rather than exclusively to the outage. [NOTE-12345-2026-09-30] (published 2026-09-30).\n- Account executive estimate: the A/E estimated a ~25% overall Q3 revenue drop vs Q2, but that estimate is explicitly noted as not reconciled to closed finance figures. [NOTE-12345-2026-10-05] (published 2026-10-05).\n\nDisagreements to note\n- The account team (and contract amendment) emphasize the July outage and customer pilot as the primary cause of the Managed Video reduction. [NOTE-12345-2026-08-22] (published 2026-08-22); [REPORT-SEGMENT-ENTERPRISE-2026-Q3] (published 2026-10-14).\n- The finance team emphasizes competitive pricing pressure as a contributing cause and notes this assessment differs from the account team\u2019s view; the relative contribution of outage vs price has not been confirmed with the customer. [NOTE-12345-2026-09-30] (published 2026-09-30).\n\nGaps and caveats\n- Fabric IQ (account_revenue_by_product) is the authoritative source for the revenue figures above; any different numerical estimates in documents (for example, the account executive\u2019s \u201croughly 25%\u201d estimate) are noted in the documents but are not reconciled to Fabric IQ and therefore are not treated as the official figures. See [NOTE-12345-2026-10-05] (published 2026-10-05).\n- The documents present differing interpretations of cause (outage and contract amendment vs price competitiveness). The relative weight of outage impact versus competitive pricing has not been confirmed with the customer in the provided documents. See the finance note and account notes for the disagreement: [NOTE-12345-2026-09-30] (published 2026-09-30) and [NOTE-12345-2026-08-22] (published 2026-08-22).\n- Documents report seat and line-count changes (Managed Video seats 420\u2192190; Fleet Mobile ~15% reduction) and competitor pricing context, but they do not provide a reconciled, document-backed allocation of the exact revenue decline per cause. If you want a causal allocation (outage vs price vs structural fleet sale), we need either a reconciled finance breakdown or confirmation from the customer (none provided in the returned documents).",
+  "numeric_guard": {
+    "figures": [
+      "$246,617.40",
+      "$270,036.89",
+      "-8.67%",
+      "$101,193.09",
+      "$224,581.50",
+      "-54.94%",
+      "$225,208.42",
+      "$222,221.47",
+      "1.34%",
+      "$264,338.47",
+      "$260,731.82",
+      "1.38%",
+      "15%",
+      "25%",
+      "25%",
+      "30%",
+      "30%",
+      "25%",
+      "25%",
+      "15%"
+    ],
+    "from_fabric": [
+      "$246,617.40",
+      "$270,036.89",
+      "-8.67%",
+      "$101,193.09",
+      "$224,581.50",
+      "-54.94%",
+      "$225,208.42",
+      "$222,221.47",
+      "1.34%",
+      "$264,338.47",
+      "$260,731.82",
+      "1.38%"
+    ],
+    "quoted_from_documents": [
+      "15%",
+      "25%",
+      "25%",
+      "30%",
+      "30%",
+      "25%",
+      "25%",
+      "15%"
+    ],
+    "unsupported": [],
+    "pass": true
+  },
+  "finished_utc": "2026-12-14T06:17:35.364490+00:00"
+}

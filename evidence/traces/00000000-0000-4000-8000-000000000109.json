@@ -1,0 +1,145 @@
+{
+  "correlation_id": "00000000-0000-4000-8000-000000000109",
+  "identity": "user",
+  "model_alias": "chat",
+  "question": "What was revenue for account 67890 last quarter and what do the account notes say?",
+  "started_utc": "2026-12-14T06:04:57.170804+00:00",
+  "events": [
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000110",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.000674250",
+      "latency_ms": 3062,
+      "usage": {
+        "completion_tokens": 262,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 192,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 29,
+          "engine_ttlt_ms": 1887,
+          "pre_inference_ms": 109,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 191,
+          "service_ttlt_ms": 2042,
+          "user_visible_ttft_ms": 82
+        },
+        "prompt_tokens": 601,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 863
+      }
+    },
+    {
+      "type": "tool_selected",
+      "tool": "query_fabric_metrics",
+      "args": {
+        "metric_view": "account_revenue",
+        "account_id": "67890"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "fabric-iq",
+      "tool": "fabriciq_ExecuteQuery",
+      "args": {
+        "artifactId": "<semantic-model-id>",
+        "daxQueries": [
+          "EVALUATE SUMMARIZECOLUMNS(dim_account[account_id], dim_account[account_name], dim_account[segment], dim_account[region], TREATAS({\"67890\"}, dim_account[account_id]), TREATAS({\"2026-Q3\"}, dim_date[quarter_label]), \"Revenue\", [Revenue], \"Revenue Prior Quarter\", [Revenue Prior Quarter], \"Revenue QoQ %\", [Revenue QoQ %])"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 2659,
+      "outcome": "ok",
+      "result_chars": 864
+    },
+    {
+      "type": "tool_selected",
+      "tool": "search_enterprise_documents",
+      "args": {
+        "query": "account 67890 notes"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "foundry-iq",
+      "tool": "foundryiq_knowledge_base_retrieve",
+      "args": {
+        "queries": [
+          "account 67890 notes"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 1102,
+      "outcome": "ok",
+      "result_chars": 1498
+    },
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000111",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.003646500",
+      "latency_ms": 13883,
+      "usage": {
+        "completion_tokens": 1708,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 1344,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 7,
+          "engine_ttft_ms": 33,
+          "engine_ttlt_ms": 12750,
+          "pre_inference_ms": 150,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 500,
+          "service_ttlt_ms": 13209,
+          "user_visible_ttft_ms": 350
+        },
+        "prompt_tokens": 922,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 2630
+      }
+    }
+  ],
+  "sources": [
+    "[REPORT-SEGMENT-MIDMARKET-2026-Q3 | published 2026-10-12] Mid-Market segment rev"
+  ],
+  "answer": "Metrics (Fabric IQ)\n- Account ID: 67890\n- Account name: Sample Account 06\n- Segment: Mid-Market\n- Region: West\n- Quarter: 2026-Q3\n- Revenue: $335,299.21\n- Revenue Prior Quarter: $337,833.58\n- Revenue QoQ %: -0.75%\n\nWhat the documents say (Foundry IQ)\n- Source: [REPORT-SEGMENT-MIDMARKET-2026-Q3] (published 2026-10-12)\n  - This Mid-Market segment review states: \"Sample Account 06 (67890) was flat.\" [REPORT-SEGMENT-MIDMARKET-2026-Q3] (published 2026-10-12).\n\nGaps and caveats\n- Fact: Fabric IQ reports the account revenue and QoQ change above (see Metrics section). Per the answer contract, the Fabric IQ figures are the governed metrics and are reported exactly as returned.\n- Fact: The Foundry IQ segment report describes the account as \"was flat\" [REPORT-SEGMENT-MIDMARKET-2026-Q3] (published 2026-10-12).\n- Discrepancy (documented): The segment report's qualitative statement (\"was flat\") differs from the Fabric IQ numeric QoQ change of -0.75%. The Fabric IQ numeric values above should be treated as the authoritative metrics; the document's characterization is a summary that does not match the governed metric.\n- Scope note: The only Foundry IQ document located for this query is the Mid-Market segment review cited above. There are no additional account-level notes returned by the document search to explain the discrepancy or provide further account-specific context.",
+  "numeric_guard": {
+    "figures": [
+      "$335,299.21",
+      "$337,833.58",
+      "-0.75%",
+      "-0.75%"
+    ],
+    "from_fabric": [
+      "$335,299.21",
+      "$337,833.58",
+      "-0.75%",
+      "-0.75%"
+    ],
+    "quoted_from_documents": [],
+    "unsupported": [],
+    "pass": true
+  },
+  "finished_utc": "2026-12-14T06:05:17.879773+00:00"
+}

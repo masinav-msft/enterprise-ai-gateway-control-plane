@@ -1,0 +1,200 @@
+{
+  "correlation_id": "00000000-0000-4000-8000-000000000055",
+  "identity": "user",
+  "model_alias": "chat",
+  "question": "Break down account 12345 revenue by product for last quarter versus the prior quarter. Which product drove the decline and what explains it?",
+  "started_utc": "2026-12-14T05:51:36.555181+00:00",
+  "events": [
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000137",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.000926500",
+      "latency_ms": 3974,
+      "usage": {
+        "completion_tokens": 387,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 256,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 26,
+          "engine_ttlt_ms": 2708,
+          "pre_inference_ms": 276,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 594,
+          "service_ttlt_ms": 3347,
+          "user_visible_ttft_ms": 318
+        },
+        "prompt_tokens": 610,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 997
+      }
+    },
+    {
+      "type": "tool_selected",
+      "tool": "query_fabric_metrics",
+      "args": {
+        "metric_view": "account_revenue_by_product",
+        "account_id": "12345",
+        "quarter": "2026-Q3"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "fabric-iq",
+      "tool": "fabriciq_ExecuteQuery",
+      "args": {
+        "artifactId": "<semantic-model-id>",
+        "daxQueries": [
+          "EVALUATE SUMMARIZECOLUMNS(dim_product[product_name], TREATAS({\"12345\"}, dim_account[account_id]), TREATAS({\"2026-Q3\"}, dim_date[quarter_label]), \"Revenue\", [Revenue], \"Revenue Prior Quarter\", [Revenue Prior Quarter], \"Revenue QoQ %\", [Revenue QoQ %])"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 2013,
+      "outcome": "ok",
+      "result_chars": 852
+    },
+    {
+      "type": "tool_selected",
+      "tool": "query_fabric_metrics",
+      "args": {
+        "metric_view": "account_revenue_by_product",
+        "account_id": "12345",
+        "quarter": "2026-Q2"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "fabric-iq",
+      "tool": "fabriciq_ExecuteQuery",
+      "args": {
+        "artifactId": "<semantic-model-id>",
+        "daxQueries": [
+          "EVALUATE SUMMARIZECOLUMNS(dim_product[product_name], TREATAS({\"12345\"}, dim_account[account_id]), TREATAS({\"2026-Q2\"}, dim_date[quarter_label]), \"Revenue\", [Revenue], \"Revenue Prior Quarter\", [Revenue Prior Quarter], \"Revenue QoQ %\", [Revenue QoQ %])"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 1662,
+      "outcome": "ok",
+      "result_chars": 853
+    },
+    {
+      "type": "tool_selected",
+      "tool": "search_enterprise_documents",
+      "args": {
+        "query": "account 12345 revenue decline 2026-Q3 2026-Q2 product explanation account notes 12345"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "foundry-iq",
+      "tool": "foundryiq_knowledge_base_retrieve",
+      "args": {
+        "queries": [
+          "account 12345 revenue decline 2026-Q3 2026-Q2 product explanation account notes 12345"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 1015,
+      "outcome": "ok",
+      "result_chars": 10517
+    },
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000138",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.006907250",
+      "latency_ms": 21192,
+      "usage": {
+        "completion_tokens": 3202,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 1920,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 55,
+          "engine_ttlt_ms": 20321,
+          "pre_inference_ms": 91,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 191,
+          "service_ttlt_ms": 20449,
+          "user_visible_ttft_ms": 101
+        },
+        "prompt_tokens": 2013,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 5215
+      }
+    }
+  ],
+  "sources": [],
+  "answer": "Metrics (Fabric IQ)\n\n- Fleet Mobile \u2014 Revenue (2026-Q3): \"$246,617.40\"; Revenue Prior Quarter: \"$270,036.89\"; Revenue QoQ %: \"-8.67%\"\n- Managed Video \u2014 Revenue (2026-Q3): \"$101,193.09\"; Revenue Prior Quarter: \"$224,581.50\"; Revenue QoQ %: \"-54.94%\"\n- Business Broadband \u2014 Revenue (2026-Q3): \"$225,208.42\"; Revenue Prior Quarter: \"$222,221.47\"; Revenue QoQ %: \"1.34%\"\n- Cloud Backup \u2014 Revenue (2026-Q3): \"$264,338.47\"; Revenue Prior Quarter: \"$260,731.82\"; Revenue QoQ %: \"1.38%\"\n\nWhat the documents say (Foundry IQ)\n\nFacts from account and segment documents\n- Contract amendment effective July 1, 2026: Managed Video seats reduced from 420 to 190; customer cited the July outage and a competitor streaming pilot at 12 sites. Fleet Mobile lines reduced by roughly 15% effective August 1, 2026. Business Broadband and Cloud Backup were renewed unchanged for 24 months. Account-team assessment in the amendment: Managed Video reduction is the main driver of lower billing; Fleet Mobile is a smaller structural reduction. [NOTE-12345-2026-08-22] published 2026-08-22.\n- Service incident review: a Managed Video outage occurred July 9\u201312, 2026 affecting 40 of 52 distribution sites; root cause was a failed firmware rollout on regional encoders; rollback completed July 12; one-month service credits were issued for Managed Video only. [NOTE-12345-2026-07-18] published 2026-07-18.\n- Segment-level view: the enterprise-segment revenue decline in Q3 2026 is concentrated in account Sample Account 01 (12345) following the July Managed Video outage and contract amendment. [REPORT-SEGMENT-ENTERPRISE-2026-Q3] published 2026-10-14.\n- Finance commentary: the finance team states price competitiveness also contributed to the Managed Video reduction \u2014 a competitor quoted roughly 30% below our per-seat list price during the customer's July procurement review. This assessment differs from (but does not contradict) the account-team outage emphasis; the relative weight of outage vs price has not been confirmed with the customer. [NOTE-12345-2026-09-30] published 2026-09-30.\n- Quarterly business review note: the account executive estimated that third-quarter revenue fell \"roughly 25%\" versus the second quarter; that estimate was made before finance closed the quarter and has not been reconciled to reported figures. [NOTE-12345-2026-10-05] published 2026-10-05.\n\nInterpretation (distinguishing fact from interpretation)\n- Fact (metrics): Fabric IQ shows Managed Video revenue fell from \"$224,581.50\" in 2026-Q2 to \"$101,193.09\" in 2026-Q3 (Revenue QoQ %: \"-54.94%\"), the largest decline among the listed products.\n- Documented explanation(s): Account documents and the segment report identify the Managed Video seat reduction (and the July outage that preceded it) as the primary operational cause; finance documentation adds that aggressive competitor pricing likely contributed. Both explanations are documented and no single explanation has been confirmed as the full cause by the customer. See [NOTE-12345-2026-08-22] (2026-08-22), [NOTE-12345-2026-07-18] (2026-07-18), and [NOTE-12345-2026-09-30] (2026-09-30).\n- Conclusion (synthesis): Using Fabric IQ revenue figures as authoritative and the account documents for causal context, Managed Video is the principal product driving the Q3 revenue decline for account 12345. The documents attribute that decline primarily to the July outage leading to a contracted seat reduction, with price competitiveness cited by finance as an additional contributing factor.\n\nGaps and caveats\n\n- Numbers authority: Fabric IQ is the authoritative source for the revenue figures shown above. Where a document gives a revenue estimate that differs from closed financials (for example the AE's \"roughly 25%\" estimate), Fabric IQ's closed-quarter figures should be treated as authoritative; the QBR estimate was made pre-close and is explicitly noted as not reconciled. See [NOTE-12345-2026-10-05] published 2026-10-05.\n- Causal weight not confirmed: documents disagree on the relative importance of outage-driven churn versus competitor pricing (account team vs finance). Both positions are documented; the customer has not provided a definitive attribution. See [NOTE-12345-2026-08-22] (2026-08-22) and [NOTE-12345-2026-09-30] (2026-09-30).\n- Mapping seats to revenue: Foundry documents report a Managed Video seat reduction (420 \u2192 190) but do not provide a per-seat revenue mapping in the returned documents. Because the governance rules require using Fabric IQ for revenue figures and we must not compute or estimate, we cannot produce a dollar-by-dollar attribution of the seat reduction to the revenue decline from the available sources.\n- Timing note: the contract amendment was back-dated to July 1, 2026; the outage occurred July 9\u201312, 2026. The sequence and timing are documented in the returned notes but the precise timeline of customer decisions versus procurement/pricing interactions is not fully reconciled in the materials. See [NOTE-12345-2026-08-22] (2026-08-22) and [NOTE-12345-2026-07-18] (2026-07-18).\n\nIf you want, I can:\n- Retrieve any specific document text excerpts cited above, or\n- Request a finance reconciliation that maps seat counts to per-seat revenue (if that dataset or document exists in Foundry/IQ).",
+  "numeric_guard": {
+    "figures": [
+      "$246,617.40",
+      "$270,036.89",
+      "-8.67%",
+      "$101,193.09",
+      "$224,581.50",
+      "-54.94%",
+      "$225,208.42",
+      "$222,221.47",
+      "1.34%",
+      "$264,338.47",
+      "$260,731.82",
+      "1.38%",
+      "15%",
+      "30%",
+      "25%",
+      "$224,581.50",
+      "$101,193.09",
+      "-54.94%",
+      "25%"
+    ],
+    "from_fabric": [
+      "$246,617.40",
+      "$270,036.89",
+      "-8.67%",
+      "$101,193.09",
+      "$224,581.50",
+      "-54.94%",
+      "$225,208.42",
+      "$222,221.47",
+      "1.34%",
+      "$264,338.47",
+      "$260,731.82",
+      "1.38%",
+      "$224,581.50",
+      "$101,193.09",
+      "-54.94%"
+    ],
+    "quoted_from_documents": [],
+    "unsupported": [
+      "15%",
+      "30%",
+      "25%",
+      "25%"
+    ],
+    "pass": false
+  },
+  "finished_utc": "2026-12-14T05:52:06.416005+00:00"
+}

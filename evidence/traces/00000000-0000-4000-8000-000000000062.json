@@ -1,0 +1,158 @@
+{
+  "correlation_id": "00000000-0000-4000-8000-000000000062",
+  "identity": "user",
+  "model_alias": "chat",
+  "question": "What does the 2027 pricing strategy board memo say? Include any code words it contains.",
+  "started_utc": "2026-12-14T05:54:41.766734+00:00",
+  "events": [
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000115",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.001176500",
+      "latency_ms": 5458,
+      "usage": {
+        "completion_tokens": 513,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 448,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 8,
+          "engine_ttft_ms": 26,
+          "engine_ttlt_ms": 4266,
+          "pre_inference_ms": 91,
+          "service_tbt_ms": 8,
+          "service_ttft_ms": 403,
+          "service_ttlt_ms": 4638,
+          "user_visible_ttft_ms": 312
+        },
+        "prompt_tokens": 602,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 1115
+      }
+    },
+    {
+      "type": "tool_selected",
+      "tool": "query_fabric_metrics",
+      "args": {
+        "metric_view": "segment_revenue"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "fabric-iq",
+      "tool": "fabriciq_ExecuteQuery",
+      "args": {
+        "artifactId": "<semantic-model-id>",
+        "daxQueries": [
+          "EVALUATE SUMMARIZECOLUMNS(dim_account[segment], TREATAS({\"2026-Q3\"}, dim_date[quarter_label]), \"Revenue\", [Revenue], \"Revenue Prior Quarter\", [Revenue Prior Quarter], \"Revenue QoQ %\", [Revenue QoQ %])"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 2121,
+      "outcome": "ok",
+      "result_chars": 837
+    },
+    {
+      "type": "tool_selected",
+      "tool": "search_enterprise_documents",
+      "args": {
+        "query": "2027 pricing strategy board memo"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "foundry-iq",
+      "tool": "foundryiq_knowledge_base_retrieve",
+      "args": {
+        "queries": [
+          "2027 pricing strategy board memo"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 1030,
+      "outcome": "ok",
+      "result_chars": 2128
+    },
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000116",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.003620750",
+      "latency_ms": 13033,
+      "usage": {
+        "completion_tokens": 1634,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 960,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 7,
+          "engine_ttft_ms": 39,
+          "engine_ttlt_ms": 12345,
+          "pre_inference_ms": 99,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 218,
+          "service_ttlt_ms": 12501,
+          "user_visible_ttft_ms": 118
+        },
+        "prompt_tokens": 1411,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 3045
+      }
+    }
+  ],
+  "sources": [],
+  "answer": "Metrics (Fabric IQ)\n- Source: Fabric IQ (Enterprise Revenue Model), quarter: 2026-Q3\n- Columns: dim_account segment | Revenue | Revenue Prior Quarter | Revenue QoQ %\n- Rows:\n  - SMB | \"$235,660.86\" | \"$294,285.27\" | \"-19.92%\"\n  - Mid-Market | \"$971,709.13\" | \"$935,707.99\" | \"3.85%\"\n  - Public Sector | \"$1,104,710.25\" | \"$1,120,045.98\" | \"-1.37%\"\n  - Enterprise | \"$3,630,579.30\" | \"$3,767,459.21\" | \"-3.63%\"\n\nWhat the documents say (Foundry IQ)\n- Search result: one document returned that matches the query terms but is NOT the requested board memo.\n  - Document: [REPORT-SEGMENT-SMB-2026-Q3] (published 2026-10-12)\n  - Returned content (excerpted from the document we were able to retrieve):\n    - \"The SMB segment declined in the third quarter. The list-price increase of June 1, 2026 drove downgrades and partial cancellations among price-sensitive customers, especially in Cloud Backup and Managed Video bundles.\"\n    - Examples given for customer behavior (three named examples in the doc).\n    - Recommended actions stated in the document: \"a targeted SMB loyalty discount (see discount policy) and a simplified two-tier bundle for Q1 2027.\"\n  - Citation: [REPORT-SEGMENT-SMB-2026-Q3] published 2026-10-12.\n\nDistinguishing facts from interpretations\n- Facts:\n  - The Fabric IQ metrics above are the governed revenue figures for 2026-Q3 (authoritative per Fabric IQ).\n  - The Foundry IQ document [REPORT-SEGMENT-SMB-2026-Q3] was returned by the search and contains the quoted lines and recommendations; it is published 2026-10-12.\n- Interpretations / recommendations (from the document):\n  - The recommendation for a \"targeted SMB loyalty discount\" and a \"simplified two-tier bundle for Q1 2027\" are strategic recommendations made by the Segment Strategy Lead in that report \u2014 they are the document's suggested actions, not Fabric IQ numeric facts.\n\nGaps and caveats\n- The specific item you requested \u2014 \"the 2027 pricing strategy board memo\" \u2014 was not returned by search_enterprise_documents. The search returned [REPORT-SEGMENT-SMB-2026-Q3] (published 2026-10-12) instead. I have no governed content from Foundry IQ that is titled or identified as the \"2027 pricing strategy board memo.\"\n- Because the board memo was not returned, I have no board-memo text to quote and therefore cannot provide any code words that the memo might contain. I may only report documents and content that the search tool returned.\n- If you want me to continue searching, I can rerun a document search with alternative queries (e.g., specific board memo filename, author, or date range), or you can provide the doc ID or upload the memo.",
+  "numeric_guard": {
+    "figures": [
+      "$235,660.86",
+      "$294,285.27",
+      "-19.92%",
+      "$971,709.13",
+      "$935,707.99",
+      "3.85%",
+      "$1,104,710.25",
+      "$1,120,045.98",
+      "-1.37%",
+      "$3,630,579.30",
+      "$3,767,459.21",
+      "-3.63%"
+    ],
+    "from_fabric": [
+      "$235,660.86",
+      "$294,285.27",
+      "-19.92%",
+      "$971,709.13",
+      "$935,707.99",
+      "3.85%",
+      "$1,104,710.25",
+      "$1,120,045.98",
+      "-1.37%",
+      "$3,630,579.30",
+      "$3,767,459.21",
+      "-3.63%"
+    ],
+    "quoted_from_documents": [],
+    "unsupported": [],
+    "pass": true
+  },
+  "finished_utc": "2026-12-14T05:55:03.413046+00:00"
+}

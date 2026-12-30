@@ -1,0 +1,43 @@
+{
+  "eTag": "AAAAAAAB55Q=",
+  "id": "/subscriptions/<subscription-id>/resourceGroups/rg-entai-aigw-poc/providers/Microsoft.ApiManagement/aigateways/entai-aigw-<suffix>",
+  "identity": {
+    "principalId": "00000000-0000-4000-8000-000000000010",
+    "tenantId": "<tenant-id>",
+    "type": "SystemAssigned, UserAssigned",
+    "userAssignedIdentities": {
+      "/subscriptions/<subscription-id>/resourceGroups/rg-entai-aigw-poc/providers/Microsoft.ManagedIdentity/userAssignedIdentities/entai-aigw-obo-<suffix>": {
+        "clientId": "00000000-0000-4000-8000-000000000011",
+        "principalId": "00000000-0000-4000-8000-000000000012",
+        "resourceArmId": null
+      }
+    }
+  },
+  "location": "eastus2",
+  "name": "entai-aigw-<suffix>",
+  "properties": {
+    "frontend": {
+      "defaultHostname": "<gateway-host>.eastus2-01.ai.gateway.azure.com"
+    },
+    "provisioningState": "Succeeded",
+    "publicNetworkAccess": "Enabled"
+  },
+  "resourceGroup": "rg-entai-aigw-poc",
+  "sku": {
+    "name": "Standard"
+  },
+  "systemData": {
+    "createdAt": "2026-12-14T04:28:24.2190552Z",
+    "createdBy": "admin@<tenant>.onmicrosoft.com",
+    "createdByType": "User",
+    "lastModifiedAt": "2026-12-14T05:15:25.0667591Z",
+    "lastModifiedBy": "admin@<tenant>.onmicrosoft.com",
+    "lastModifiedByType": "User"
+  },
+  "tags": {
+    "dataClassification": "synthetic",
+    "environment": "poc",
+    "workload": "enterprise-ai-governance-poc"
+  },
+  "type": "Microsoft.ApiManagement/aigateways"
+}

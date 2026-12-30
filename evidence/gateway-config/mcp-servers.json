@@ -1,0 +1,212 @@
+[
+  {
+    "id": "/subscriptions/<subscription-id>/resourceGroups/rg-entai-aigw-poc/providers/Microsoft.ApiManagement/aigateways/entai-aigw-<suffix>/workspaces/default/toolServers/account-tools",
+    "name": "account-tools",
+    "properties": {
+      "allowList": [
+        "accounts_get_account_status"
+      ],
+      "description": "Read-only operational status for customer accounts (synthetic). Backed by an Azure Function; the gateway holds the backend key.",
+      "displayName": "Account Status Tools",
+      "endpoints": [
+        {
+          "authentication": {
+            "headers": [
+              {
+                "name": "x-functions-key"
+              }
+            ]
+          },
+          "id": "7aea88d8ee6048c392a71f91db504133",
+          "kind": "openApi",
+          "mode": "failClosed",
+          "namespace": "accounts",
+          "openApi": {
+            "specSource": {
+              "type": "inline"
+            }
+          }
+        }
+      ],
+      "gatewayEndpoints": [
+        {
+          "api": "mcp",
+          "baseUrl": "https://<gateway-host>.ai.gateway.azure.com/default/toolservers/account-tools",
+          "url": "https://<gateway-host>.ai.gateway.azure.com/default/toolservers/account-tools/mcp"
+        }
+      ],
+      "policies": [
+        {
+          "count": 10,
+          "counterKey": [
+            "identity"
+          ],
+          "period": "minute",
+          "scope": "resource",
+          "type": "requestRateLimit"
+        }
+      ],
+      "provisioningState": "Succeeded",
+      "toolServerType": "mcp"
+    },
+    "resourceGroup": "rg-entai-aigw-poc",
+    "type": "Microsoft.ApiManagement/aigateways/workspaces/toolServers"
+  },
+  {
+    "id": "/subscriptions/<subscription-id>/resourceGroups/rg-entai-aigw-poc/providers/Microsoft.ApiManagement/aigateways/entai-aigw-<suffix>/workspaces/default/toolServers/fabric-iq",
+    "name": "fabric-iq",
+    "properties": {
+      "allowList": [
+        "fabriciq_ExecuteQuery",
+        "fabriciq_GetSemanticModelSchema",
+        "fabriciq_GenerateQuery"
+      ],
+      "description": "Governed business metrics from Power BI / Fabric semantic models. Runs as the signed-in user (OBO) so row-level security applies.",
+      "displayName": "Fabric IQ Semantic Models",
+      "endpoints": [
+        {
+          "authentication": {
+            "oauth2": {
+              "grantType": "tokenExchange",
+              "tokenExchange": {
+                "federatedClientApplication": {
+                  "appCredential": {
+                    "clientId": "00000000-0000-4000-8000-000000000011",
+                    "type": "userAssignedManagedIdentity"
+                  },
+                  "applicationId": "00000000-0000-4000-8000-000000000026"
+                },
+                "profile": "entraOnBehalfOf",
+                "scopes": [
+                  "https://analysis.windows.net/powerbi/api/Dataset.Read.All"
+                ]
+              }
+            }
+          },
+          "id": "7cc22f216e644e129ba5249aaf48ea4c",
+          "kind": "mcp",
+          "mcp": {
+            "endpoint": {
+              "url": "https://api.fabric.microsoft.com/v1/mcp/powerbi"
+            },
+            "transport": "streamableHttp"
+          },
+          "mode": "failClosed",
+          "namespace": "fabriciq"
+        }
+      ],
+      "gatewayEndpoints": [
+        {
+          "api": "mcp",
+          "baseUrl": "https://<gateway-host>.ai.gateway.azure.com/default/toolservers/fabric-iq",
+          "url": "https://<gateway-host>.ai.gateway.azure.com/default/toolservers/fabric-iq/mcp"
+        }
+      ],
+      "policies": [
+        {
+          "count": 60,
+          "counterKey": [
+            "identity"
+          ],
+          "period": "minute",
+          "scope": "resource",
+          "type": "requestRateLimit"
+        }
+      ],
+      "provisioningState": "Succeeded",
+      "toolServerType": "mcp"
+    },
+    "resourceGroup": "rg-entai-aigw-poc",
+    "type": "Microsoft.ApiManagement/aigateways/workspaces/toolServers"
+  },
+  {
+    "id": "/subscriptions/<subscription-id>/resourceGroups/rg-entai-aigw-poc/providers/Microsoft.ApiManagement/aigateways/entai-aigw-<suffix>/workspaces/default/toolServers/foundry-iq",
+    "name": "foundry-iq",
+    "properties": {
+      "allowList": [
+        "foundryiq_knowledge_base_retrieve"
+      ],
+      "description": "Retrieves approved enterprise documents (account notes, segment reports, policies) from the Foundry IQ knowledge base.",
+      "displayName": "Foundry IQ Enterprise Knowledge",
+      "endpoints": [
+        {
+          "authentication": {
+            "managedIdentity": {
+              "resource": "https://search.azure.com"
+            }
+          },
+          "id": "db1ebb1ff5884d56afe3ecb531738bd1",
+          "kind": "mcp",
+          "mcp": {
+            "endpoint": {
+              "url": "https://entai-iq-<suffix>.search.windows.net/knowledgebases/enterprise-kb/mcp"
+            },
+            "transport": "streamableHttp"
+          },
+          "mode": "failClosed",
+          "namespace": "foundryiq"
+        }
+      ],
+      "gatewayEndpoints": [
+        {
+          "api": "mcp",
+          "baseUrl": "https://<gateway-host>.ai.gateway.azure.com/default/toolservers/foundry-iq",
+          "url": "https://<gateway-host>.ai.gateway.azure.com/default/toolservers/foundry-iq/mcp"
+        }
+      ],
+      "policies": [
+        {
+          "count": 60,
+          "counterKey": [
+            "identity"
+          ],
+          "period": "minute",
+          "scope": "resource",
+          "type": "requestRateLimit"
+        }
+      ],
+      "provisioningState": "Succeeded",
+      "toolServerType": "mcp"
+    },
+    "resourceGroup": "rg-entai-aigw-poc",
+    "type": "Microsoft.ApiManagement/aigateways/workspaces/toolServers"
+  },
+  {
+    "id": "/subscriptions/<subscription-id>/resourceGroups/rg-entai-aigw-poc/providers/Microsoft.ApiManagement/aigateways/entai-aigw-<suffix>/workspaces/default/toolServers/learn",
+    "name": "learn",
+    "properties": {
+      "allowList": [
+        "learn_microsoft_docs_search",
+        "learn_microsoft_docs_fetch",
+        "learn_microsoft_code_sample_search"
+      ],
+      "description": "Baseline MCP server used for regression checks.",
+      "displayName": "Microsoft Learn",
+      "endpoints": [
+        {
+          "id": "34060ecb48c94500b322258e4beb17df",
+          "kind": "mcp",
+          "mcp": {
+            "endpoint": {
+              "url": "https://learn.microsoft.com/api/mcp"
+            },
+            "transport": "streamableHttp"
+          },
+          "mode": "failOpen",
+          "namespace": "learn"
+        }
+      ],
+      "gatewayEndpoints": [
+        {
+          "api": "mcp",
+          "baseUrl": "https://<gateway-host>.ai.gateway.azure.com/default/toolservers/learn",
+          "url": "https://<gateway-host>.ai.gateway.azure.com/default/toolservers/learn/mcp"
+        }
+      ],
+      "provisioningState": "Succeeded",
+      "toolServerType": "mcp"
+    },
+    "resourceGroup": "rg-entai-aigw-poc",
+    "type": "Microsoft.ApiManagement/aigateways/workspaces/toolServers"
+  }
+]

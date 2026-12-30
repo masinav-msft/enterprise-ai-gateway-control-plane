@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Enterprise AI control plane – Reference architecture</title>
+<style>
+  :root { --ink:#1b1b1f; --sub:#4a4f57; --line:#c9ced6; --bg:#f6f8fb; --gw:#0b5cad; --gov:#5c2d91; --obs:#107c10; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI", Arial, sans-serif; color:var(--ink); background:#fff; }
+  #canvas { position:relative; width:2400px; height:1590px; background:#fff; overflow:hidden; }
+  .abs { position:absolute; }
+  h1 { position:absolute; left:40px; top:22px; margin:0; font-size:38px; font-weight:700; letter-spacing:-0.3px; }
+  .subtitle { position:absolute; left:40px; top:74px; font-size:19px; color:var(--sub); }
+  .tagline { position:absolute; right:40px; top:28px; width:860px; text-align:right; font-size:16.5px; color:var(--sub); line-height:1.38; }
+  .zone { position:absolute; border-radius:14px; border:2px solid var(--line); background:var(--bg); }
+  .zone > .zt { position:absolute; left:18px; top:-15px; padding:2px 12px; background:#fff; border-radius:8px; font-size:17px; font-weight:700; border:2px solid var(--line); white-space:nowrap; }
+  .zone.gov { border-color:#b9a3d6; background:#f7f3fc; } .zone.gov > .zt { color:var(--gov); border-color:#b9a3d6; }
+  .zone.gw { border-color:#5b9be0; background:#eef5fd; border-width:3px; } .zone.gw > .zt { color:var(--gw); border-color:#5b9be0; }
+  .zone.obs { border-color:#9fd19f; background:#f2faf2; } .zone.obs > .zt { color:var(--obs); border-color:#9fd19f; }
+  .zone.data { border-color:#9bc8c4; background:#f1f9f8; } .zone.data > .zt { color:#0e6b62; border-color:#9bc8c4; }
+  .zone.users { border-color:#a7b6e6; background:#f3f5fd; } .zone.users > .zt { color:#2f4aa6; border-color:#a7b6e6; }
+  .zone.plat { border-color:#cfcfcf; background:#fafafa; } .zone.plat > .zt { color:#444; }
+  .card { position:absolute; background:#fff; border:1.5px solid #d6dbe3; border-radius:10px; padding:10px 12px 10px 70px; box-shadow:0 1px 3px rgba(0,0,0,0.06); }
+  .card img.ic { position:absolute; left:12px; top:12px; width:46px; height:46px; object-fit:contain; }
+  .card .t { font-size:17px; font-weight:700; line-height:1.22; }
+  .card .s { font-size:13.5px; color:var(--sub); line-height:1.36; margin-top:3px; }
+  .card .s b, .inner .s b { color:var(--ink); font-weight:600; }
+  .chip { display:inline-block; font-size:12.5px; padding:1px 7px; margin:3px 4px 0 0; border-radius:9px; background:#eef2f7; border:1px solid #d6dde8; color:#2b2f36; white-space:nowrap; }
+  .pv { display:inline-block; font-size:11px; font-weight:700; padding:0 6px; margin-left:4px; border-radius:8px; background:#fff1e5; border:1px solid #f3b37e; color:#8a3600; vertical-align:1px; }
+  .inner { position:absolute; background:#fff; border:1.5px solid #b8d2ef; border-radius:9px; padding:9px 11px 9px 52px; }
+  .inner img.ic { position:absolute; left:10px; top:10px; width:32px; height:32px; object-fit:contain; }
+  .inner .t { font-size:16px; font-weight:700; color:var(--gw); }
+  .inner .s { font-size:13.2px; color:var(--sub); line-height:1.38; margin-top:2px; }
+  .mini { display:inline-flex; align-items:center; gap:5px; margin:4px 10px 0 0; font-size:12.8px; color:var(--ink); }
+  .mini img { width:22px; height:22px; object-fit:contain; }
+  .num { position:absolute; width:30px; height:30px; border-radius:50%; background:#d13438; color:#fff; font-weight:700; font-size:16px; text-align:center; line-height:30px; box-shadow:0 0 0 3px #fff; z-index:7; }
+  svg#wires { position:absolute; left:0; top:0; width:2400px; height:1590px; pointer-events:none; z-index:5; }
+  .lbl { position:absolute; font-size:12.5px; font-weight:600; background:#fff; padding:0 5px; border-radius:5px; z-index:6; white-space:nowrap; }
+  .steps { position:absolute; left:40px; top:1352px; width:2320px; display:flex; gap:14px; }
+  .step { flex:1; background:#fff; border:1.5px solid #e3e6eb; border-radius:10px; padding:10px 12px 10px 48px; position:relative; font-size:13.5px; line-height:1.38; color:var(--sub); min-height:84px; }
+  .step b { color:var(--ink); }
+  .step .n { position:absolute; left:12px; top:12px; width:26px; height:26px; border-radius:50%; background:#d13438; color:#fff; font-weight:700; font-size:14px; text-align:center; line-height:26px; }
+  .legend { position:absolute; left:40px; top:1478px; font-size:14px; color:var(--sub); display:flex; align-items:center; gap:10px; white-space:nowrap; }
+  .foot { position:absolute; left:40px; bottom:16px; font-size:12.5px; color:#7a7f87; }
+</style>
+</head>
+<body>
+<div id="canvas">
+  <h1>Enterprise AI control plane — Reference architecture</h1>
+  <div class="subtitle">Azure AI Gateway as the single governed path to models and tools · Microsoft Foundry · Fabric IQ · Foundry IQ · Agent 365 · Purview · Defender</div>
+  <div class="tagline"><b>Agent 365</b> governs which agents and tools exist and who owns them. <b>Azure AI Gateway</b> enforces access, policy and cost on every model and MCP call those agents make. <b>Purview</b> and <b>Defender</b> add data-security posture and threat protection. Developers keep building with the models and tools they choose.</div>
+
+  <!-- GOVERNANCE -->
+  <div class="zone gov" style="left:40px; top:132px; width:2320px; height:176px;"><div class="zt">Governance, identity &amp; security plane — management, not in the request path</div></div>
+  <div class="card" id="a365" style="left:66px; top:160px; width:556px; height:128px;">
+    <img class="ic" src="icons/agent365.png" style="left:6px;top:8px;width:58px;height:58px;object-fit:cover">
+    <div class="t">Microsoft Agent 365</div>
+    <div class="s"><b>Agent registry</b>: inventory, owners, lifecycle across platforms.<br><b>Tool registry</b> discovers the gateway's MCP servers; <b>tool policies</b> set here are enforced by the gateway on every call.</div>
+  </div>
+  <div class="card" id="entra" style="left:640px; top:160px; width:556px; height:128px;">
+    <img class="ic" src="icons/entra.svg">
+    <div class="t">Microsoft Entra ID</div>
+    <div class="s">Users, apps, managed identities and <b>Entra Agent ID</b>. Built-in AI Gateway roles scope access per gateway, model or MCP server. <b>On-behalf-of</b> keeps the user's own permissions at the tool.</div>
+  </div>
+  <div class="card" id="purview" style="left:1214px; top:160px; width:556px; height:128px;">
+    <img class="ic" src="icons/purview.svg">
+    <div class="t">Microsoft Purview</div>
+    <div class="s"><b>DSPM</b> (including DSPM for AI): sensitive data in AI interactions, risky usage, policy coverage. Requires unified audit. Inspects tool calls via Agent 365 <span class="pv">preview</span></div>
+  </div>
+  <div class="card" id="defender" style="left:1788px; top:160px; width:546px; height:128px;">
+    <img class="ic" src="icons/defender.svg">
+    <div class="t">Microsoft Defender</div>
+    <div class="s">Threat protection for agents. Through the Agent 365 integration, inspects tool calls and results and blocks <b>poisoned tools</b> before an agent acts <span class="pv">preview</span></div>
+  </div>
+
+  <!-- CALLERS -->
+  <div class="zone users" style="left:40px; top:352px; width:370px; height:762px;"><div class="zt">Apps &amp; agents (callers)</div></div>
+  <div class="card" id="c_m365" style="left:60px; top:388px; width:330px; height:150px;">
+    <img class="ic" src="icons/copilot.svg">
+    <div class="t">Microsoft 365 Copilot &amp; Teams</div>
+    <div class="s">Where business users meet published agents. One question can need governed metrics <i>and</i> documents.</div>
+  </div>
+  <div class="card" id="c_foundry" style="left:60px; top:556px; width:330px; height:170px;">
+    <img class="ic" src="icons/foundry_agent.svg">
+    <div class="t">Microsoft Foundry agents</div>
+    <div class="s">Projects are the <b>spokes</b>. Agents use gateway models through a model connection <span class="pv">preview</span> and gateway MCP endpoints as tools.</div>
+  </div>
+  <div class="card" id="c_custom" style="left:60px; top:744px; width:330px; height:170px;">
+    <img class="ic" src="icons/webapp.svg">
+    <div class="t">Custom apps &amp; agents</div>
+    <div class="s">Any framework or vendor SDK: call models through an <b>OpenAI-compatible</b> or <b>Anthropic Messages</b> API, tools from any MCP client.</div>
+  </div>
+  <div class="card" id="c_dev" style="left:60px; top:932px; width:330px; height:158px;">
+    <img class="ic" src="icons/foundry_project.svg">
+    <div class="t">Developers &amp; coding agents</div>
+    <div class="s">Discover approved models and tools and connect apps with the AI Gateway coding-agent plugin.</div>
+  </div>
+
+  <!-- GATEWAY -->
+  <div class="zone gw" style="left:456px; top:352px; width:1002px; height:762px;"><div class="zt">Azure AI Gateway (GA) — one governed path for every model and tool call</div></div>
+  <img class="abs" src="icons/aigw.svg" style="left:480px; top:384px; width:62px; height:62px;">
+  <div class="abs" style="left:556px; top:386px; width:880px;">
+    <div style="font-size:21px; font-weight:700; color:var(--gw)">Fully managed, multi-provider AI gateway</div>
+    <div style="font-size:14px; color:var(--sub)">Authenticate → authorize → apply policies → route → record, on every request. Configure in the portal or CLI; deploy as code with Bicep or REST from CI/CD.</div>
+  </div>
+  <div class="inner" id="g_access" style="left:480px; top:466px; width:470px; height:118px;">
+    <img class="ic" src="icons/entra.svg">
+    <div class="t">Access</div>
+    <div class="s">Microsoft Entra ID (or gateway access keys). Built-in roles per gateway, model alias or MCP server. <b>Provider keys and tool credentials never reach app code.</b></div>
+  </div>
+  <div class="inner" id="g_net" style="left:966px; top:466px; width:468px; height:118px;">
+    <img class="ic" src="icons/privatelink.svg">
+    <div class="t">Network</div>
+    <div class="s">Private Link for inbound <span class="pv">preview</span> · VNet integration for private backends <span class="pv">preview</span> · IP filtering · managed identity to backends.</div>
+  </div>
+  <div class="inner" id="g_models" style="left:480px; top:600px; width:470px; height:206px;">
+    <img class="ic" src="icons/foundry_models.svg">
+    <div class="t">Models</div>
+    <div class="s"><b>Aliases</b>: apps call <i>chat</i>, <i>chat-economy</i>, <i>embeddings</i>; the platform team decides which model answers, and swaps it without code changes.<br><b>Routing &amp; failover</b> by priority, weight or condition; share one deployment (incl. PTU) across projects.<br><b>Model Router</b> by cost or quality <span class="pv">preview</span></div>
+  </div>
+  <div class="inner" id="g_tools" style="left:966px; top:600px; width:468px; height:206px;">
+    <img class="ic" src="icons/apim.svg">
+    <div class="t">Tools (MCP)</div>
+    <div class="s"><b>Federate</b> remote MCP servers; <b>turn</b> OpenAPI specs, connectors and API Management APIs into MCP tools.<br><b>Curate</b>: publish only approved tools; block at the gateway or via Agent 365 policies.<br><b>Delegated identity (OBO)</b>: tools act with the signed-in user's permissions.</div>
+  </div>
+  <div class="inner" id="g_pol" style="left:480px; top:822px; width:954px; height:110px;">
+    <img class="ic" src="icons/contentsafety.svg">
+    <div class="t">Policies &amp; safety — per caller identity</div>
+    <div class="s"><span class="chip">cost limits (budgets) stop new requests at estimated spend</span><span class="chip">token limits</span><span class="chip">request-rate limits</span><span class="chip">Azure AI Content Safety on prompts &amp; responses</span><span class="chip">tool block lists</span></div>
+  </div>
+  <div class="inner" id="g_obs" style="left:480px; top:948px; width:954px; height:142px;">
+    <img class="ic" src="icons/cost.svg">
+    <div class="t">Every call on record</div>
+    <div class="s">Caller, target, tokens, outcome, latency and applied policies for each model and tool call — <b>traced to the agent</b>. Tokens and <b>estimated cost</b> by user, team, app, agent and provider. Exported over <b>OpenTelemetry</b> to Application Insights or any OTLP endpoint.</div>
+  </div>
+
+  <!-- BACKENDS -->
+  <div class="zone data" style="left:1500px; top:352px; width:860px; height:762px;"><div class="zt">Approved models, knowledge &amp; enterprise tools</div></div>
+  <div class="card" id="b_models" style="left:1524px; top:388px; width:812px; height:150px;">
+    <img class="ic" src="icons/foundry_models.svg">
+    <div class="t">Model providers</div>
+    <div class="s">Microsoft Foundry, Azure OpenAI, OpenAI, Anthropic, Amazon Bedrock, Google Vertex AI, or any OpenAI-compatible endpoint. Reached only by the gateway (managed identity or stored provider credentials).</div>
+    <div><span class="mini"><img src="icons/foundry.svg">Foundry</span><span class="mini"><img src="icons/azureopenai.svg">Azure OpenAI</span><span class="mini">+ third-party providers</span></div>
+  </div>
+  <div class="card" id="b_fabric" style="left:1524px; top:556px; width:812px; height:176px;">
+    <img class="ic" src="icons/fabric.svg">
+    <div class="t">Microsoft Fabric · Fabric IQ MCP <span style="font-weight:400;color:#4a4f57">— governed business facts</span></div>
+    <div class="s">Read-only MCP over Power BI semantic models and reports: discover, inspect schema, search values, run <b>DAX</b>. Runs <b>as the signed-in user</b> — RLS and OLS still apply; app-only access isn't supported.</div>
+    <div><span class="mini"><img src="icons/lakehouse.svg">OneLake / Lakehouse</span><span class="mini"><img src="icons/semantic_model.svg">Semantic models (measures, RLS)</span><span class="mini"><img src="icons/powerbi.svg">Reports</span></div>
+  </div>
+  <div class="card" id="b_fiq" style="left:1524px; top:750px; width:812px; height:150px;">
+    <img class="ic" src="icons/foundry_iq.svg">
+    <div class="t">Foundry IQ <span style="font-weight:400;color:#4a4f57">— document knowledge with citations</span></div>
+    <div class="s">Knowledge bases on Azure AI Search (agentic retrieval) exposed over MCP: indexed documents, remote SharePoint and other sources. Query-time permission filtering <span class="pv">preview</span></div>
+    <div><span class="mini"><img src="icons/search.svg">Azure AI Search</span></div>
+  </div>
+  <div class="card" id="b_api" style="left:1524px; top:918px; width:812px; height:172px;">
+    <img class="ic" src="icons/function.svg">
+    <div class="t">Enterprise APIs &amp; MCP servers <span style="font-weight:400;color:#4a4f57">— actions</span></div>
+    <div class="s">Existing REST APIs (Functions, App Service, API Management, Logic Apps connectors) published as MCP tools by the gateway, plus partner and SaaS MCP servers. Backend secrets stay in the gateway.</div>
+    <div><span class="mini"><img src="icons/function.svg">Functions</span><span class="mini"><img src="icons/apim.svg">API Management</span><span class="mini"><img src="icons/logicapps.svg">Logic Apps</span><span class="mini"><img src="icons/keyvault.svg">Key Vault</span></div>
+  </div>
+
+  <!-- PLATFORM TEAM -->
+  <div class="zone plat" style="left:40px; top:1154px; width:370px; height:172px;"><div class="zt">Platform team (hub)</div></div>
+  <div class="card" id="platform" style="left:60px; top:1184px; width:330px; height:124px;">
+    <img class="ic" src="icons/mi.svg">
+    <div class="t">Set the rules once</div>
+    <div class="s">Owns aliases, tool catalog, roles and budgets as code; teams self-serve approved models and tools.</div>
+  </div>
+
+  <!-- OBSERVABILITY -->
+  <div class="zone obs" style="left:456px; top:1154px; width:1904px; height:172px;"><div class="zt" style="left:300px">Observability, FinOps &amp; operations</div></div>
+  <div class="card" id="o_ai" style="left:480px; top:1184px; width:356px; height:124px;">
+    <img class="ic" src="icons/appinsights.svg">
+    <div class="t">Application Insights</div>
+    <div class="s">End-to-end traces: one request, every model and tool call, policies applied, denials.</div>
+  </div>
+  <div class="card" id="o_la" style="left:852px; top:1184px; width:356px; height:124px;">
+    <img class="ic" src="icons/loganalytics.svg">
+    <div class="t">Log Analytics &amp; metrics</div>
+    <div class="s">KQL showback by team / app / model; token metrics by caller and model.</div>
+  </div>
+  <div class="card" id="o_otlp" style="left:1224px; top:1184px; width:356px; height:124px;">
+    <img class="ic" src="icons/grafana.svg">
+    <div class="t">Any OTLP destination</div>
+    <div class="s">Datadog, Splunk, Grafana Cloud or your own collector — same telemetry.</div>
+  </div>
+  <div class="card" id="o_alert" style="left:1596px; top:1184px; width:356px; height:124px;">
+    <img class="ic" src="icons/alerts.svg">
+    <div class="t">Alerts &amp; action groups</div>
+    <div class="s">Per-caller usage spikes, repeated denials (401/403/429), budget thresholds.</div>
+  </div>
+  <div class="card" id="o_cost" style="left:1968px; top:1184px; width:368px; height:124px;">
+    <img class="ic" src="icons/costmgmt.svg">
+    <div class="t">Cost Management</div>
+    <div class="s">Reconcile gateway cost estimates with billed cost for chargeback.</div>
+  </div>
+
+  <!-- REQUEST FLOW -->
+  <div class="steps">
+    <div class="step"><span class="n">1</span><b>Ask.</b> A user asks an agent a question that needs governed numbers and document evidence.</div>
+    <div class="step"><span class="n">2</span><b>Model call.</b> The agent calls a model <b>alias</b> on the gateway; identity, token and cost limits are checked before routing.</div>
+    <div class="step"><span class="n">3</span><b>Facts.</b> The agent calls <b>Fabric IQ</b> through the gateway on behalf of the user; DAX runs with RLS.</div>
+    <div class="step"><span class="n">4</span><b>Evidence.</b> The agent calls <b>Foundry IQ</b> through the gateway for cited documents; actions go to enterprise API tools.</div>
+    <div class="step"><span class="n">5</span><b>Answer.</b> One grounded response: measured facts kept apart from document explanations, with citations.</div>
+    <div class="step"><span class="n">6</span><b>Record &amp; govern.</b> One trace and cost record per request; Agent 365 sees the same agent identity and tools.</div>
+  </div>
+  <div class="legend">
+    <svg width="54" height="12"><line x1="2" y1="6" x2="50" y2="6" stroke="#0b5cad" stroke-width="3"/></svg>runtime request (Entra-authenticated)
+    <svg width="54" height="12" style="margin-left:24px"><line x1="2" y1="6" x2="50" y2="6" stroke="#5c2d91" stroke-width="2.5" stroke-dasharray="8 6"/></svg>governance · policy · discovery
+    <svg width="54" height="12" style="margin-left:24px"><line x1="2" y1="6" x2="50" y2="6" stroke="#107c10" stroke-width="2.5" stroke-dasharray="2 5"/></svg>telemetry
+    <span style="margin-left:24px"><span class="pv" style="margin:0 6px 0 0">preview</span>capability in public preview at time of writing; everything else shown is generally available</span>
+  </div>
+  <div class="foot">Reference architecture · icons: Microsoft Azure Architecture Icons, Microsoft Fabric icons, Microsoft Entra architecture icons, Agent 365 icon (microsoft/agent-resources). Feature status as of December 2026 — check current documentation before production use.</div>
+
+  <svg id="wires"><defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b5cad"/></marker>
+    <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5c2d91"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#107c10"/></marker>
+  </defs></svg>
+</div>
+<script>
+const CV=document.getElementById('canvas'), C=CV.getBoundingClientRect(), svg=document.getElementById('wires');
+const S={run:{c:'#0b5cad',w:3,d:'',m:'ab'},gov:{c:'#5c2d91',w:2.5,d:'8 6',m:'ap'},tel:{c:'#107c10',w:2.5,d:'2 5',m:'ag'}};
+function B(id){const r=document.getElementById(id).getBoundingClientRect();return{l:r.left-C.left,t:r.top-C.top,r:r.right-C.left,b:r.bottom-C.top};}
+function path(d,kind,o={}){const s=S[kind];const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',d);e.setAttribute('fill','none');e.setAttribute('stroke',s.c);e.setAttribute('stroke-width',s.w);if(s.d)e.setAttribute('stroke-dasharray',s.d);if(!o.noarrow)e.setAttribute('marker-end',`url(#${s.m})`);e.setAttribute('stroke-linejoin','round');svg.appendChild(e);
+ if(o.label){const L=document.createElement('div');L.className='lbl';L.style.color=s.c;L.textContent=o.label;L.style.left=o.lx+'px';L.style.top=o.ly+'px';CV.appendChild(L);}
+ if(o.num){const N=document.createElement('div');N.className='num';N.textContent=o.num;N.style.left=(o.nx-15)+'px';N.style.top=(o.ny-15)+'px';CV.appendChild(N);}}
+const mid=b=>(b.t+b.b)/2;
+// callers -> gateway bus (x=425) -> access
+['c_m365','c_foundry','c_custom','c_dev'].forEach(id=>{const b=B(id);path(`M${b.r},${mid(b)} L425,${mid(b)}`,'run',{noarrow:true});});
+{const a=B('g_access');path(`M425,${mid(B('c_m365'))} L425,${mid(B('c_dev'))}`,'run',{noarrow:true});path(`M425,${mid(a)} L${a.l},${mid(a)}`,'run',{num:'2',nx:440,ny:mid(a)-30});}
+// gateway -> backends
+{const bm=B('b_models');path(`M1412,420 L1460,420 L1460,${mid(bm)} L${bm.l},${mid(bm)}`,'run',{label:'route',lx:1440,ly:400});}
+{const t=B('g_tools');const bf=B('b_fabric'),bq=B('b_fiq'),ba=B('b_api');
+ path(`M${t.r},${t.t+60} L1478,${t.t+60} L1478,${mid(bf)} L${bf.l},${mid(bf)}`,'run',{num:'3',nx:1478,ny:mid(bf)});
+ path(`M${t.r},${t.t+110} L1466,${t.t+110} L1466,${mid(bq)} L${bq.l},${mid(bq)}`,'run',{num:'4',nx:1466,ny:mid(bq)});
+ path(`M${t.r},${t.t+160} L1454,${t.t+160} L1454,${mid(ba)} L${ba.l},${mid(ba)}`,'run');}
+// governance
+{const a=B('a365');path(`M${(a.l+a.r)/2},${a.b} L${(a.l+a.r)/2},326 L1230,326 L1230,352`,'gov',{label:'discovers MCP servers · tool policies → enforced by gateway',lx:660,ly:314});}
+{path(`M1130,288 L1130,352`,'gov',{label:'tokens · roles · OBO',lx:1138,ly:330});}
+{const d=B('defender');path(`M${(d.l+d.r)/2},${d.b} L${(d.l+d.r)/2},338 L1360,338 L1360,352`,'gov',{label:'inspect tool calls & results (preview)',lx:1830,ly:326});}
+{const p=B('purview');path(`M${(p.l+p.r)/2},${p.b} L${(p.l+p.r)/2},338`,'gov',{noarrow:true});}
+{const c=B('c_m365');path(`M330,288 L330,${c.t}`,'gov',{label:'agent inventory & lifecycle',lx:150,ly:300});}
+{const pl=B('platform');path(`M${pl.r},${mid(pl)} L436,${mid(pl)} L436,1100 L470,1100 L470,1090`,'gov',{});}
+// telemetry
+{const o=B('g_obs');path(`M${(o.l+o.r)/2},${o.b} L${(o.l+o.r)/2},1154`,'tel',{num:'6',nx:(o.l+o.r)/2+28,ny:1124,label:'OpenTelemetry · traces · tokens · estimated cost',lx:(o.l+o.r)/2+50,ly:1112});}
+['o_ai','o_la','o_otlp','o_alert'].forEach((id,i,arr)=>{if(i<arr.length-1){const a=B(id),b=B(arr[i+1]);path(`M${a.r},${mid(a)} L${b.l},${mid(b)}`,'tel');}});
+{const a=B('o_alert'),b=B('o_cost');path(`M${a.r},${mid(a)} L${b.l},${mid(b)}`,'tel');}
+// user ask (1) and answer (5)
+{const c=B('c_m365');const N=document.createElement('div');N.className='num';N.textContent='1';N.style.left=(c.l-14)+'px';N.style.top=(c.t-12)+'px';CV.appendChild(N);}
+{const c=B('c_foundry');const N=document.createElement('div');N.className='num';N.textContent='5';N.style.left=(c.l-14)+'px';N.style.top=(c.t-12)+'px';CV.appendChild(N);}
+</script>
+</body>
+</html>

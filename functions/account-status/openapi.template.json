@@ -1,0 +1,23 @@
+{
+  "openapi": "3.0.1",
+  "info": { "title": "Account Status API", "version": "1.0.0",
+            "description": "Read-only synthetic account status for enterprise assistants." },
+  "servers": [ { "url": "https://__FUNCTION_HOST__/api" } ],
+  "paths": {
+    "/accounts/{account_id}/status": {
+      "get": {
+        "operationId": "get_account_status",
+        "summary": "Get the operational status of a customer account",
+        "description": "Returns contract status, renewal risk, open support tickets, last major incident and health score for one account ID. Read-only. Does not return revenue; use Fabric IQ for financial metrics.",
+        "parameters": [ { "name": "account_id", "in": "path", "required": true,
+                          "description": "Five-digit account ID, for example 12345.",
+                          "schema": { "type": "string" } } ],
+        "responses": {
+          "200": { "description": "Account status",
+                   "content": { "application/json": { "schema": { "type": "object" } } } },
+          "404": { "description": "Unknown account" }
+        }
+      }
+    }
+  }
+}

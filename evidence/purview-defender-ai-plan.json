@@ -1,0 +1,17 @@
+{
+  "extensions": [
+    {
+      "enabled": "False",
+      "name": "AIModelScanner"
+    },
+    {
+      "enabled": "True",
+      "name": "AIPromptEvidence"
+    },
+    {
+      "enabled": "True",
+      "name": "AIPromptSharingWithPurview"
+    }
+  ],
+  "plan": "Standard"
+}

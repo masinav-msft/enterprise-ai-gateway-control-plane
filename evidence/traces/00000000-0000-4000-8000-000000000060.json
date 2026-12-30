@@ -1,0 +1,141 @@
+{
+  "correlation_id": "00000000-0000-4000-8000-000000000060",
+  "identity": "user",
+  "model_alias": "chat",
+  "question": "Which region had the highest revenue last quarter?",
+  "started_utc": "2026-12-14T05:53:57.289735+00:00",
+  "events": [
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000145",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.000940000",
+      "latency_ms": 3874,
+      "usage": {
+        "completion_tokens": 396,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 320,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 7,
+          "engine_ttft_ms": 72,
+          "engine_ttlt_ms": 3081,
+          "pre_inference_ms": 94,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 204,
+          "service_ttlt_ms": 3208,
+          "user_visible_ttft_ms": 110
+        },
+        "prompt_tokens": 592,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 988
+      }
+    },
+    {
+      "type": "tool_selected",
+      "tool": "query_fabric_metrics",
+      "args": {
+        "metric_view": "region_revenue",
+        "quarter": "2026-Q3"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "fabric-iq",
+      "tool": "fabriciq_ExecuteQuery",
+      "args": {
+        "artifactId": "<semantic-model-id>",
+        "daxQueries": [
+          "EVALUATE SUMMARIZECOLUMNS(dim_account[region], TREATAS({\"2026-Q3\"}, dim_date[quarter_label]), \"Revenue\", [Revenue], \"Revenue Prior Quarter\", [Revenue Prior Quarter], \"Revenue QoQ %\", [Revenue QoQ %])"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 2632,
+      "outcome": "ok",
+      "result_chars": 772
+    },
+    {
+      "type": "tool_selected",
+      "tool": "search_enterprise_documents",
+      "args": {
+        "query": "2026-Q3 region revenue highest region commentary"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "foundry-iq",
+      "tool": "foundryiq_knowledge_base_retrieve",
+      "args": {
+        "queries": [
+          "2026-Q3 region revenue highest region commentary"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 1015,
+      "outcome": "ok",
+      "result_chars": 3177
+    },
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000146",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.002980250",
+      "latency_ms": 9855,
+      "usage": {
+        "completion_tokens": 1277,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 960,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 7,
+          "engine_ttft_ms": 49,
+          "engine_ttlt_ms": 8930,
+          "pre_inference_ms": 79,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 166,
+          "service_ttlt_ms": 9042,
+          "user_visible_ttft_ms": 88
+        },
+        "prompt_tokens": 1705,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 2982
+      }
+    }
+  ],
+  "sources": [],
+  "answer": "Metrics (Fabric IQ)\n- Quarter: 2026-Q3 (last closed quarter)\n- Highest-revenue region (Fabric IQ): East \u2014 $2,586,666.66\n- Other regions (Fabric IQ):\n  - Central \u2014 $2,585,067.25\n  - West \u2014 $770,925.63\n\nWhat the documents say (Foundry IQ)\n- [REPORT-SEGMENT-MIDMARKET-2026-Q3] (published 2026-10-12): Mid-Market grew in Q3; growth led by Sample Account 03 expanding Business Broadband and Fleet Mobile to 18 new stores in July. (Document does not report region-level revenue.)  \n- [REPORT-SEGMENT-ENTERPRISE-2026-Q3] (published 2026-10-14): Enterprise revenue was slightly lower in Q3, with the decline concentrated in one account after a July outage and contract amendment. (Document does not report region-level revenue.)\n\nGaps and caveats\n- Facts: The revenue figures above are taken exactly from Fabric IQ and are the authoritative numbers for region revenue in 2026-Q3.  \n- Interpretation: East is the highest-revenue region based on the Fabric IQ figures. Central is very close in absolute value to East (see Fabric IQ figures above).  \n- Documents: The Foundry IQ documents returned do not provide region-level revenue and do not contradict the Fabric IQ figures.  \n- No data sources returned an error; all requested sources were available.",
+  "numeric_guard": {
+    "figures": [
+      "$2,586,666.66",
+      "$2,585,067.25",
+      "$770,925.63"
+    ],
+    "from_fabric": [
+      "$2,586,666.66",
+      "$2,585,067.25",
+      "$770,925.63"
+    ],
+    "quoted_from_documents": [],
+    "unsupported": [],
+    "pass": true
+  },
+  "finished_utc": "2026-12-14T05:54:14.673614+00:00"
+}

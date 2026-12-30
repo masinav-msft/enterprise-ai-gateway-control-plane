@@ -1,0 +1,139 @@
+[
+  {
+    "id": "/subscriptions/<subscription-id>/resourceGroups/rg-entai-aigw-poc/providers/Microsoft.ApiManagement/aigateways/entai-aigw-<suffix>/workspaces/default/aliases/chat",
+    "name": "chat",
+    "properties": {
+      "aliasName": "chat",
+      "backendModels": [
+        {
+          "priority": 0,
+          "resourceId": "/subscriptions/<subscription-id>/resourceGroups/rg-entai-aigw-poc/providers/Microsoft.ApiManagement/aigateways/entai-aigw-<suffix>/workspaces/default/modelProviders/foundry/models/gpt-5-mini",
+          "weight": 100
+        }
+      ],
+      "description": "Approved general-purpose reasoning model for enterprise assistants.",
+      "gatewayEndpoints": [
+        {
+          "api": "v1/chat/completions",
+          "baseUrl": "https://<gateway-host>.ai.gateway.azure.com/default/models/openai/v1",
+          "url": "https://<gateway-host>.ai.gateway.azure.com/default/models/openai/v1/chat/completions"
+        },
+        {
+          "api": "v1/responses",
+          "baseUrl": "https://<gateway-host>.ai.gateway.azure.com/default/models/openai/v1",
+          "url": "https://<gateway-host>.ai.gateway.azure.com/default/models/openai/v1/responses"
+        }
+      ],
+      "policies": [
+        {
+          "count": 40000,
+          "counterKey": [
+            "identity"
+          ],
+          "period": "minute",
+          "scope": "resource",
+          "type": "tokenLimit"
+        },
+        {
+          "amount": 10.0,
+          "counterKey": [
+            "identity"
+          ],
+          "id": "chat-daily-budget",
+          "period": "day",
+          "scope": "resource",
+          "type": "costLimit"
+        }
+      ],
+      "provisioningState": "Succeeded",
+      "selectionOrder": [
+        "priority"
+      ],
+      "supportedEndpoints": [
+        "/openai/v1/chat/completions",
+        "/openai/v1/responses"
+      ]
+    },
+    "resourceGroup": "rg-entai-aigw-poc",
+    "type": "Microsoft.ApiManagement/aigateways/workspaces/aliases"
+  },
+  {
+    "id": "/subscriptions/<subscription-id>/resourceGroups/rg-entai-aigw-poc/providers/Microsoft.ApiManagement/aigateways/entai-aigw-<suffix>/workspaces/default/aliases/chat-economy",
+    "name": "chat-economy",
+    "properties": {
+      "aliasName": "chat-economy",
+      "backendModels": [
+        {
+          "priority": 0,
+          "resourceId": "/subscriptions/<subscription-id>/resourceGroups/rg-entai-aigw-poc/providers/Microsoft.ApiManagement/aigateways/entai-aigw-<suffix>/workspaces/default/modelProviders/foundry/models/gpt-5-nano",
+          "weight": 100
+        }
+      ],
+      "description": "Low-cost model for high-volume, low-risk chat. Tight per-app token limit.",
+      "gatewayEndpoints": [
+        {
+          "api": "v1/chat/completions",
+          "baseUrl": "https://<gateway-host>.ai.gateway.azure.com/default/models/openai/v1",
+          "url": "https://<gateway-host>.ai.gateway.azure.com/default/models/openai/v1/chat/completions"
+        },
+        {
+          "api": "v1/responses",
+          "baseUrl": "https://<gateway-host>.ai.gateway.azure.com/default/models/openai/v1",
+          "url": "https://<gateway-host>.ai.gateway.azure.com/default/models/openai/v1/responses"
+        }
+      ],
+      "policies": [
+        {
+          "count": 3000,
+          "counterKey": [
+            "identity"
+          ],
+          "period": "minute",
+          "scope": "resource",
+          "type": "tokenLimit"
+        }
+      ],
+      "provisioningState": "Succeeded",
+      "selectionOrder": [
+        "priority"
+      ],
+      "supportedEndpoints": [
+        "/openai/v1/chat/completions",
+        "/openai/v1/responses"
+      ]
+    },
+    "resourceGroup": "rg-entai-aigw-poc",
+    "type": "Microsoft.ApiManagement/aigateways/workspaces/aliases"
+  },
+  {
+    "id": "/subscriptions/<subscription-id>/resourceGroups/rg-entai-aigw-poc/providers/Microsoft.ApiManagement/aigateways/entai-aigw-<suffix>/workspaces/default/aliases/embeddings",
+    "name": "embeddings",
+    "properties": {
+      "aliasName": "embeddings",
+      "backendModels": [
+        {
+          "priority": 0,
+          "resourceId": "/subscriptions/<subscription-id>/resourceGroups/rg-entai-aigw-poc/providers/Microsoft.ApiManagement/aigateways/entai-aigw-<suffix>/workspaces/default/modelProviders/foundry/models/text-embedding-3-small",
+          "weight": 100
+        }
+      ],
+      "description": "Approved embedding model.",
+      "gatewayEndpoints": [
+        {
+          "api": "v1/embeddings",
+          "baseUrl": "https://<gateway-host>.ai.gateway.azure.com/default/models/openai/v1",
+          "url": "https://<gateway-host>.ai.gateway.azure.com/default/models/openai/v1/embeddings"
+        }
+      ],
+      "provisioningState": "Succeeded",
+      "selectionOrder": [
+        "priority"
+      ],
+      "supportedEndpoints": [
+        "/openai/v1/embeddings"
+      ]
+    },
+    "resourceGroup": "rg-entai-aigw-poc",
+    "type": "Microsoft.ApiManagement/aigateways/workspaces/aliases"
+  }
+]

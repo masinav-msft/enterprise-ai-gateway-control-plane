@@ -1,0 +1,353 @@
+{
+  "last_closed_quarter": "2026-Q3",
+  "prior_quarter": "2026-Q2",
+  "accounts": {
+    "12345": {
+      "name": "Sample Account 01",
+      "segment": "Enterprise",
+      "region": "East",
+      "revenue_2026_Q2": 977571.68,
+      "revenue_2026_Q3": 837357.38,
+      "qoq_change_pct": -14.34,
+      "by_product": {
+        "Business Broadband": {
+          "2026-Q2": 222221.47,
+          "2026-Q3": 225208.42
+        },
+        "Managed Video": {
+          "2026-Q2": 224581.5,
+          "2026-Q3": 101193.09
+        },
+        "Fleet Mobile": {
+          "2026-Q2": 270036.89,
+          "2026-Q3": 246617.4
+        },
+        "Cloud Backup": {
+          "2026-Q2": 260731.82,
+          "2026-Q3": 264338.47
+        }
+      }
+    },
+    "23456": {
+      "name": "Sample Account 02",
+      "segment": "Enterprise",
+      "region": "Central",
+      "revenue_2026_Q2": 1163347.89,
+      "revenue_2026_Q3": 1160289.68,
+      "qoq_change_pct": -0.26,
+      "by_product": {
+        "Business Broadband": {
+          "2026-Q2": 330916.07,
+          "2026-Q3": 329764.86
+        },
+        "Managed Video": {
+          "2026-Q2": 356989.55,
+          "2026-Q3": 353613.82
+        },
+        "Fleet Mobile": {
+          "2026-Q2": 285275.0,
+          "2026-Q3": 288633.81
+        },
+        "Cloud Backup": {
+          "2026-Q2": 190167.27,
+          "2026-Q3": 188277.19
+        }
+      }
+    },
+    "34567": {
+      "name": "Sample Account 03",
+      "segment": "Mid-Market",
+      "region": "West",
+      "revenue_2026_Q2": 320193.86,
+      "revenue_2026_Q3": 358415.96,
+      "qoq_change_pct": 11.94,
+      "by_product": {
+        "Business Broadband": {
+          "2026-Q2": 78854.16,
+          "2026-Q3": 88760.07
+        },
+        "Managed Video": {
+          "2026-Q2": 68168.32,
+          "2026-Q3": 76386.19
+        },
+        "Fleet Mobile": {
+          "2026-Q2": 109052.1,
+          "2026-Q3": 122869.28
+        },
+        "Cloud Backup": {
+          "2026-Q2": 64119.28,
+          "2026-Q3": 70400.42
+        }
+      }
+    },
+    "45678": {
+      "name": "Sample Account 04",
+      "segment": "Mid-Market",
+      "region": "East",
+      "revenue_2026_Q2": 277680.55,
+      "revenue_2026_Q3": 277993.96,
+      "qoq_change_pct": 0.11,
+      "by_product": {
+        "Business Broadband": {
+          "2026-Q2": 53405.81,
+          "2026-Q3": 54616.88
+        },
+        "Managed Video": {
+          "2026-Q2": 58608.42,
+          "2026-Q3": 57679.19
+        },
+        "Fleet Mobile": {
+          "2026-Q2": 61598.29,
+          "2026-Q3": 62379.75
+        },
+        "Cloud Backup": {
+          "2026-Q2": 104068.03,
+          "2026-Q3": 103318.14
+        }
+      }
+    },
+    "56789": {
+      "name": "Sample Account 05",
+      "segment": "SMB",
+      "region": "Central",
+      "revenue_2026_Q2": 95202.23,
+      "revenue_2026_Q3": 75175.59,
+      "qoq_change_pct": -21.04,
+      "by_product": {
+        "Business Broadband": {
+          "2026-Q2": 30900.59,
+          "2026-Q3": 24090.26
+        },
+        "Managed Video": {
+          "2026-Q2": 18090.76,
+          "2026-Q3": 14489.19
+        },
+        "Fleet Mobile": {
+          "2026-Q2": 31344.45,
+          "2026-Q3": 25045.79
+        },
+        "Cloud Backup": {
+          "2026-Q2": 14866.43,
+          "2026-Q3": 11550.35
+        }
+      }
+    },
+    "67890": {
+      "name": "Sample Account 06",
+      "segment": "Mid-Market",
+      "region": "West",
+      "revenue_2026_Q2": 337833.58,
+      "revenue_2026_Q3": 335299.21,
+      "qoq_change_pct": -0.75,
+      "by_product": {
+        "Business Broadband": {
+          "2026-Q2": 111813.53,
+          "2026-Q3": 108143.2
+        },
+        "Managed Video": {
+          "2026-Q2": 59509.89,
+          "2026-Q3": 59082.7
+        },
+        "Fleet Mobile": {
+          "2026-Q2": 54745.92,
+          "2026-Q3": 55175.78
+        },
+        "Cloud Backup": {
+          "2026-Q2": 111764.24,
+          "2026-Q3": 112897.53
+        }
+      }
+    },
+    "78901": {
+      "name": "Sample Account 07",
+      "segment": "Public Sector",
+      "region": "East",
+      "revenue_2026_Q2": 514245.41,
+      "revenue_2026_Q3": 516451.1,
+      "qoq_change_pct": 0.43,
+      "by_product": {
+        "Business Broadband": {
+          "2026-Q2": 164193.53,
+          "2026-Q3": 167549.4
+        },
+        "Managed Video": {
+          "2026-Q2": 125346.6,
+          "2026-Q3": 126522.9
+        },
+        "Fleet Mobile": {
+          "2026-Q2": 119188.48,
+          "2026-Q3": 116972.74
+        },
+        "Cloud Backup": {
+          "2026-Q2": 105516.8,
+          "2026-Q3": 105406.06
+        }
+      }
+    },
+    "89012": {
+      "name": "Sample Account 08",
+      "segment": "Enterprise",
+      "region": "Central",
+      "revenue_2026_Q2": 761885.71,
+      "revenue_2026_Q3": 761342.83,
+      "qoq_change_pct": -0.07,
+      "by_product": {
+        "Business Broadband": {
+          "2026-Q2": 163292.53,
+          "2026-Q3": 162525.44
+        },
+        "Managed Video": {
+          "2026-Q2": 203971.22,
+          "2026-Q3": 201993.15
+        },
+        "Fleet Mobile": {
+          "2026-Q2": 209084.77,
+          "2026-Q3": 209560.23
+        },
+        "Cloud Backup": {
+          "2026-Q2": 185537.19,
+          "2026-Q3": 187264.01
+        }
+      }
+    },
+    "90123": {
+      "name": "Sample Account 09",
+      "segment": "SMB",
+      "region": "West",
+      "revenue_2026_Q2": 96821.29,
+      "revenue_2026_Q3": 77210.46,
+      "qoq_change_pct": -20.25,
+      "by_product": {
+        "Business Broadband": {
+          "2026-Q2": 33125.18,
+          "2026-Q3": 26255.87
+        },
+        "Managed Video": {
+          "2026-Q2": 14891.45,
+          "2026-Q3": 11934.24
+        },
+        "Fleet Mobile": {
+          "2026-Q2": 15697.66,
+          "2026-Q3": 12416.82
+        },
+        "Cloud Backup": {
+          "2026-Q2": 33107.0,
+          "2026-Q3": 26603.53
+        }
+      }
+    },
+    "11223": {
+      "name": "Sample Account 10",
+      "segment": "Public Sector",
+      "region": "Central",
+      "revenue_2026_Q2": 605800.57,
+      "revenue_2026_Q3": 588259.15,
+      "qoq_change_pct": -2.9,
+      "by_product": {
+        "Business Broadband": {
+          "2026-Q2": 164331.69,
+          "2026-Q3": 159498.11
+        },
+        "Managed Video": {
+          "2026-Q2": 184228.15,
+          "2026-Q3": 178557.89
+        },
+        "Fleet Mobile": {
+          "2026-Q2": 110140.97,
+          "2026-Q3": 107706.55
+        },
+        "Cloud Backup": {
+          "2026-Q2": 147099.76,
+          "2026-Q3": 142496.6
+        }
+      }
+    },
+    "22334": {
+      "name": "Sample Account 11",
+      "segment": "Enterprise",
+      "region": "East",
+      "revenue_2026_Q2": 864653.93,
+      "revenue_2026_Q3": 871589.41,
+      "qoq_change_pct": 0.8,
+      "by_product": {
+        "Business Broadband": {
+          "2026-Q2": 163106.14,
+          "2026-Q3": 164108.46
+        },
+        "Managed Video": {
+          "2026-Q2": 183861.61,
+          "2026-Q3": 182564.83
+        },
+        "Fleet Mobile": {
+          "2026-Q2": 341285.9,
+          "2026-Q3": 348055.95
+        },
+        "Cloud Backup": {
+          "2026-Q2": 176400.28,
+          "2026-Q3": 176860.17
+        }
+      }
+    },
+    "33445": {
+      "name": "Sample Account 12",
+      "segment": "SMB",
+      "region": "East",
+      "revenue_2026_Q2": 102261.75,
+      "revenue_2026_Q3": 83274.81,
+      "qoq_change_pct": -18.57,
+      "by_product": {
+        "Business Broadband": {
+          "2026-Q2": 16064.36,
+          "2026-Q3": 13262.3
+        },
+        "Managed Video": {
+          "2026-Q2": 31814.92,
+          "2026-Q3": 25356.79
+        },
+        "Fleet Mobile": {
+          "2026-Q2": 31562.77,
+          "2026-Q3": 26237.44
+        },
+        "Cloud Backup": {
+          "2026-Q2": 22819.7,
+          "2026-Q3": 18418.28
+        }
+      }
+    }
+  },
+  "segments": {
+    "Enterprise": {
+      "revenue_2026_Q2": 3767459.21,
+      "revenue_2026_Q3": 3630579.3,
+      "qoq_change_pct": -3.63
+    },
+    "Mid-Market": {
+      "revenue_2026_Q2": 935707.99,
+      "revenue_2026_Q3": 971709.13,
+      "qoq_change_pct": 3.85
+    },
+    "Public Sector": {
+      "revenue_2026_Q2": 1120045.98,
+      "revenue_2026_Q3": 1104710.25,
+      "qoq_change_pct": -1.37
+    },
+    "SMB": {
+      "revenue_2026_Q2": 294285.27,
+      "revenue_2026_Q3": 235660.86,
+      "qoq_change_pct": -19.92
+    }
+  },
+  "regions": {
+    "Central": {
+      "revenue_2026_Q3": 2585067.25
+    },
+    "East": {
+      "revenue_2026_Q3": 2586666.66
+    },
+    "West": {
+      "revenue_2026_Q3": 770925.63
+    }
+  },
+  "total_revenue_2026_Q3": 5942659.54,
+  "total_revenue_2026_Q2": 6117498.45
+}

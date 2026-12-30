@@ -1,0 +1,179 @@
+{
+  "correlation_id": "00000000-0000-4000-8000-000000000061",
+  "identity": "user",
+  "model_alias": "chat",
+  "question": "What discount can an account executive approve without escalation, and would a 25% win-back discount for account 12345 need extra approval?",
+  "started_utc": "2026-12-14T05:54:14.686512+00:00",
+  "events": [
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000079",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.001916750",
+      "latency_ms": 7277,
+      "usage": {
+        "completion_tokens": 882,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 768,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 7,
+          "engine_ttft_ms": 29,
+          "engine_ttlt_ms": 6439,
+          "pre_inference_ms": 112,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 188,
+          "service_ttlt_ms": 6591,
+          "user_visible_ttft_ms": 76
+        },
+        "prompt_tokens": 611,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 1493
+      }
+    },
+    {
+      "type": "tool_selected",
+      "tool": "search_enterprise_documents",
+      "args": {
+        "query": "discount approval authority account executive escalation discount thresholds 'account executive' 'discount' 'escalation' 'win-back' policy"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "foundry-iq",
+      "tool": "foundryiq_knowledge_base_retrieve",
+      "args": {
+        "queries": [
+          "discount approval authority account executive escalation discount thresholds 'account executive' 'discount' 'escalation' 'win-back' policy"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 1038,
+      "outcome": "ok",
+      "result_chars": 1487
+    },
+    {
+      "type": "tool_selected",
+      "tool": "query_fabric_metrics",
+      "args": {
+        "metric_view": "account_revenue",
+        "account_id": "12345",
+        "quarter": "2026-Q3"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "fabric-iq",
+      "tool": "fabriciq_ExecuteQuery",
+      "args": {
+        "artifactId": "<semantic-model-id>",
+        "daxQueries": [
+          "EVALUATE SUMMARIZECOLUMNS(dim_account[account_id], dim_account[account_name], dim_account[segment], dim_account[region], TREATAS({\"12345\"}, dim_account[account_id]), TREATAS({\"2026-Q3\"}, dim_date[quarter_label]), \"Revenue\", [Revenue], \"Revenue Prior Quarter\", [Revenue Prior Quarter], \"Revenue QoQ %\", [Revenue QoQ %])"
+        ]
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 2280,
+      "outcome": "ok",
+      "result_chars": 869
+    },
+    {
+      "type": "tool_selected",
+      "tool": "get_account_status",
+      "args": {
+        "account_id": "12345"
+      }
+    },
+    {
+      "type": "tool_call",
+      "server": "account-tools",
+      "tool": "accounts_get_account_status",
+      "args": {
+        "account_id": "12345"
+      },
+      "http_status": 200,
+      "gateway_correlation_id": null,
+      "latency_ms": 880,
+      "outcome": "ok",
+      "result_chars": 447
+    },
+    {
+      "type": "model_call",
+      "alias": "chat",
+      "http_status": 200,
+      "apim_request_id": "00000000-0000-4000-8000-000000000080",
+      "served_model": "gpt-5-mini-2025-08-07",
+      "alias_cost_per_day_consumed": "0.004565000",
+      "latency_ms": 15594,
+      "usage": {
+        "completion_tokens": 2103,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 1728,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 7,
+          "engine_ttft_ms": 49,
+          "engine_ttlt_ms": 14890,
+          "pre_inference_ms": 81,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 172,
+          "service_ttlt_ms": 15007,
+          "user_visible_ttft_ms": 91
+        },
+        "prompt_tokens": 1436,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 3539
+      }
+    }
+  ],
+  "sources": [],
+  "answer": "Metrics (Fabric IQ)\n- Account: 12345 \u2014 Sample Account 01; Segment: Enterprise; Region: East; Revenue: $837,357.38; Revenue Prior Quarter: $977,571.68; Revenue QoQ %: -14.34% (source: Fabric IQ, quarter 2026-Q3)\n\nWhat the documents say (Foundry IQ)\n- Policy fact: \"Up to 10% discount: account executive approval. 10% to 20%: regional sales director approval. Above 20%: commercial finance and CFO approval, with a written win-back or retention case. Service credits for outages follow the service-level schedule and are not counted as discounts.\" [POLICY-DISCOUNT-2026] (published 2026-01-15).\n- Interpretation (based strictly on the cited policy): a 25% win-back discount exceeds the \"Above 20%\" threshold in the policy, so it requires escalation to commercial finance and CFO approval and must be accompanied by a written win-back or retention case.\n\nGaps and caveats\n- Facts vs interpretation: the policy language above is a factual source. The statement that the specific 25% request \"requires escalation\" is an interpretation of that policy applied to this case.\n- Fabric IQ figures reported above are the authoritative revenue numbers for account 12345; all percentage/amounts in this reply were taken from Fabric IQ and the approval thresholds from the cited policy.\n- If you need an account-specific approval route or an expedited approval (e.g., to involve commercial finance/CFO quickly), follow internal escalation channels; the policy requires a written win-back/retention case for >20% approvals. The cited policy is the only document used for approval rules here \u2014 no other Foundry IQ documents were consulted.",
+  "numeric_guard": {
+    "figures": [
+      "$837,357.38",
+      "$977,571.68",
+      "-14.34%",
+      "10%",
+      "10%",
+      "20%",
+      "20%",
+      "25%",
+      "20%",
+      "25%",
+      "20%"
+    ],
+    "from_fabric": [
+      "$837,357.38",
+      "$977,571.68",
+      "-14.34%"
+    ],
+    "quoted_from_documents": [],
+    "unsupported": [
+      "10%",
+      "10%",
+      "20%",
+      "20%",
+      "25%",
+      "20%",
+      "25%",
+      "20%"
+    ],
+    "pass": false
+  },
+  "finished_utc": "2026-12-14T05:54:41.761549+00:00"
+}
